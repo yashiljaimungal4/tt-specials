@@ -1,23 +1,24 @@
-Run at 2026-11-29 14:26 SAST
+Run at 2026-11-29 16:50 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 98 products, 98 on special
-  Table Tennis 11 /clearance: 86 products, 86 on special
+  Table Tennis 11 /clearance: 85 products, 85 on special
 Checking Racketlon...
   Racketlon: 0 products checked, 0 on special
+  (no phones subscribed - alert not sent: Can't read Racketlon)
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
-  Megaspin butterfly-sale: 187 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
+  Megaspin butterfly-clearance-sale: 90 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=table-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-apparel-sale
   Megaspin rubber-sale: blocked today - using 129 products saved 2026-11-28T20:45
   Megaspin blade-sale: blocked today - using 105 products saved 2026-11-29T07:59
   Megaspin racket-sale: blocked today - using 79 products saved 2026-11-29T12:54
   Megaspin table-sale: blocked today - using 51 products saved 2026-11-28T12:51
   Megaspin robot-sale: blocked today - using 23 products saved 2026-11-28T07:59
+  Megaspin butterfly-sale: blocked today - using 187 products saved 2026-11-29T14:26
   Megaspin butterfly-racket-sale: blocked today - using 14 products saved 2026-11-28T16:50
   Megaspin butterfly-apparel-sale: blocked today - using 116 products saved 2026-11-28T14:24
-  Megaspin butterfly-clearance-sale: blocked today - using 90 products saved 2026-11-27T20:54
 Checking Dandoy Sports...
   Dandoy Sports /promotion: 50 products, 50 on special
   Dandoy Sports /liquidation: 306 products, 306 on special
@@ -38,7 +39,7 @@ No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
   (no phones subscribed - alert not sent: 309 new clothing special)
   (no phones subscribed - alert not sent: 63 new shoe specials)
-Done: 1432 specials live, 374 new alerts, 0 last-day reminders.
+Done: 1431 specials live, 374 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -88,7 +89,7 @@ Done: 1432 specials live, 374 new alerts, 0 last-day reminders.
   Table Tennis 11  bags         6
   Table Tennis 11  balls        2
   Table Tennis 11  blade        16
-  Table Tennis 11  clothing     39
+  Table Tennis 11  clothing     38
   Table Tennis 11  racket       5
   Table Tennis 11  rubber       70
   Table Tennis 11  shoes        10
