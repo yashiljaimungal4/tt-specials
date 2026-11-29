@@ -1,24 +1,23 @@
-Run at 2026-11-29 16:50 SAST
+Run at 2026-11-29 20:48 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 98 products, 98 on special
   Table Tennis 11 /clearance: 85 products, 85 on special
 Checking Racketlon...
-  Racketlon: 0 products checked, 0 on special
-  (no phones subscribed - alert not sent: Can't read Racketlon)
+  Racketlon: 136 products checked, 123 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
-  Megaspin butterfly-clearance-sale: 90 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
+  Megaspin robot-sale: 22 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=table-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-apparel-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
   Megaspin rubber-sale: blocked today - using 129 products saved 2026-11-28T20:45
   Megaspin blade-sale: blocked today - using 105 products saved 2026-11-29T07:59
   Megaspin racket-sale: blocked today - using 79 products saved 2026-11-29T12:54
   Megaspin table-sale: blocked today - using 51 products saved 2026-11-28T12:51
-  Megaspin robot-sale: blocked today - using 23 products saved 2026-11-28T07:59
   Megaspin butterfly-sale: blocked today - using 187 products saved 2026-11-29T14:26
   Megaspin butterfly-racket-sale: blocked today - using 14 products saved 2026-11-28T16:50
   Megaspin butterfly-apparel-sale: blocked today - using 116 products saved 2026-11-28T14:24
+  Megaspin butterfly-clearance-sale: blocked today - using 90 products saved 2026-11-29T16:50
 Checking Dandoy Sports...
   Dandoy Sports /promotion: 50 products, 50 on special
   Dandoy Sports /liquidation: 306 products, 306 on special
@@ -36,10 +35,12 @@ Checking STIGA...
   STIGA /en/category/sale/outlet: 23 products
 No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
+  (no phones subscribed - alert not sent: Butterfly Dignics is on special)
+  (no phones subscribed - alert not sent: Butterfly Dignics is on special)
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
   (no phones subscribed - alert not sent: 309 new clothing special)
   (no phones subscribed - alert not sent: 63 new shoe specials)
-Done: 1431 specials live, 374 new alerts, 0 last-day reminders.
+Done: 1432 specials live, 376 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -77,10 +78,11 @@ Done: 1431 specials live, 374 new alerts, 0 last-day reminders.
   Megaspin         blade        110
   Megaspin         clothing     158
   Megaspin         racket       93
-  Megaspin         robots       24
+  Megaspin         robots       23
   Megaspin         rubber       133
   Megaspin         shoes        27
   Megaspin         tables       52
+  Racketlon        rubber       2
   STIGA            accessories  3
   STIGA            blade        16
   STIGA            clothing     18
@@ -94,4 +96,6 @@ Done: 1431 specials live, 374 new alerts, 0 last-day reminders.
   Table Tennis 11  rubber       70
   Table Tennis 11  shoes        10
   * Table Tennis 11 | Andro Nuzn 55 | Andro Nuzn 55: €43.90 (~R835) (was €65.53 (~R1,246), -33%) — ends Sun 29 Nov at midnight
+  * Racketlon | Butterfly Dignics | Butterfly Dignics Edge Tape 12x10mtr: R135.00 (was R150.00, -10%) — on sale
+  * Racketlon | Butterfly Dignics | Butterfly Hand Towel Dignics Black: R360.00 (was R400.00, -10%) — on sale
   * Megaspin | Andro Nuzn 55 | Andro NUZN 55: $69.95 (~R1,215) (was $79.95 (~R1,389), -13%) — on sale
