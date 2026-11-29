@@ -1,20 +1,20 @@
-Run at 2026-11-29 12:54 SAST
+Run at 2026-11-29 14:26 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 98 products, 98 on special
   Table Tennis 11 /clearance: 86 products, 86 on special
 Checking Racketlon...
   Racketlon: 0 products checked, 0 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
-  Megaspin racket-sale: 79 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
+  Megaspin butterfly-sale: 187 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=table-sale
   Megaspin rubber-sale: blocked today - using 129 products saved 2026-11-28T20:45
   Megaspin blade-sale: blocked today - using 105 products saved 2026-11-29T07:59
+  Megaspin racket-sale: blocked today - using 79 products saved 2026-11-29T12:54
   Megaspin table-sale: blocked today - using 51 products saved 2026-11-28T12:51
   Megaspin robot-sale: blocked today - using 23 products saved 2026-11-28T07:59
-  Megaspin butterfly-sale: blocked today - using 188 products saved 2026-11-27T16:55
   Megaspin butterfly-racket-sale: blocked today - using 14 products saved 2026-11-28T16:50
   Megaspin butterfly-apparel-sale: blocked today - using 116 products saved 2026-11-28T14:24
   Megaspin butterfly-clearance-sale: blocked today - using 90 products saved 2026-11-27T20:54
@@ -30,7 +30,7 @@ Checking JOOLA Europe...
 Checking Donic...
   Donic: 49 products checked, 0 on special
 Checking STIGA...
-  STIGA /en/category/sale: 70 products
+  STIGA /en/category/sale: 40 products
   STIGA /en/category/sale/table-tennis-bats-sale: 41 products
   STIGA /en/category/sale/outlet: 23 products
 No phone connected yet - deals are shown in the app but not marked as alerted.
@@ -38,7 +38,7 @@ No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
   (no phones subscribed - alert not sent: 309 new clothing special)
   (no phones subscribed - alert not sent: 63 new shoe specials)
-Done: 1433 specials live, 374 new alerts, 0 last-day reminders.
+Done: 1432 specials live, 374 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -79,7 +79,7 @@ Done: 1433 specials live, 374 new alerts, 0 last-day reminders.
   Megaspin         robots       24
   Megaspin         rubber       133
   Megaspin         shoes        27
-  Megaspin         tables       53
+  Megaspin         tables       52
   STIGA            accessories  3
   STIGA            blade        16
   STIGA            clothing     18
