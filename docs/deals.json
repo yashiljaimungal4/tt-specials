@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T14:24:08.282550+02:00",
+ "updated": "2026-12-02T17:01:34.904729+02:00",
  "stores": {
   "Table Tennis 11": true,
   "Racketlon": true,
@@ -283,6 +283,24 @@
    "first_seen": "2026-11-13T16:52:44.540875+02:00"
   },
   {
+   "id": "megaspin-store-default-asp-pid-j-berkshire",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "JOOLA Berkshire - Brown",
+   "url": "https://www.megaspin.net/store/default.asp?pid=j-berkshire",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_j-berkshire.jpg?v=5",
+   "price_zar": 19142,
+   "was_zar": 37414,
+   "price_orig": "$1,099.99",
+   "pct": 49,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-12-02T17:01:34.904729+02:00"
+  },
+  {
    "id": "joola-us-products-ipong-v300-table-tennis-training-robot",
    "store": "JOOLA US",
    "kind": "robots",
@@ -335,6 +353,24 @@
    "in_stock": true,
    "where": "clearance",
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
+  },
+  {
+   "id": "megaspin-store-default-asp-pid-j-berkshire-gray",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "JOOLA Berkshire - Gray",
+   "url": "https://www.megaspin.net/store/default.asp?pid=j-berkshire-gray",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_j-berkshire-gray.jpg",
+   "price_zar": 19142,
+   "was_zar": 34803,
+   "price_orig": "$1,099.99",
+   "pct": 45,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-12-02T17:01:34.904729+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-tsp-agrit",
@@ -3595,6 +3631,24 @@
    "first_seen": "2026-12-02T14:24:08.282550+02:00"
   },
   {
+   "id": "megaspin-store-default-asp-pid-j-united-pro-18",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "JOOLA United Pro 18",
+   "url": "https://www.megaspin.net/store/default.asp?pid=j-united-pro-18",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_j-united-pro-18.jpg",
+   "price_zar": 9570,
+   "was_zar": 13747,
+   "price_orig": "$549.95",
+   "pct": 30,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-12-02T17:01:34.904729+02:00"
+  },
+  {
    "id": "megaspin-store-default-asp-pid-juic-scramble",
    "store": "Megaspin",
    "kind": "rubber",
@@ -4079,6 +4133,24 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
+  },
+  {
+   "id": "megaspin-store-default-asp-pid-j-motion-outdoor",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "JOOLA Motion Outdoor",
+   "url": "https://www.megaspin.net/store/default.asp?pid=j-motion-outdoor",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_j-motion-outdoor.jpg?v=1",
+   "price_zar": 9571,
+   "was_zar": 13051,
+   "price_orig": "$549.99",
+   "pct": 27,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-12-02T17:01:34.904729+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-s-airoc-astro-s",
@@ -5179,6 +5251,24 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
+   "id": "megaspin-store-default-asp-pid-j-hc-tour-2500",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "JOOLA Hugo Calderano Tour 2500",
+   "url": "https://www.megaspin.net/store/default.asp?pid=j-hc-tour-2500",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_j-hc-tour-2500.jpg",
+   "price_zar": 11746,
+   "was_zar": 15661,
+   "price_orig": "$674.95",
+   "pct": 25,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-12-02T17:01:34.904729+02:00"
+  },
+  {
    "id": "megaspin-store-default-asp-pid-b-garden-6000-b",
    "store": "Megaspin",
    "kind": "tables",
@@ -5303,6 +5393,24 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-11-21T12:47:15.264608+02:00"
+  },
+  {
+   "id": "megaspin-store-default-asp-pid-j-tour-2500",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "JOOLA Tour 2500",
+   "url": "https://www.megaspin.net/store/default.asp?pid=j-tour-2500",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_j-tour-2500.jpg?v=5",
+   "price_zar": 11311,
+   "was_zar": 14791,
+   "price_orig": "$649.99",
+   "pct": 24,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-12-02T17:01:34.904729+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-j-tour-2500-ie-bundle",
@@ -5465,6 +5573,24 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-11-12T12:59:45.204387+02:00"
+  },
+  {
+   "id": "megaspin-store-default-asp-pid-j-united-pro-25",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "JOOLA United Pro 25",
+   "url": "https://www.megaspin.net/store/default.asp?pid=j-united-pro-25",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_j-united-pro-25.jpg?v=3",
+   "price_zar": 11746,
+   "was_zar": 15226,
+   "price_orig": "$674.99",
+   "pct": 23,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-12-02T17:01:34.904729+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-b-compact-outdoor-blue",
@@ -6041,6 +6167,24 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
+  },
+  {
+   "id": "megaspin-store-default-asp-pid-j-united-pro-outdoor",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "JOOLA United Pro Outdoor",
+   "url": "https://www.megaspin.net/store/default.asp?pid=j-united-pro-outdoor",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_j-united-pro-outdoor.jpg?v=2",
+   "price_zar": 9571,
+   "was_zar": 12181,
+   "price_orig": "$549.99",
+   "pct": 21,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-12-02T17:01:34.904729+02:00"
   },
   {
    "id": "table-tennis-11-en-neottec-socks-style-navy",
@@ -6889,6 +7033,24 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
+   "id": "megaspin-store-default-asp-pid-j-hc-nova-pro-plus",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "JOOLA Hugo Calderano Nova Pro Plus Outdoor",
+   "url": "https://www.megaspin.net/store/default.asp?pid=j-hc-nova-pro-plus",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_j-hc-nova-pro-plus.jpg",
+   "price_zar": 10440,
+   "was_zar": 13051,
+   "price_orig": "$599.95",
+   "pct": 20,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-12-02T17:01:34.904729+02:00"
+  },
+  {
    "id": "megaspin-store-default-asp-pid-b-europa-25-used",
    "store": "Megaspin",
    "kind": "tables",
@@ -6961,6 +7123,24 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
+   "id": "megaspin-store-default-asp-pid-b-europa-25",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "Butterfly Europa 25 - Blue",
+   "url": "https://www.megaspin.net/store/default.asp?pid=b-europa-25",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-europa-25.jpg?v=4",
+   "price_zar": 32020,
+   "was_zar": 40025,
+   "price_orig": "$1,839.99",
+   "pct": 20,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-10-31T16:43:23.528849+02:00"
+  },
+  {
    "id": "megaspin-store-default-asp-pid-b-tb-space-saver-22",
    "store": "Megaspin",
    "kind": "tables",
@@ -6997,24 +7177,6 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-b-europa-25",
-   "store": "Megaspin",
-   "kind": "tables",
-   "watch": null,
-   "name": "Butterfly Europa 25 - Blue",
-   "url": "https://www.megaspin.net/store/default.asp?pid=b-europa-25",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-europa-25.jpg?v=4",
-   "price_zar": 32020,
-   "was_zar": 40025,
-   "price_orig": "$1,839.99",
-   "pct": 20,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "sale",
-   "first_seen": "2026-10-31T16:43:23.528849+02:00"
-  },
-  {
    "id": "megaspin-store-default-asp-pid-b-octet-25-black",
    "store": "Megaspin",
    "kind": "tables",
@@ -7031,6 +7193,24 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-11-14T14:12:56.099656+02:00"
+  },
+  {
+   "id": "megaspin-store-default-asp-pid-b-octet-25",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "Butterfly Octet 25 - Blue",
+   "url": "https://www.megaspin.net/store/default.asp?pid=b-octet-25",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-octet-25.jpg",
+   "price_zar": 34386,
+   "was_zar": 42983,
+   "price_orig": "$1,975.99",
+   "pct": 20,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-b-amicus-prime",
@@ -7069,24 +7249,6 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-b-centrefold-25-used",
-   "store": "Megaspin",
-   "kind": "tables",
-   "watch": null,
-   "name": "Butterfly Centrefold 25 - Blue - Certified Used",
-   "url": "https://www.megaspin.net/store/default.asp?pid=b-centrefold-25-used",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-centrefold-25-used.jpg",
-   "price_zar": 41765,
-   "was_zar": 52206,
-   "price_orig": "$2,399.99",
-   "pct": 20,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "sale",
-   "first_seen": "2026-10-31T16:43:23.528849+02:00"
-  },
-  {
    "id": "megaspin-store-default-asp-pid-b-centrefold-25-black",
    "store": "Megaspin",
    "kind": "tables",
@@ -7103,6 +7265,24 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-11-14T14:12:56.099656+02:00"
+  },
+  {
+   "id": "megaspin-store-default-asp-pid-b-centrefold-25-used",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "Butterfly Centrefold 25 - Blue - Certified Used",
+   "url": "https://www.megaspin.net/store/default.asp?pid=b-centrefold-25-used",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-centrefold-25-used.jpg",
+   "price_zar": 41765,
+   "was_zar": 52206,
+   "price_orig": "$2,399.99",
+   "pct": 20,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-b-centrefold-25",
@@ -7715,24 +7895,6 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-11-29T07:59:48.183258+02:00"
-  },
-  {
-   "id": "megaspin-store-default-asp-pid-j-united-pro-18",
-   "store": "Megaspin",
-   "kind": "tables",
-   "watch": null,
-   "name": "JOOLA United Pro 18",
-   "url": "https://www.megaspin.net/store/default.asp?pid=j-united-pro-18",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_j-united-pro-18.jpg",
-   "price_zar": 11310,
-   "was_zar": 13747,
-   "price_orig": "$649.95",
-   "pct": 18,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "sale",
-   "first_seen": "2026-11-08T12:41:54.265956+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-atemi-500",
@@ -8527,24 +8689,6 @@
    "first_seen": "2026-11-13T16:52:44.540875+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-j-united-pro-25",
-   "store": "Megaspin",
-   "kind": "tables",
-   "watch": null,
-   "name": "JOOLA United Pro 25",
-   "url": "https://www.megaspin.net/store/default.asp?pid=j-united-pro-25",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_j-united-pro-25.jpg?v=3",
-   "price_zar": 12703,
-   "was_zar": 15226,
-   "price_orig": "$729.95",
-   "pct": 17,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "sale",
-   "first_seen": "2026-11-08T12:41:54.265956+02:00"
-  },
-  {
    "id": "megaspin-store-default-asp-pid-b-pt-conversion-top-blue",
    "store": "Megaspin",
    "kind": "tables",
@@ -8867,24 +9011,6 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-11-19T08:03:10.631729+02:00"
-  },
-  {
-   "id": "megaspin-store-default-asp-pid-j-motion-outdoor",
-   "store": "Megaspin",
-   "kind": "tables",
-   "watch": null,
-   "name": "JOOLA Motion Outdoor",
-   "url": "https://www.megaspin.net/store/default.asp?pid=j-motion-outdoor",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_j-motion-outdoor.jpg?v=1",
-   "price_zar": 10946,
-   "was_zar": 13051,
-   "price_orig": "$629.00",
-   "pct": 16,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "sale",
-   "first_seen": "2026-11-08T12:41:54.265956+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-b-junior-r-green",
@@ -11153,24 +11279,6 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-11-13T12:58:21.527317+02:00"
-  },
-  {
-   "id": "megaspin-store-default-asp-pid-kettler-outdoor-conv-top",
-   "store": "Megaspin",
-   "kind": "tables",
-   "watch": null,
-   "name": "KETTLER Outdoor Conversion Top",
-   "url": "https://www.megaspin.net/store/default.asp?pid=kettler-outdoor-conv-top",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_kettler-outdoor-conv-top.jpg",
-   "price_zar": 13312,
-   "was_zar": 15662,
-   "price_orig": "$764.99",
-   "pct": 15,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "sale",
-   "first_seen": "2026-11-25T20:49:34.464141+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-j-tour-2500-io-bundle",
@@ -15079,13 +15187,13 @@
    "first_seen": "2026-11-14T14:12:56.099656+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-mk-conv-top-dx-gray",
+   "id": "megaspin-store-default-asp-pid-mk-conv-top-dx-blue",
    "store": "Megaspin",
    "kind": "tables",
    "watch": null,
-   "name": "Martin Kilpatrick Pool Table Conversion Top DX - Gray",
-   "url": "https://www.megaspin.net/store/default.asp?pid=mk-conv-top-dx-gray",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_mk-conv-top-dx-gray.jpg",
+   "name": "Martin Kilpatrick Pool Table Conversion Top DX - Blue",
+   "url": "https://www.megaspin.net/store/default.asp?pid=mk-conv-top-dx-blue",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_mk-conv-top-dx-blue.jpg",
    "price_zar": 14095,
    "was_zar": 15662,
    "price_orig": "$809.99",
@@ -15097,13 +15205,13 @@
    "first_seen": "2026-11-14T14:12:56.099656+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-mk-conv-top-dx-blue",
+   "id": "megaspin-store-default-asp-pid-mk-conv-top-dx-gray",
    "store": "Megaspin",
    "kind": "tables",
    "watch": null,
-   "name": "Martin Kilpatrick Pool Table Conversion Top DX - Blue",
-   "url": "https://www.megaspin.net/store/default.asp?pid=mk-conv-top-dx-blue",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_mk-conv-top-dx-blue.jpg",
+   "name": "Martin Kilpatrick Pool Table Conversion Top DX - Gray",
+   "url": "https://www.megaspin.net/store/default.asp?pid=mk-conv-top-dx-gray",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_mk-conv-top-dx-gray.jpg",
    "price_zar": 14095,
    "was_zar": 15662,
    "price_orig": "$809.99",
