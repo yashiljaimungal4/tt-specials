@@ -1,18 +1,16 @@
-Run at 2026-12-03 15:47 SAST
+Run at 2026-12-03 18:27 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 46 products, 46 on special
-  Table Tennis 11 /clearance: 82 products, 82 on special
+  Table Tennis 11 /clearance: 92 products, 92 on special
 Checking Racketlon...
-  Racketlon: 134 products checked, 125 on special
+  Racketlon: 133 products checked, 124 on special
 Checking Megaspin...
   HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
+  Megaspin butterfly-racket-sale: 13 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=rubber-sale
-  Megaspin blade-sale: 104 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
-  Megaspin rubber-sale: blocked today - using 136 products saved 2026-11-30T17:05
+  Megaspin blade-sale: blocked today - using 104 products saved 2026-12-03T15:47
   Megaspin racket-sale: blocked today - using 79 products saved 2026-12-01T09:19
   Megaspin table-sale: blocked today - using 56 products saved 2026-12-02T17:01
   Megaspin robot-sale: blocked today - using 23 products saved 2026-12-02T14:24
@@ -20,7 +18,7 @@ Checking Megaspin...
   Megaspin butterfly-apparel-sale: blocked today - using 115 products saved 2026-12-03T14:28
   Megaspin butterfly-clearance-sale: blocked today - using 89 products saved 2026-12-01T15:34
 Checking Dandoy Sports...
-  Dandoy Sports /promotion: 50 products, 50 on special
+  Dandoy Sports /promotion: 49 products, 49 on special
   Dandoy Sports /liquidation: 305 products, 305 on special
 Checking Butterfly US...
   Butterfly US: 124 sale items
@@ -35,11 +33,9 @@ Checking STIGA...
   STIGA /en/category/sale/table-tennis-bats-sale: 41 products
   STIGA /en/category/sale/outlet: 23 products
 No phone connected yet - deals are shown in the app but not marked as alerted.
-  (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
-  (no phones subscribed - alert not sent: Donic Bluestar A1 is on special)
-  (no phones subscribed - alert not sent: 309 new clothing special)
+  (no phones subscribed - alert not sent: 313 new clothing special)
   (no phones subscribed - alert not sent: 63 new shoe specials)
-Done: 1384 specials live, 374 new alerts, 0 last-day reminders.
+Done: 1257 specials live, 376 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -51,7 +47,7 @@ Done: 1384 specials live, 374 new alerts, 0 last-day reminders.
   Butterfly US     shoes        13
   Butterfly US     tables       30
   Dandoy Sports    accessories  36
-  Dandoy Sports    bags         14
+  Dandoy Sports    bags         13
   Dandoy Sports    balls        4
   Dandoy Sports    blade        11
   Dandoy Sports    clothing     263
@@ -78,7 +74,7 @@ Done: 1384 specials live, 374 new alerts, 0 last-day reminders.
   Megaspin         clothing     156
   Megaspin         racket       95
   Megaspin         robots       22
-  Megaspin         rubber       140
+  Megaspin         rubber       4
   Megaspin         shoes        27
   Megaspin         tables       58
   STIGA            accessories  3
@@ -88,9 +84,7 @@ Done: 1384 specials live, 374 new alerts, 0 last-day reminders.
   Table Tennis 11  accessories  21
   Table Tennis 11  bags         4
   Table Tennis 11  blade        21
-  Table Tennis 11  clothing     37
+  Table Tennis 11  clothing     47
   Table Tennis 11  racket       3
   Table Tennis 11  rubber       33
   Table Tennis 11  shoes        10
-  * Megaspin | Andro Nuzn 55 | Andro NUZN 55: $66.95 (~R1,163) (was $79.95 (~R1,389), -16%) — on sale
-  * Megaspin | Donic Bluestar A1 | Donic BlueStar A1: $59.95 (~R1,041) (was $72.95 (~R1,267), -18%) — on sale
