@@ -1,62 +1,61 @@
-Run at 2026-12-03 21:27 SAST
+Run at 2026-12-04 20:55 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 46 products, 46 on special
-  Table Tennis 11 /clearance: 92 products, 92 on special
+  Table Tennis 11 /clearance: 91 products, 91 on special
 Checking Racketlon...
   Racketlon: 133 products checked, 124 on special
 Checking Megaspin...
   HTTP 403 for https://www.megaspin.net/store/collection.asp?id=rubber-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=rubber-sale
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
+  Megaspin racket-sale: 79 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
   Megaspin blade-sale: blocked today - using 104 products saved 2026-12-03T15:47
-  Megaspin racket-sale: blocked today - using 79 products saved 2026-12-01T09:19
   Megaspin table-sale: blocked today - using 56 products saved 2026-12-02T17:01
   Megaspin robot-sale: blocked today - using 23 products saved 2026-12-02T14:24
-  Megaspin butterfly-sale: blocked today - using 186 products saved 2026-12-01T14:11
   Megaspin butterfly-racket-sale: blocked today - using 13 products saved 2026-12-03T18:27
   Megaspin butterfly-apparel-sale: blocked today - using 115 products saved 2026-12-03T14:28
-  Megaspin butterfly-clearance-sale: blocked today - using 89 products saved 2026-12-01T15:34
 Checking Dandoy Sports...
   Dandoy Sports /promotion: 49 products, 49 on special
-  Dandoy Sports /liquidation: 305 products, 305 on special
+  Dandoy Sports /liquidation: 302 products, 302 on special
 Checking Butterfly US...
-  Butterfly US: 124 sale items
+  Butterfly US: 125 sale items
 Checking JOOLA US...
   JOOLA US: 157 table tennis products, 28 on special
 Checking JOOLA Europe...
-  JOOLA Europe: 181 table tennis products, 101 on special
+  JOOLA Europe: 181 table tennis products, 103 on special
 Checking Donic...
-  Donic: 49 products checked, 0 on special
+  Donic: 46 products checked, 0 on special
 Checking STIGA...
   STIGA /en/category/sale: 40 products
   STIGA /en/category/sale/table-tennis-bats-sale: 41 products
   STIGA /en/category/sale/outlet: 23 products
 No phone connected yet - deals are shown in the app but not marked as alerted.
-  (no phones subscribed - alert not sent: 313 new clothing special)
-  (no phones subscribed - alert not sent: 63 new shoe specials)
-Done: 1257 specials live, 376 new alerts, 0 last-day reminders.
+  (no phones subscribed - alert not sent: 311 new clothing special)
+  (no phones subscribed - alert not sent: 57 new shoe specials)
+Done: 1150 specials live, 368 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
   Butterfly US     blade        5
   Butterfly US     clothing     31
-  Butterfly US     racket       22
+  Butterfly US     racket       23
   Butterfly US     robots       5
   Butterfly US     rubber       1
   Butterfly US     shoes        13
   Butterfly US     tables       30
-  Dandoy Sports    accessories  36
+  Dandoy Sports    accessories  35
   Dandoy Sports    bags         13
   Dandoy Sports    balls        4
-  Dandoy Sports    blade        11
+  Dandoy Sports    blade        9
   Dandoy Sports    clothing     263
   Dandoy Sports    racket       10
   Dandoy Sports    rubber       5
   Dandoy Sports    shoes        12
   JOOLA Europe     accessories  4
   JOOLA Europe     bags         6
-  JOOLA Europe     blade        9
+  JOOLA Europe     blade        11
   JOOLA Europe     clothing     17
   JOOLA Europe     racket       28
   JOOLA Europe     rubber       5
@@ -67,16 +66,12 @@ Done: 1257 specials live, 376 new alerts, 0 last-day reminders.
   JOOLA US         racket       1
   JOOLA US         robots       1
   JOOLA US         tables       5
-  Megaspin         accessories  13
-  Megaspin         bags         5
-  Megaspin         balls        2
-  Megaspin         blade        109
-  Megaspin         clothing     156
-  Megaspin         racket       95
+  Megaspin         blade        104
+  Megaspin         clothing     94
+  Megaspin         racket       94
   Megaspin         robots       22
-  Megaspin         rubber       4
-  Megaspin         shoes        27
-  Megaspin         tables       58
+  Megaspin         shoes        21
+  Megaspin         tables       50
   STIGA            accessories  3
   STIGA            blade        16
   STIGA            clothing     18
@@ -84,7 +79,7 @@ Done: 1257 specials live, 376 new alerts, 0 last-day reminders.
   Table Tennis 11  accessories  21
   Table Tennis 11  bags         4
   Table Tennis 11  blade        21
-  Table Tennis 11  clothing     47
+  Table Tennis 11  clothing     46
   Table Tennis 11  racket       3
   Table Tennis 11  rubber       33
   Table Tennis 11  shoes        10
