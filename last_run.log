@@ -1,21 +1,21 @@
-Run at 2026-12-06 16:19 SAST
+Run at 2026-12-06 20:40 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 46 products, 46 on special
-  Table Tennis 11 /clearance: 101 products, 101 on special
+  Table Tennis 11 /clearance: 102 products, 102 on special
 Checking Racketlon...
   Racketlon: 130 products checked, 121 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=blade-sale
-  Megaspin blade-sale: 104 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
+  Megaspin butterfly-racket-sale: 15 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=rubber-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
   Megaspin rubber-sale: blocked today - using 135 products saved 2026-12-04T21:52
+  Megaspin blade-sale: blocked today - using 104 products saved 2026-12-06T16:19
   Megaspin racket-sale: blocked today - using 79 products saved 2026-12-04T20:55
   Megaspin table-sale: blocked today - using 60 products saved 2026-12-05T23:50
   Megaspin robot-sale: blocked today - using 23 products saved 2026-12-05T20:44
   Megaspin butterfly-sale: blocked today - using 197 products saved 2026-12-05T02:47
-  Megaspin butterfly-racket-sale: blocked today - using 13 products saved 2026-12-03T18:27
   Megaspin butterfly-apparel-sale: blocked today - using 116 products saved 2026-12-06T01:56
   Megaspin butterfly-clearance-sale: blocked today - using 90 products saved 2026-12-05T21:29
 Checking Dandoy Sports...
@@ -39,7 +39,7 @@ No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Butterfly Dignics is on special)
   (no phones subscribed - alert not sent: 317 new clothing special)
   (no phones subscribed - alert not sent: 64 new shoe specials)
-Done: 1414 specials live, 384 new alerts, 0 last-day reminders.
+Done: 1415 specials live, 384 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -87,7 +87,7 @@ Done: 1414 specials live, 384 new alerts, 0 last-day reminders.
   STIGA            racket       20
   Table Tennis 11  accessories  20
   Table Tennis 11  bags         4
-  Table Tennis 11  blade        21
+  Table Tennis 11  blade        22
   Table Tennis 11  clothing     57
   Table Tennis 11  racket       3
   Table Tennis 11  rubber       33
