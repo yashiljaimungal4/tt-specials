@@ -1,28 +1,28 @@
-Run at 2026-12-08 18:35 SAST
+Run at 2026-12-08 23:53 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 98 products, 98 on special
-  Table Tennis 11 /clearance: 99 products, 99 on special
+  Table Tennis 11 /clearance: 101 products, 101 on special
 Checking Racketlon...
   Racketlon: 129 products checked, 120 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
-  Megaspin butterfly-racket-sale: 15 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
+  Megaspin racket-sale: 81 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=rubber-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
   Megaspin rubber-sale: blocked today - using 133 products saved 2026-12-06T23:46
   Megaspin blade-sale: blocked today - using 104 products saved 2026-12-08T05:28
-  Megaspin racket-sale: blocked today - using 83 products saved 2026-12-06T21:29
   Megaspin table-sale: blocked today - using 59 products saved 2026-12-08T02:45
   Megaspin robot-sale: blocked today - using 23 products saved 2026-12-07T18:51
   Megaspin butterfly-sale: blocked today - using 199 products saved 2026-12-07T02:02
+  Megaspin butterfly-racket-sale: blocked today - using 15 products saved 2026-12-08T18:35
   Megaspin butterfly-apparel-sale: blocked today - using 117 products saved 2026-12-08T08:02
   Megaspin butterfly-clearance-sale: blocked today - using 108 products saved 2026-12-08T01:44
 Checking Dandoy Sports...
   Dandoy Sports /promotion: 113 products, 113 on special
   Dandoy Sports /liquidation: 304 products, 304 on special
 Checking Butterfly US...
-  Butterfly US: 0 sale items
+  Butterfly US: 125 sale items
 Checking JOOLA US...
   JOOLA US: 157 table tennis products, 28 on special
 Checking JOOLA Europe...
@@ -37,9 +37,19 @@ No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
   (no phones subscribed - alert not sent: Donic Bluestar A1 is on special)
   (no phones subscribed - alert not sent: Butterfly Dignics is on special)
-  (no phones subscribed - alert not sent: 384 new clothing special)
-  (no phones subscribed - alert not sent: 52 new shoe specials)
-Done: 1384 specials live, 439 new alerts, 0 last-day reminders.
+  (no phones subscribed - alert not sent: 395 new clothing special)
+  (no phones subscribed - alert not sent: 65 new shoe specials)
+Done: 1509 specials live, 463 new alerts, 0 last-day reminders.
+  Butterfly US     accessories  13
+  Butterfly US     bags         3
+  Butterfly US     balls        1
+  Butterfly US     blade        5
+  Butterfly US     clothing     31
+  Butterfly US     racket       23
+  Butterfly US     robots       5
+  Butterfly US     rubber       1
+  Butterfly US     shoes        13
+  Butterfly US     tables       30
   Dandoy Sports    accessories  41
   Dandoy Sports    bags         16
   Dandoy Sports    balls        4
@@ -66,7 +76,7 @@ Done: 1384 specials live, 439 new alerts, 0 last-day reminders.
   Megaspin         balls        2
   Megaspin         blade        111
   Megaspin         clothing     163
-  Megaspin         racket       100
+  Megaspin         racket       98
   Megaspin         robots       22
   Megaspin         rubber       140
   Megaspin         shoes        28
@@ -78,7 +88,7 @@ Done: 1384 specials live, 439 new alerts, 0 last-day reminders.
   Table Tennis 11  bags         18
   Table Tennis 11  balls        4
   Table Tennis 11  blade        17
-  Table Tennis 11  clothing     79
+  Table Tennis 11  clothing     81
   Table Tennis 11  racket       6
   Table Tennis 11  rubber       33
   Table Tennis 11  shoes        11
