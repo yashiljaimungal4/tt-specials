@@ -1,17 +1,17 @@
-Run at 2026-12-08 23:53 SAST
+Run at 2026-12-09 00:37 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 98 products, 98 on special
   Table Tennis 11 /clearance: 101 products, 101 on special
 Checking Racketlon...
   Racketlon: 129 products checked, 120 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
-  Megaspin racket-sale: 81 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=rubber-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=rubber-sale
+  Megaspin rubber-sale: 134 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
-  Megaspin rubber-sale: blocked today - using 133 products saved 2026-12-06T23:46
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
   Megaspin blade-sale: blocked today - using 104 products saved 2026-12-08T05:28
+  Megaspin racket-sale: blocked today - using 81 products saved 2026-12-08T23:53
   Megaspin table-sale: blocked today - using 59 products saved 2026-12-08T02:45
   Megaspin robot-sale: blocked today - using 23 products saved 2026-12-07T18:51
   Megaspin butterfly-sale: blocked today - using 199 products saved 2026-12-07T02:02
@@ -39,7 +39,7 @@ No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Butterfly Dignics is on special)
   (no phones subscribed - alert not sent: 395 new clothing special)
   (no phones subscribed - alert not sent: 65 new shoe specials)
-Done: 1509 specials live, 463 new alerts, 0 last-day reminders.
+Done: 1510 specials live, 463 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -78,7 +78,7 @@ Done: 1509 specials live, 463 new alerts, 0 last-day reminders.
   Megaspin         clothing     163
   Megaspin         racket       98
   Megaspin         robots       22
-  Megaspin         rubber       140
+  Megaspin         rubber       141
   Megaspin         shoes        28
   Megaspin         tables       61
   STIGA            accessories  2
