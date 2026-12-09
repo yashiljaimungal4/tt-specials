@@ -1,25 +1,25 @@
-Run at 2026-12-09 05:32 SAST
+Run at 2026-12-09 20:50 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 98 products, 98 on special
   Table Tennis 11 /clearance: 101 products, 101 on special
 Checking Racketlon...
   Racketlon: 129 products checked, 120 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
-  Megaspin robot-sale: 23 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
+  Megaspin butterfly-clearance-sale: 108 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=table-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=blade-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-apparel-sale
   Megaspin rubber-sale: blocked today - using 134 products saved 2026-12-09T00:37
   Megaspin blade-sale: blocked today - using 104 products saved 2026-12-08T05:28
   Megaspin racket-sale: blocked today - using 81 products saved 2026-12-08T23:53
   Megaspin table-sale: blocked today - using 59 products saved 2026-12-08T02:45
+  Megaspin robot-sale: blocked today - using 23 products saved 2026-12-09T05:32
   Megaspin butterfly-sale: blocked today - using 196 products saved 2026-12-09T02:38
   Megaspin butterfly-racket-sale: blocked today - using 15 products saved 2026-12-08T18:35
   Megaspin butterfly-apparel-sale: blocked today - using 117 products saved 2026-12-08T08:02
-  Megaspin butterfly-clearance-sale: blocked today - using 108 products saved 2026-12-08T01:44
 Checking Dandoy Sports...
-  Dandoy Sports /promotion: 113 products, 113 on special
+  Dandoy Sports /promotion: 139 products, 139 on special
   Dandoy Sports /liquidation: 304 products, 304 on special
 Checking Butterfly US...
   Butterfly US: 125 sale items
@@ -28,7 +28,7 @@ Checking JOOLA US...
 Checking JOOLA Europe...
   JOOLA Europe: 181 table tennis products, 104 on special
 Checking Donic...
-  Donic: 56 products checked, 0 on special
+  Donic: 49 products checked, 0 on special
 Checking STIGA...
   STIGA /en/category/sale: 35 products
   STIGA /en/category/sale/table-tennis-bats-sale: 10 products
@@ -37,9 +37,9 @@ No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
   (no phones subscribed - alert not sent: Donic Bluestar A1 is on special)
   (no phones subscribed - alert not sent: Butterfly Dignics is on special)
-  (no phones subscribed - alert not sent: 395 new clothing special)
-  (no phones subscribed - alert not sent: 65 new shoe specials)
-Done: 1508 specials live, 463 new alerts, 0 last-day reminders.
+  (no phones subscribed - alert not sent: 396 new clothing special)
+  (no phones subscribed - alert not sent: 70 new shoe specials)
+Done: 1535 specials live, 469 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -50,14 +50,14 @@ Done: 1508 specials live, 463 new alerts, 0 last-day reminders.
   Butterfly US     rubber       1
   Butterfly US     shoes        13
   Butterfly US     tables       30
-  Dandoy Sports    accessories  41
-  Dandoy Sports    bags         16
+  Dandoy Sports    accessories  45
+  Dandoy Sports    bags         32
   Dandoy Sports    balls        4
   Dandoy Sports    blade        9
-  Dandoy Sports    clothing     320
+  Dandoy Sports    clothing     321
   Dandoy Sports    racket       10
   Dandoy Sports    rubber       5
-  Dandoy Sports    shoes        12
+  Dandoy Sports    shoes        17
   JOOLA Europe     accessories  4
   JOOLA Europe     bags         6
   JOOLA Europe     blade        11
@@ -74,7 +74,7 @@ Done: 1508 specials live, 463 new alerts, 0 last-day reminders.
   Megaspin         accessories  17
   Megaspin         bags         5
   Megaspin         balls        2
-  Megaspin         blade        111
+  Megaspin         blade        112
   Megaspin         clothing     162
   Megaspin         racket       98
   Megaspin         robots       22
