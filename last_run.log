@@ -1,25 +1,25 @@
-Run at 2026-12-09 20:50 SAST
+Run at 2026-12-10 02:46 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 98 products, 98 on special
   Table Tennis 11 /clearance: 101 products, 101 on special
 Checking Racketlon...
   Racketlon: 129 products checked, 120 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
-  Megaspin butterfly-clearance-sale: 108 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=table-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=table-sale
+  Megaspin table-sale: 58 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=blade-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-apparel-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
   Megaspin rubber-sale: blocked today - using 134 products saved 2026-12-09T00:37
   Megaspin blade-sale: blocked today - using 104 products saved 2026-12-08T05:28
   Megaspin racket-sale: blocked today - using 81 products saved 2026-12-08T23:53
-  Megaspin table-sale: blocked today - using 59 products saved 2026-12-08T02:45
   Megaspin robot-sale: blocked today - using 23 products saved 2026-12-09T05:32
   Megaspin butterfly-sale: blocked today - using 196 products saved 2026-12-09T02:38
   Megaspin butterfly-racket-sale: blocked today - using 15 products saved 2026-12-08T18:35
   Megaspin butterfly-apparel-sale: blocked today - using 117 products saved 2026-12-08T08:02
+  Megaspin butterfly-clearance-sale: blocked today - using 108 products saved 2026-12-09T20:50
 Checking Dandoy Sports...
-  Dandoy Sports /promotion: 139 products, 139 on special
+  Dandoy Sports /promotion: 160 products, 160 on special
   Dandoy Sports /liquidation: 304 products, 304 on special
 Checking Butterfly US...
   Butterfly US: 125 sale items
@@ -37,9 +37,10 @@ No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
   (no phones subscribed - alert not sent: Donic Bluestar A1 is on special)
   (no phones subscribed - alert not sent: Butterfly Dignics is on special)
+  (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
   (no phones subscribed - alert not sent: 396 new clothing special)
   (no phones subscribed - alert not sent: 70 new shoe specials)
-Done: 1535 specials live, 469 new alerts, 0 last-day reminders.
+Done: 1555 specials live, 470 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -50,13 +51,13 @@ Done: 1535 specials live, 469 new alerts, 0 last-day reminders.
   Butterfly US     rubber       1
   Butterfly US     shoes        13
   Butterfly US     tables       30
-  Dandoy Sports    accessories  45
-  Dandoy Sports    bags         32
+  Dandoy Sports    accessories  46
+  Dandoy Sports    bags         34
   Dandoy Sports    balls        4
-  Dandoy Sports    blade        9
+  Dandoy Sports    blade        11
   Dandoy Sports    clothing     321
   Dandoy Sports    racket       10
-  Dandoy Sports    rubber       5
+  Dandoy Sports    rubber       21
   Dandoy Sports    shoes        17
   JOOLA Europe     accessories  4
   JOOLA Europe     bags         6
@@ -80,7 +81,7 @@ Done: 1535 specials live, 469 new alerts, 0 last-day reminders.
   Megaspin         robots       22
   Megaspin         rubber       141
   Megaspin         shoes        28
-  Megaspin         tables       60
+  Megaspin         tables       59
   STIGA            accessories  2
   STIGA            clothing     18
   STIGA            racket       6
@@ -92,6 +93,7 @@ Done: 1535 specials live, 469 new alerts, 0 last-day reminders.
   Table Tennis 11  racket       6
   Table Tennis 11  rubber       33
   Table Tennis 11  shoes        11
-  * Megaspin | Andro Nuzn 55 | Andro NUZN 55: $66.95 (~R1,167) (was $79.95 (~R1,394), -16%) — on sale
-  * Megaspin | Donic Bluestar A1 | Donic BlueStar A1: $59.95 (~R1,045) (was $72.95 (~R1,272), -18%) — on sale
-  * Megaspin | Butterfly Dignics | Butterfly Dignics Towel: $20.99 (~R366) (was $24.99 (~R436), -16%) — on sale
+  * Megaspin | Andro Nuzn 55 | Andro NUZN 55: $66.95 (~R1,163) (was $79.95 (~R1,389), -16%) — on sale
+  * Megaspin | Donic Bluestar A1 | Donic BlueStar A1: $59.95 (~R1,041) (was $72.95 (~R1,267), -18%) — on sale
+  * Megaspin | Butterfly Dignics | Butterfly Dignics Towel: $20.99 (~R365) (was $24.99 (~R434), -16%) — on sale
+  * Dandoy Sports | Andro Nuzn 55 | Andro Nuzn 55: €49.55 (~R937) — weekly special
