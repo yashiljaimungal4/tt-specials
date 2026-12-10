@@ -1,16 +1,16 @@
-Run at 2026-12-10 06:59 SAST
+Run at 2026-12-10 09:30 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 98 products, 98 on special
   Table Tennis 11 /clearance: 101 products, 101 on special
 Checking Racketlon...
-  Racketlon: 129 products checked, 120 on special
+  Racketlon: 128 products checked, 119 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=blade-sale
-  Megaspin blade-sale: 103 products
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=rubber-sale
   Megaspin rubber-sale: blocked today - using 134 products saved 2026-12-09T00:37
+  Megaspin blade-sale: blocked today - using 103 products saved 2026-12-10T06:59
   Megaspin racket-sale: blocked today - using 81 products saved 2026-12-08T23:53
   Megaspin table-sale: blocked today - using 58 products saved 2026-12-10T02:46
   Megaspin robot-sale: blocked today - using 23 products saved 2026-12-09T05:32
