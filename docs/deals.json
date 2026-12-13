@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-13T09:27:43.735423+02:00",
+ "updated": "2026-12-13T21:51:12.936087+02:00",
  "stores": {
   "Table Tennis 11": true,
-  "Racketlon": false,
+  "Racketlon": true,
   "Megaspin": true,
   "Dandoy Sports": true,
   "Butterfly US": true,
@@ -1111,24 +1111,6 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-pongbot-omni-s-plus",
-   "store": "Megaspin",
-   "kind": "robots",
-   "watch": null,
-   "name": "Pongbot Omni S Plus",
-   "url": "https://www.megaspin.net/store/default.asp?pid=pongbot-omni-s-plus",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_pongbot-omni-s-plus.jpg",
-   "price_zar": 13101,
-   "was_zar": 20961,
-   "price_orig": "$749.99",
-   "pct": 38,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "sale",
-   "first_seen": "2026-10-31T16:43:23.528849+02:00"
-  },
-  {
    "id": "joola-us-products-joola-hugo-calderano-carbon-speed-table-tennis-set",
    "store": "JOOLA US",
    "kind": "racket",
@@ -1631,6 +1613,24 @@
    "in_stock": true,
    "where": "weekly",
    "first_seen": "2026-12-07T02:02:19.942519+02:00"
+  },
+  {
+   "id": "table-tennis-11-en-nittaku-wg-5",
+   "store": "Table Tennis 11",
+   "kind": "accessories",
+   "watch": null,
+   "name": "Nittaku WG-5",
+   "url": "https://tabletennis11.com/en/nittaku-wg-5",
+   "image": "https://static.tabletennis11.com/media/catalog/product/cache/de4e0b33a56defa545b6a9081f9acf0e/2/6/26305_26305_62272622a1c837_68025334_SAM09773_jpg.jpg",
+   "price_zar": 453,
+   "was_zar": 697,
+   "price_orig": "€24.02",
+   "pct": 35,
+   "end": null,
+   "end_text": "clearance - while stock lasts",
+   "in_stock": true,
+   "where": "clearance",
+   "first_seen": "2026-12-13T21:51:12.936087+02:00"
   },
   {
    "id": "table-tennis-11-en-38321-donic-shirt-kava",
@@ -4531,6 +4531,24 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
+   "id": "megaspin-store-default-asp-pid-pongbot-omni-s-plus",
+   "store": "Megaspin",
+   "kind": "robots",
+   "watch": null,
+   "name": "Pongbot Omni S Plus",
+   "url": "https://www.megaspin.net/store/default.asp?pid=pongbot-omni-s-plus",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_pongbot-omni-s-plus.jpg",
+   "price_zar": 14847,
+   "was_zar": 20961,
+   "price_orig": "$849.99",
+   "pct": 29,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-12-13T21:51:12.936087+02:00"
+  },
+  {
    "id": "table-tennis-11-en-li-ning-pants-akls255-1-black",
    "store": "Table Tennis 11",
    "kind": "clothing",
@@ -6995,6 +7013,24 @@
    "in_stock": true,
    "where": "weekly",
    "first_seen": "2026-12-07T02:02:19.942519+02:00"
+  },
+  {
+   "id": "table-tennis-11-en-li-ning-ball-case-abju007-7c",
+   "store": "Table Tennis 11",
+   "kind": "bags",
+   "watch": null,
+   "name": "Li-Ning Ball Case ABJU007-7C cream",
+   "url": "https://tabletennis11.com/en/li-ning-ball-case-abju007-7c",
+   "image": "https://static.tabletennis11.com/media/catalog/product/cache/de4e0b33a56defa545b6a9081f9acf0e/3/4/34348_34348_678a16af900c33_84771182_ABJU007-8_jpg_2.jpg",
+   "price_zar": 43,
+   "was_zar": 54,
+   "price_orig": "€2.30",
+   "pct": 20,
+   "end": null,
+   "end_text": "clearance - while stock lasts",
+   "in_stock": true,
+   "where": "clearance",
+   "first_seen": "2026-12-13T21:51:12.936087+02:00"
   },
   {
    "id": "table-tennis-11-en-nittaku-rubber-protection-pita-eco-sheet-5-purple",
@@ -11261,6 +11297,24 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-11-21T07:57:16.580262+02:00"
+  },
+  {
+   "id": "table-tennis-11-en-37937-li-ning-backpack-absw189",
+   "store": "Table Tennis 11",
+   "kind": "bags",
+   "watch": null,
+   "name": "Li-Ning Backpack ABSW189",
+   "url": "https://tabletennis11.com/en/37937-li-ning-backpack-absw189",
+   "image": "https://static.tabletennis11.com/media/catalog/product/cache/de4e0b33a56defa545b6a9081f9acf0e/3/7/37257_ChatGPT-Image-Jun-2-2026-02-33-12-PM_jpg.jpg",
+   "price_zar": 875,
+   "was_zar": 1029,
+   "price_orig": "€46.39",
+   "pct": 15,
+   "end": null,
+   "end_text": "clearance - while stock lasts",
+   "in_stock": true,
+   "where": "clearance",
+   "first_seen": "2026-12-13T21:51:12.936087+02:00"
   },
   {
    "id": "stiga-en-product-cybershape-future-3-star",
