@@ -1,23 +1,23 @@
-Run at 2026-12-13 21:51 SAST
+Run at 2026-12-14 03:44 SAST
 Checking Table Tennis 11...
-  Table Tennis 11 /special-offers: 98 products, 98 on special
+  Table Tennis 11 /special-offers: 76 products, 76 on special
   Table Tennis 11 /clearance: 107 products, 107 on special
 Checking Racketlon...
   Racketlon: 128 products checked, 119 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
-  Megaspin robot-sale: 22 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
+  Megaspin butterfly-clearance-sale: 107 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=table-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-apparel-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
   Megaspin rubber-sale: blocked today - using 135 products saved 2026-12-13T05:14
   Megaspin blade-sale: blocked today - using 104 products saved 2026-12-12T11:19
   Megaspin racket-sale: blocked today - using 80 products saved 2026-12-12T22:37
   Megaspin table-sale: blocked today - using 56 products saved 2026-12-12T05:11
+  Megaspin robot-sale: blocked today - using 22 products saved 2026-12-13T21:51
   Megaspin butterfly-sale: blocked today - using 194 products saved 2026-12-13T07:35
   Megaspin butterfly-racket-sale: blocked today - using 15 products saved 2026-12-12T09:01
   Megaspin butterfly-apparel-sale: blocked today - using 115 products saved 2026-12-12T06:28
-  Megaspin butterfly-clearance-sale: blocked today - using 107 products saved 2026-12-11T23:52
 Checking Dandoy Sports...
   Dandoy Sports /promotion: 203 products, 203 on special
   Dandoy Sports /liquidation: 304 products, 304 on special
@@ -35,12 +35,13 @@ Checking STIGA...
   STIGA /en/category/sale/outlet: 23 products
 No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
+  (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
   (no phones subscribed - alert not sent: Donic Bluestar A1 is on special)
   (no phones subscribed - alert not sent: Donic Bluestar A1 is on special)
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
-  (no phones subscribed - alert not sent: 402 new clothing special)
+  (no phones subscribed - alert not sent: 399 new clothing special)
   (no phones subscribed - alert not sent: 70 new shoe specials)
-Done: 1597 specials live, 476 new alerts, 0 last-day reminders.
+Done: 1577 specials live, 474 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -85,15 +86,16 @@ Done: 1597 specials live, 476 new alerts, 0 last-day reminders.
   STIGA            accessories  2
   STIGA            clothing     18
   STIGA            racket       6
-  Table Tennis 11  accessories  30
-  Table Tennis 11  bags         20
+  Table Tennis 11  accessories  27
+  Table Tennis 11  bags         12
   Table Tennis 11  balls        4
-  Table Tennis 11  blade        17
-  Table Tennis 11  clothing     84
+  Table Tennis 11  blade        13
+  Table Tennis 11  clothing     81
   Table Tennis 11  racket       7
-  Table Tennis 11  rubber       32
+  Table Tennis 11  rubber       30
   Table Tennis 11  shoes        11
-  * Megaspin | Andro Nuzn 55 | Andro NUZN 55: $66.95 (~R1,169) (was $79.95 (~R1,397), -16%) — on sale
+  * Table Tennis 11 | Andro Nuzn 55 | Andro Nuzn 55: €42.60 (~R802) (was €65.53 (~R1,234), -35%) — ends Sun 20 Dec at midnight
+  * Megaspin | Andro Nuzn 55 | Andro NUZN 55: $66.95 (~R1,169) (was $79.95 (~R1,396), -16%) — on sale
   * Megaspin | Donic Bluestar A1 | Donic BlueStar A1: $59.95 (~R1,047) (was $72.95 (~R1,274), -18%) — on sale
-  * Dandoy Sports | Donic Bluestar A1 | Donic BlueStar A1: €43.31 (~R817) — weekly special
-  * Dandoy Sports | Andro Nuzn 55 | Andro Nuzn 55: €49.55 (~R934) — weekly special
+  * Dandoy Sports | Donic Bluestar A1 | Donic BlueStar A1: €43.31 (~R816) — weekly special
+  * Dandoy Sports | Andro Nuzn 55 | Andro Nuzn 55: €49.55 (~R933) — weekly special
