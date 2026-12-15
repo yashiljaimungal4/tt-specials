@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T13:20:55.338998+02:00",
+ "updated": "2026-12-15T15:48:33.111283+02:00",
  "stores": {
   "Table Tennis 11": true,
   "Racketlon": true,
@@ -3475,7 +3475,7 @@
    "watch": null,
    "name": "Yasaka Silver 9",
    "url": "https://tabletennis11.com/en/yasaka-silver-9",
-   "image": "https://static.tabletennis11.com/media/catalog/product/cache/de4e0b33a56defa545b6a9081f9acf0e/5/4/5478_ZRMXd1dVXMca_jpg_1.jpg",
+   "image": "https://static.tabletennis11.com/media/catalog/product/cache/de4e0b33a56defa545b6a9081f9acf0e/5/4/5478_UfTuWg8zCjO3_jpg_1_1.jpg",
    "price_zar": 499,
    "was_zar": 712,
    "price_orig": "€26.34",
@@ -4187,24 +4187,6 @@
    "in_stock": true,
    "where": "clearance",
    "first_seen": "2026-12-10T22:45:37.846500+02:00"
-  },
-  {
-   "id": "megaspin-store-default-asp-pid-pusun-dora-smart-pro",
-   "store": "Megaspin",
-   "kind": "racket",
-   "watch": null,
-   "name": "Pusun Dora Smart Pro w/150 balls",
-   "url": "https://www.megaspin.net/store/default.asp?pid=pusun-dora-smart-pro",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_pusun-dora-smart-pro.jpg",
-   "price_zar": 5266,
-   "was_zar": 7555,
-   "price_orig": "$299.00",
-   "pct": 30,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "sale",
-   "first_seen": "2026-12-02T14:24:08.282550+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-j-united-pro-18",
@@ -10819,7 +10801,7 @@
    "watch": null,
    "name": "Li-Ning Backpack ABSW189",
    "url": "https://tabletennis11.com/en/37937-li-ning-backpack-absw189",
-   "image": "https://static.tabletennis11.com/media/catalog/product/cache/de4e0b33a56defa545b6a9081f9acf0e/3/7/37257_ChatGPT-Image-Jun-2-2026-02-33-12-PM_jpg.jpg",
+   "image": "https://static.tabletennis11.com/media/catalog/product/cache/de4e0b33a56defa545b6a9081f9acf0e/3/7/37257_ABSW189-3_jpg_1.jpg",
    "price_zar": 878,
    "was_zar": 1033,
    "price_orig": "€46.39",
