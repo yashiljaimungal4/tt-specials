@@ -1,20 +1,20 @@
-Run at 2026-12-16 17:55 SAST
+Run at 2026-12-16 21:52 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 85 products, 85 on special
-  Table Tennis 11 /clearance: 104 products, 104 on special
+  Table Tennis 11 /clearance: 103 products, 103 on special
 Checking Racketlon...
   Racketlon: 128 products checked, 119 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
-  Megaspin butterfly-sale: 192 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
+  Megaspin racket-sale: 81 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=rubber-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
   Megaspin rubber-sale: blocked today - using 134 products saved 2026-12-15T13:20
   Megaspin blade-sale: blocked today - using 102 products saved 2026-12-16T10:26
-  Megaspin racket-sale: blocked today - using 83 products saved 2026-12-15T10:54
   Megaspin table-sale: blocked today - using 57 products saved 2026-12-16T06:43
   Megaspin robot-sale: blocked today - using 21 products saved 2026-12-15T15:48
+  Megaspin butterfly-sale: blocked today - using 192 products saved 2026-12-16T17:55
   Megaspin butterfly-racket-sale: blocked today - using 15 products saved 2026-12-16T08:56
   Megaspin butterfly-apparel-sale: blocked today - using 115 products saved 2026-12-16T07:12
   Megaspin butterfly-clearance-sale: blocked today - using 107 products saved 2026-12-16T03:01
@@ -44,7 +44,7 @@ No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
   (no phones subscribed - alert not sent: 397 new clothing special)
   (no phones subscribed - alert not sent: 70 new shoe specials)
-Done: 1577 specials live, 472 new alerts, 0 last-day reminders.
+Done: 1574 specials live, 472 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -81,7 +81,7 @@ Done: 1577 specials live, 472 new alerts, 0 last-day reminders.
   Megaspin         balls        2
   Megaspin         blade        110
   Megaspin         clothing     159
-  Megaspin         racket       98
+  Megaspin         racket       96
   Megaspin         robots       21
   Megaspin         rubber       140
   Megaspin         shoes        28
@@ -94,7 +94,7 @@ Done: 1577 specials live, 472 new alerts, 0 last-day reminders.
   Table Tennis 11  balls        4
   Table Tennis 11  blade        15
   Table Tennis 11  clothing     79
-  Table Tennis 11  racket       7
+  Table Tennis 11  racket       6
   Table Tennis 11  rubber       32
   Table Tennis 11  shoes        11
   * Table Tennis 11 | Andro Nuzn 55 | Andro Nuzn 55: €42.60 (~R808) (was €65.53 (~R1,242), -35%) — ends Sun 20 Dec at midnight
