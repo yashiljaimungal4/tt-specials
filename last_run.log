@@ -1,22 +1,22 @@
-Run at 2026-12-17 18:26 SAST
+Run at 2026-12-17 19:19 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 86 products, 86 on special
   Table Tennis 11 /clearance: 102 products, 102 on special
 Checking Racketlon...
   Racketlon: 128 products checked, 119 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=table-sale
-  Megaspin table-sale: 53 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-apparel-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-apparel-sale
+  Megaspin butterfly-apparel-sale: 115 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=blade-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
   Megaspin rubber-sale: blocked today - using 134 products saved 2026-12-16T22:25
   Megaspin blade-sale: blocked today - using 102 products saved 2026-12-16T10:26
   Megaspin racket-sale: blocked today - using 81 products saved 2026-12-16T21:52
+  Megaspin table-sale: blocked today - using 53 products saved 2026-12-17T18:26
   Megaspin robot-sale: blocked today - using 21 products saved 2026-12-17T13:35
   Megaspin butterfly-sale: blocked today - using 192 products saved 2026-12-16T17:55
   Megaspin butterfly-racket-sale: blocked today - using 15 products saved 2026-12-16T08:56
-  Megaspin butterfly-apparel-sale: blocked today - using 115 products saved 2026-12-16T07:12
   Megaspin butterfly-clearance-sale: blocked today - using 107 products saved 2026-12-17T01:55
 Checking Dandoy Sports...
   Dandoy Sports /promotion: 200 products, 200 on special
