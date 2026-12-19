@@ -1,20 +1,19 @@
-Run at 2026-12-19 18:01 SAST
+Run at 2026-12-19 20:15 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 86 products, 86 on special
-  Table Tennis 11 /clearance: 100 products, 100 on special
+  Table Tennis 11 /clearance: 99 products, 99 on special
 Checking Racketlon...
   Racketlon: 127 products checked, 118 on special
 Checking Megaspin...
   HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
-  Megaspin table-sale: 53 products
+  Megaspin robot-sale: 21 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=blade-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
   Megaspin rubber-sale: blocked today - using 135 products saved 2026-12-18T20:46
   Megaspin blade-sale: blocked today - using 102 products saved 2026-12-18T13:10
   Megaspin racket-sale: blocked today - using 82 products saved 2026-12-18T18:54
-  Megaspin robot-sale: blocked today - using 21 products saved 2026-12-17T13:35
+  Megaspin table-sale: blocked today - using 53 products saved 2026-12-19T18:01
   Megaspin butterfly-sale: blocked today - using 190 products saved 2026-12-18T18:10
   Megaspin butterfly-racket-sale: blocked today - using 15 products saved 2026-12-17T23:56
   Megaspin butterfly-apparel-sale: blocked today - using 115 products saved 2026-12-19T12:38
@@ -42,7 +41,7 @@ No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
   (no phones subscribed - alert not sent: 386 new clothing special)
   (no phones subscribed - alert not sent: 70 new shoe specials)
-Done: 1539 specials live, 461 new alerts, 0 last-day reminders.
+Done: 1538 specials live, 461 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -85,7 +84,7 @@ Done: 1539 specials live, 461 new alerts, 0 last-day reminders.
   Megaspin         shoes        28
   Megaspin         tables       54
   Table Tennis 11  accessories  30
-  Table Tennis 11  bags         13
+  Table Tennis 11  bags         12
   Table Tennis 11  balls        4
   Table Tennis 11  blade        15
   Table Tennis 11  clothing     77

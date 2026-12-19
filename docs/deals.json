@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T18:01:09.759014+02:00",
+ "updated": "2026-12-19T20:15:04.142161+02:00",
  "stores": {
   "Table Tennis 11": true,
   "Racketlon": true,
@@ -4157,7 +4157,7 @@
    "store": "Megaspin",
    "kind": "robots",
    "watch": null,
-   "name": "Pongbot Omni S Pro",
+   "name": "Pongbot Omni S Pro w/250 Free Balls",
    "url": "https://www.megaspin.net/store/default.asp?pid=pongbot-omni-s-pro",
    "image": "https://cdn.megaspin.net/store/images/products/zoom_pongbot-omni-s-pro.jpg?v=2",
    "price_zar": 20410,
@@ -6688,24 +6688,6 @@
    "end_text": "on sale",
    "in_stock": true,
    "where": "sale",
-   "first_seen": "2026-10-31T16:43:23.528849+02:00"
-  },
-  {
-   "id": "table-tennis-11-en-tibhar-double-cover-shanghai",
-   "store": "Table Tennis 11",
-   "kind": "bags",
-   "watch": null,
-   "name": "Tibhar Double Cover Shanghai",
-   "url": "https://tabletennis11.com/en/tibhar-double-cover-shanghai",
-   "image": "https://static.tabletennis11.com/media/catalog/product/cache/de4e0b33a56defa545b6a9081f9acf0e/1/7/17356_17356_5bb4d68ab31eb3_07953702_IMG_9401-shanghai-double_jpg_1.jpg",
-   "price_zar": 302,
-   "was_zar": 378,
-   "price_orig": "€15.94",
-   "pct": 20,
-   "end": null,
-   "end_text": "clearance - while stock lasts",
-   "in_stock": true,
-   "where": "clearance",
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
@@ -12667,24 +12649,6 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-kettler-outdoor-conv-top",
-   "store": "Megaspin",
-   "kind": "tables",
-   "watch": null,
-   "name": "KETTLER Outdoor Conversion Top",
-   "url": "https://www.megaspin.net/store/default.asp?pid=kettler-outdoor-conv-top",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_kettler-outdoor-conv-top.jpg",
-   "price_zar": 14181,
-   "was_zar": 15973,
-   "price_orig": "$799.00",
-   "pct": 11,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "sale",
-   "first_seen": "2026-12-16T06:43:11.919691+02:00"
-  },
-  {
    "id": "megaspin-store-default-asp-pid-pusun-dora-pro",
    "store": "Megaspin",
    "kind": "racket",
@@ -12701,6 +12665,24 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-11-24T08:00:59.569147+02:00"
+  },
+  {
+   "id": "megaspin-store-default-asp-pid-kettler-outdoor-conv-top",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "KETTLER Outdoor Conversion Top",
+   "url": "https://www.megaspin.net/store/default.asp?pid=kettler-outdoor-conv-top",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_kettler-outdoor-conv-top.jpg",
+   "price_zar": 14181,
+   "was_zar": 15973,
+   "price_orig": "$799.00",
+   "pct": 11,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-12-16T06:43:11.919691+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-b-silicone-bracelet",
