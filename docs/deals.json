@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:25:14.506588+02:00",
+ "updated": "2026-12-22T00:00:02.964339+02:00",
  "stores": {
   "Table Tennis 11": true,
   "Racketlon": true,
@@ -12127,24 +12127,6 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-pusun-dora-pro",
-   "store": "Megaspin",
-   "kind": "racket",
-   "watch": null,
-   "name": "Pusun Dora Pro w/150 Balls, Catch Net and Ball Picker",
-   "url": "https://www.megaspin.net/store/default.asp?pid=pusun-dora-pro",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_pusun-dora-pro.jpg",
-   "price_zar": 14179,
-   "was_zar": 15953,
-   "price_orig": "$799.00",
-   "pct": 11,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "sale",
-   "first_seen": "2026-11-24T08:00:59.569147+02:00"
-  },
-  {
    "id": "megaspin-store-default-asp-pid-kettler-outdoor-conv-top",
    "store": "Megaspin",
    "kind": "tables",
@@ -12161,6 +12143,24 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-12-16T06:43:11.919691+02:00"
+  },
+  {
+   "id": "megaspin-store-default-asp-pid-pusun-dora-pro",
+   "store": "Megaspin",
+   "kind": "racket",
+   "watch": null,
+   "name": "Pusun Dora Pro w/150 Balls, Catch Net and Ball Picker",
+   "url": "https://www.megaspin.net/store/default.asp?pid=pusun-dora-pro",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_pusun-dora-pro.jpg",
+   "price_zar": 14179,
+   "was_zar": 15953,
+   "price_orig": "$799.00",
+   "pct": 11,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-11-24T08:00:59.569147+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-b-silicone-bracelet",
@@ -12253,13 +12253,13 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-b-r40p-12",
+   "id": "megaspin-store-default-asp-pid-b-wakaba-2000",
    "store": "Megaspin",
-   "kind": "balls",
+   "kind": "racket",
    "watch": null,
-   "name": "Butterfly 3-Star Ball R40+ - Pack of 12",
-   "url": "https://www.megaspin.net/store/default.asp?pid=b-r40p-12",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-r40p-12.jpg",
+   "name": "Butterfly Wakaba 2000",
+   "url": "https://www.megaspin.net/store/default.asp?pid=b-wakaba-2000",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-wakaba-2000.jpg",
    "price_zar": 543,
    "was_zar": 603,
    "price_orig": "$30.59",
@@ -12271,13 +12271,13 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-b-wakaba-2000",
+   "id": "megaspin-store-default-asp-pid-b-r40p-12",
    "store": "Megaspin",
-   "kind": "racket",
+   "kind": "balls",
    "watch": null,
-   "name": "Butterfly Wakaba 2000",
-   "url": "https://www.megaspin.net/store/default.asp?pid=b-wakaba-2000",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-wakaba-2000.jpg",
+   "name": "Butterfly 3-Star Ball R40+ - Pack of 12",
+   "url": "https://www.megaspin.net/store/default.asp?pid=b-r40p-12",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-r40p-12.jpg",
    "price_zar": 543,
    "was_zar": 603,
    "price_orig": "$30.59",
