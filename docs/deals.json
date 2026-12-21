@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:46:31.555925+02:00",
+ "updated": "2026-12-21T22:25:14.506588+02:00",
  "stores": {
   "Table Tennis 11": true,
   "Racketlon": true,
@@ -12127,24 +12127,6 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-kettler-outdoor-conv-top",
-   "store": "Megaspin",
-   "kind": "tables",
-   "watch": null,
-   "name": "KETTLER Outdoor Conversion Top",
-   "url": "https://www.megaspin.net/store/default.asp?pid=kettler-outdoor-conv-top",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_kettler-outdoor-conv-top.jpg",
-   "price_zar": 14179,
-   "was_zar": 15971,
-   "price_orig": "$799.00",
-   "pct": 11,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "sale",
-   "first_seen": "2026-12-16T06:43:11.919691+02:00"
-  },
-  {
    "id": "megaspin-store-default-asp-pid-pusun-dora-pro",
    "store": "Megaspin",
    "kind": "racket",
@@ -12161,6 +12143,24 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-11-24T08:00:59.569147+02:00"
+  },
+  {
+   "id": "megaspin-store-default-asp-pid-kettler-outdoor-conv-top",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "KETTLER Outdoor Conversion Top",
+   "url": "https://www.megaspin.net/store/default.asp?pid=kettler-outdoor-conv-top",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_kettler-outdoor-conv-top.jpg",
+   "price_zar": 14179,
+   "was_zar": 15971,
+   "price_orig": "$799.00",
+   "pct": 11,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-12-16T06:43:11.919691+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-b-silicone-bracelet",
