@@ -1,22 +1,22 @@
-Run at 2026-12-21 14:52 SAST
+Run at 2026-12-21 21:46 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 84 products, 84 on special
   Table Tennis 11 /clearance: 97 products, 97 on special
 Checking Racketlon...
-  Racketlon: 127 products checked, 118 on special
+  Racketlon: 126 products checked, 117 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-apparel-sale
-  Megaspin butterfly-apparel-sale: 115 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=table-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=table-sale
+  Megaspin table-sale: 53 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=blade-sale
   Megaspin rubber-sale: blocked today - using 135 products saved 2026-12-20T20:14
   Megaspin blade-sale: blocked today - using 102 products saved 2026-12-20T12:44
   Megaspin racket-sale: blocked today - using 81 products saved 2026-12-20T18:17
-  Megaspin table-sale: blocked today - using 53 products saved 2026-12-19T18:01
   Megaspin robot-sale: blocked today - using 21 products saved 2026-12-19T20:15
   Megaspin butterfly-sale: blocked today - using 190 products saved 2026-12-20T17:38
   Megaspin butterfly-racket-sale: blocked today - using 15 products saved 2026-12-19T23:05
+  Megaspin butterfly-apparel-sale: blocked today - using 115 products saved 2026-12-21T14:52
   Megaspin butterfly-clearance-sale: blocked today - using 103 products saved 2026-12-20T23:22
 Checking Dandoy Sports...
   Dandoy Sports /promotion: 200 products, 200 on special
@@ -26,7 +26,7 @@ Checking Butterfly US...
 Checking JOOLA US...
   JOOLA US: 157 table tennis products, 28 on special
 Checking JOOLA Europe...
-  JOOLA Europe: 181 table tennis products, 105 on special
+  JOOLA Europe: 181 table tennis products, 55 on special
 Checking Donic...
   Donic: 49 products checked, 0 on special
 Checking STIGA...
@@ -38,9 +38,9 @@ No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Donic Bluestar A1 is on special)
   (no phones subscribed - alert not sent: Donic Bluestar A1 is on special)
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
-  (no phones subscribed - alert not sent: 379 new clothing special)
-  (no phones subscribed - alert not sent: 70 new shoe specials)
-Done: 1533 specials live, 453 new alerts, 0 last-day reminders.
+  (no phones subscribed - alert not sent: 377 new clothing special)
+  (no phones subscribed - alert not sent: 69 new shoe specials)
+Done: 1491 specials live, 450 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -59,14 +59,12 @@ Done: 1533 specials live, 453 new alerts, 0 last-day reminders.
   Dandoy Sports    racket       7
   Dandoy Sports    rubber       33
   Dandoy Sports    shoes        17
-  JOOLA Europe     accessories  4
-  JOOLA Europe     bags         6
-  JOOLA Europe     blade        11
-  JOOLA Europe     clothing     17
-  JOOLA Europe     racket       28
-  JOOLA Europe     rubber       5
-  JOOLA Europe     shoes        1
-  JOOLA Europe     tables       13
+  JOOLA Europe     accessories  1
+  JOOLA Europe     bags         4
+  JOOLA Europe     blade        6
+  JOOLA Europe     racket       17
+  JOOLA Europe     rubber       4
+  JOOLA Europe     tables       11
   JOOLA US         accessories  2
   JOOLA US         bags         2
   JOOLA US         racket       1
