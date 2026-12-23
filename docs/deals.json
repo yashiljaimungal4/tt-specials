@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-23T19:11:22.449444+02:00",
+ "updated": "2026-12-23T20:10:35.860906+02:00",
  "stores": {
   "Table Tennis 11": true,
-  "Racketlon": false,
+  "Racketlon": true,
   "Megaspin": true,
   "Dandoy Sports": true,
   "Butterfly US": true,
@@ -7609,24 +7609,6 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-b-europa-25",
-   "store": "Megaspin",
-   "kind": "tables",
-   "watch": null,
-   "name": "Butterfly Europa 25 - Blue",
-   "url": "https://www.megaspin.net/store/default.asp?pid=b-europa-25",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-europa-25.jpg?v=4",
-   "price_zar": 32776,
-   "was_zar": 40970,
-   "price_orig": "$1,839.99",
-   "pct": 20,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "sale",
-   "first_seen": "2026-10-31T16:43:23.528849+02:00"
-  },
-  {
    "id": "megaspin-store-default-asp-pid-b-europa-25-black",
    "store": "Megaspin",
    "kind": "tables",
@@ -7681,22 +7663,22 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-b-octet-25-black",
+   "id": "megaspin-store-default-asp-pid-b-europa-25",
    "store": "Megaspin",
    "kind": "tables",
    "watch": null,
-   "name": "Butterfly Octet 25 - Black",
-   "url": "https://www.megaspin.net/store/default.asp?pid=b-octet-25-black",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-octet-25-black.jpg",
-   "price_zar": 35198,
-   "was_zar": 43998,
-   "price_orig": "$1,975.99",
+   "name": "Butterfly Europa 25 - Blue",
+   "url": "https://www.megaspin.net/store/default.asp?pid=b-europa-25",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-europa-25.jpg?v=4",
+   "price_zar": 32776,
+   "was_zar": 40970,
+   "price_orig": "$1,839.99",
    "pct": 20,
    "end": null,
    "end_text": "on sale",
    "in_stock": true,
    "where": "sale",
-   "first_seen": "2026-11-14T14:12:56.099656+02:00"
+   "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-b-octet-25",
@@ -7715,6 +7697,24 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
+  },
+  {
+   "id": "megaspin-store-default-asp-pid-b-octet-25-black",
+   "store": "Megaspin",
+   "kind": "tables",
+   "watch": null,
+   "name": "Butterfly Octet 25 - Black",
+   "url": "https://www.megaspin.net/store/default.asp?pid=b-octet-25-black",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-octet-25-black.jpg",
+   "price_zar": 35198,
+   "was_zar": 43998,
+   "price_orig": "$1,975.99",
+   "pct": 20,
+   "end": null,
+   "end_text": "on sale",
+   "in_stock": true,
+   "where": "sale",
+   "first_seen": "2026-11-14T14:12:56.099656+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-b-amicus-prime",
@@ -14107,13 +14107,13 @@
    "first_seen": "2026-11-08T12:41:54.265956+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-mk-conv-top-dx-green",
+   "id": "megaspin-store-default-asp-pid-mk-conv-top-dx-blue",
    "store": "Megaspin",
    "kind": "tables",
    "watch": null,
-   "name": "Martin Kilpatrick Pool Table Conversion Top DX - Green",
-   "url": "https://www.megaspin.net/store/default.asp?pid=mk-conv-top-dx-green",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_mk-conv-top-dx-green.jpg",
+   "name": "Martin Kilpatrick Pool Table Conversion Top DX - Blue",
+   "url": "https://www.megaspin.net/store/default.asp?pid=mk-conv-top-dx-blue",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_mk-conv-top-dx-blue.jpg",
    "price_zar": 14428,
    "was_zar": 16032,
    "price_orig": "$809.99",
@@ -14125,13 +14125,13 @@
    "first_seen": "2026-11-14T14:12:56.099656+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-mk-conv-top-dx-blue",
+   "id": "megaspin-store-default-asp-pid-mk-conv-top-dx-green",
    "store": "Megaspin",
    "kind": "tables",
    "watch": null,
-   "name": "Martin Kilpatrick Pool Table Conversion Top DX - Blue",
-   "url": "https://www.megaspin.net/store/default.asp?pid=mk-conv-top-dx-blue",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_mk-conv-top-dx-blue.jpg",
+   "name": "Martin Kilpatrick Pool Table Conversion Top DX - Green",
+   "url": "https://www.megaspin.net/store/default.asp?pid=mk-conv-top-dx-green",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_mk-conv-top-dx-green.jpg",
    "price_zar": 14428,
    "was_zar": 16032,
    "price_orig": "$809.99",
