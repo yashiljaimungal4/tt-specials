@@ -1,12 +1,11 @@
-Run at 2026-12-23 14:11 SAST
+Run at 2026-12-23 19:11 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 84 products, 84 on special
   Table Tennis 11 /clearance: 95 products, 95 on special
 Checking Racketlon...
   Racketlon: 0 products checked, 0 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
-  Megaspin butterfly-clearance-sale: 102 products
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-apparel-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-apparel-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=table-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
@@ -18,9 +17,10 @@ Checking Megaspin...
   Megaspin butterfly-sale: blocked today - using 188 products saved 2026-12-22T19:29
   Megaspin butterfly-racket-sale: blocked today - using 15 products saved 2026-12-22T00:00
   Megaspin butterfly-apparel-sale: blocked today - using 115 products saved 2026-12-21T14:52
+  Megaspin butterfly-clearance-sale: blocked today - using 102 products saved 2026-12-23T14:11
 Checking Dandoy Sports...
   Dandoy Sports /promotion: 200 products, 200 on special
-  Dandoy Sports /liquidation: 304 products, 304 on special
+  Dandoy Sports /liquidation: 284 products, 284 on special
 Checking Butterfly US...
   Butterfly US: 124 sale items
 Checking JOOLA US...
@@ -38,9 +38,9 @@ No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Donic Bluestar A1 is on special)
   (no phones subscribed - alert not sent: Donic Bluestar A1 is on special)
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
-  (no phones subscribed - alert not sent: 373 new clothing special)
-  (no phones subscribed - alert not sent: 69 new shoe specials)
-Done: 1488 specials live, 446 new alerts, 0 last-day reminders.
+  (no phones subscribed - alert not sent: 359 new clothing special)
+  (no phones subscribed - alert not sent: 68 new shoe specials)
+Done: 1468 specials live, 431 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -51,14 +51,14 @@ Done: 1488 specials live, 446 new alerts, 0 last-day reminders.
   Butterfly US     rubber       1
   Butterfly US     shoes        13
   Butterfly US     tables       30
-  Dandoy Sports    accessories  56
-  Dandoy Sports    bags         34
+  Dandoy Sports    accessories  54
+  Dandoy Sports    bags         33
   Dandoy Sports    balls        4
   Dandoy Sports    blade        24
-  Dandoy Sports    clothing     329
+  Dandoy Sports    clothing     313
   Dandoy Sports    racket       7
   Dandoy Sports    rubber       33
-  Dandoy Sports    shoes        17
+  Dandoy Sports    shoes        16
   JOOLA Europe     accessories  1
   JOOLA Europe     bags         4
   JOOLA Europe     blade        6
