@@ -1,21 +1,21 @@
-Run at 2026-12-24 19:55 SAST
+Run at 2026-12-24 21:54 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 84 products, 84 on special
   Table Tennis 11 /clearance: 95 products, 95 on special
 Checking Racketlon...
-  Racketlon: 125 products checked, 116 on special
+  Racketlon: 0 products checked, 0 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
-  Megaspin butterfly-racket-sale: 15 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
+  Megaspin racket-sale: 82 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=rubber-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=table-sale
   Megaspin rubber-sale: blocked today - using 136 products saved 2026-12-23T00:54
   Megaspin blade-sale: blocked today - using 100 products saved 2026-12-24T19:10
-  Megaspin racket-sale: blocked today - using 80 products saved 2026-12-22T22:20
   Megaspin table-sale: blocked today - using 53 products saved 2026-12-23T20:10
   Megaspin robot-sale: blocked today - using 22 products saved 2026-12-24T00:45
   Megaspin butterfly-sale: blocked today - using 189 products saved 2026-12-24T14:19
+  Megaspin butterfly-racket-sale: blocked today - using 15 products saved 2026-12-24T19:55
   Megaspin butterfly-apparel-sale: blocked today - using 114 products saved 2026-12-23T21:57
   Megaspin butterfly-clearance-sale: blocked today - using 102 products saved 2026-12-23T14:11
 Checking Dandoy Sports...
@@ -41,7 +41,7 @@ No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
   (no phones subscribed - alert not sent: 361 new clothing special)
   (no phones subscribed - alert not sent: 68 new shoe specials)
-Done: 1468 specials live, 434 new alerts, 0 last-day reminders.
+Done: 1470 specials live, 434 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -76,7 +76,7 @@ Done: 1468 specials live, 434 new alerts, 0 last-day reminders.
   Megaspin         balls        2
   Megaspin         blade        108
   Megaspin         clothing     154
-  Megaspin         racket       95
+  Megaspin         racket       97
   Megaspin         robots       22
   Megaspin         rubber       143
   Megaspin         shoes        28
