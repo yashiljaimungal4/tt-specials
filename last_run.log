@@ -1,9 +1,9 @@
-Run at 2026-12-25 21:43 SAST
+Run at 2026-12-26 00:40 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 84 products, 84 on special
   Table Tennis 11 /clearance: 94 products, 94 on special
 Checking Racketlon...
-  Racketlon: 125 products checked, 116 on special
+  Racketlon: 0 products checked, 0 on special
 Checking Megaspin...
   HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
