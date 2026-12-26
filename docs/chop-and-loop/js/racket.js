@@ -20,10 +20,11 @@ function connect(c) {
   link = new PhoneLink(c, { onMsg, onStatus });
   link.connect();
 }
-function onStatus(s) {
-  if (s === 'connecting') $('#connMsg').textContent = 'Connecting to your TV…';
-  else if (s === 'connected') { $('#connMsg').textContent = 'Connected'; show(st.q0 ? 's-menu' : 's-perm'); if (st.q0) { renderMenu(); sendMenu(); } }
-  else if (s === 'no-tv') { $('#connMsg').textContent = 'No TV found with that code. Check the code on the TV.'; $('#codeForm').classList.remove('hidden'); }
+function onStatus(s, info) {
+  if (s === 'connecting') $('#connMsg').textContent = info || 'Connecting to your TV…';
+  else if (s === 'connected') { $('#connMsg').textContent = 'Connected'; st.via = info; show(st.q0 ? 's-menu' : 's-perm'); if (st.q0) { renderMenu(); sendMenu(); } }
+  else if (s === 'no-tv') { $('#connMsg').textContent = 'Can\'t find a TV with code ' + code + '. Make sure tv.html is open on the TV and the code matches, or type it below.'; $('#codeForm').classList.remove('hidden'); }
+  else if (s === 'error' && info === 'relay-unreachable') { $('#connMsg').textContent = 'Can\'t reach the internet from this phone. Check Wi-Fi or data, then tap the code box to retry.'; $('#codeForm').classList.remove('hidden'); }
   else if (s === 'closed' || s === 'error') { show('s-connect'); $('#connMsg').textContent = 'Lost the TV. Reconnecting…'; setTimeout(() => connect(code), 1500); }
 }
 $('#codeForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#codeIn').value.trim().toUpperCase(); if (v.length === 4) { location.hash = v; connect(v); } });

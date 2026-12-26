@@ -114,9 +114,9 @@ const link = new TVLink({
       $('#codeBig').textContent = code; $('#url').textContent = url;
       try { const qr = qrcode(0, 'M'); qr.addData(url); qr.make(); $('#qr').innerHTML = qr.createImgTag(8, 8); } catch (e) { $('#qr').textContent = url; }
       $('#status').textContent = 'Waiting for your phone…'; $('#status').className = 'status';
-    } else if (s === 'phone') { $('#status').textContent = 'Phone connected. Calibrate on the phone.'; $('#status').className = 'status ok'; bat.connected = true; bat.source = 'phone'; pushState(); }
+    } else if (s === 'phone') { $('#status').textContent = 'Phone connected' + (code === 'relay' ? ' (via internet relay)' : '') + '. Calibrate on the phone.'; $('#status').className = 'status ok'; bat.connected = true; bat.source = 'phone'; pushState(); }
     else if (s === 'phone-left') { $('#status').textContent = 'Phone disconnected. Scan again to reconnect.'; $('#status').className = 'status'; bat.connected = false; }
-    else if (s === 'error') { $('#status').textContent = 'Connection problem (' + code + '). Check your internet, then reload.'; }
+    else if (s === 'error') { $('#status').textContent = '' + code + ' Check the TV\'s internet, then reload.'; }
   },
   onMsg: d => {
     const lag = +params.get('lag') || 0;              // test hook: simulate a slow network
@@ -163,7 +163,7 @@ function frame(now) {
   const real = now / 1000;
   if (match && screen !== 'lobby') {
     const prevPhase = match.phase;
-    match.update(dt, real);
+    match.maxWait = link.via === 'relay' ? 0.55 : 0.28; match.update(dt, real);
     if (match.phase !== prevPhase) hud();
   }
   R.draw(screen === 'lobby' ? null : match, bat, real, dt, { spinColors: match && match.diff.id !== 'pro', spinTop, sinceHit: real - lastHitReal, marker: { landing } });

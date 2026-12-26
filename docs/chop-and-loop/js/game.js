@@ -185,7 +185,7 @@ export class Match {
   _tryResolve() {
     const pd = this.pending;
     const haveData = this.bat.latestTime() >= pd.real + 0.03;
-    if (!haveData && this.real - pd.real < 0.28) return;   // wait for the phone (lag compensation)
+    if (!haveData && this.real - pd.real < (this.maxWait || 0.28)) return;   // wait for the phone (lag compensation)
     this.pending = null;
     this._playerHit(pd);
   }
