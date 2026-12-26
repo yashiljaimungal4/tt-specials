@@ -46,7 +46,7 @@ function hud() {
   const [a, c] = match.score;
   $('#mid').textContent = a >= 10 && c >= 10 ? (a === c ? 'DEUCE' : 'ADVANTAGE') : (a === 10 || c === 10) ? 'GAME POINT' : 'FIRST TO 11';
   const h = $('#hint');
-  if (match.phase === 'serve' && match.server === 'p') { h.textContent = mouseMode ? 'Your serve: press SPACE to toss, then swipe' : 'Your serve: tap your phone to toss, then swing'; h.classList.remove('hidden'); }
+  if (match.phase === 'serve' && match.server === 'p') { h.textContent = mouseMode ? 'Your serve: press SPACE to toss, then swipe' : 'Your serve: flick the phone up to toss, then swing'; h.classList.remove('hidden'); }
   else h.classList.add('hidden');
   pushState();
 }
@@ -61,7 +61,7 @@ function cfgLine() {
 // ---------------- match ----------------
 function startMatch() {
   const O = OPPS[cfg.opp], D = DIFFS[cfg.diff];
-  R.setOpp(O); R.setPlayers(O, ME); R.setRubberColors(cfg.fh, cfg.bh);
+  R.setOpp(O); R.setPlayers(O); R.setRubberColors(cfg.fh, cfg.bh);
   $('#oppNm').textContent = O.short;
   match = new Match({
     opp: O, diff: D, fh: P.RUBBERS[cfg.fh], bh: P.RUBBERS[cfg.bh], bat,
@@ -121,8 +121,8 @@ const link = new TVLink({
   onMsg: d => {
     const lag = +params.get('lag') || 0;              // test hook: simulate a slow network
     if (lag && !d.__late) { setTimeout(() => link.onMsg(Object.assign(d, { __late: 1 })), lag); return; }
-    if (d.t === 's') bat.push({ t: link.toTV(d.ts), face: d.f, up: d.u, v: d.v });
-    else if (d.t === 'toss') { audio(); if (match && screen === 'play') match.toss(d.ts != null ? link.toTV(d.ts) : undefined); }
+    if (d.t === 's') bat.push({ t: link.toTV(d.ts), face: d.f, up: d.u, v: d.v, w: d.w || [0, 0, 0] });
+    else if (d.t === 'toss') { audio(); if (match && screen === 'play') match.toss(d.ts != null ? link.toTV(d.ts) : undefined, d.vz); }
     else if (d.t === 'menu') { cfg = Object.assign(cfg, d.cfg); cfgLine(); $('#status').textContent = 'Ready. Press Start on your phone.'; }
     else if (d.t === 'start') { cfg = Object.assign(cfg, d.cfg); audio(); startMatch(); }
     else if (d.t === 'menuReq') { match = null; setScreen('lobby'); }
@@ -180,10 +180,10 @@ function frame(now) {
   const real = now / 1000;
   if (match && screen !== 'lobby') {
     const prevPhase = match.phase;
-    match.maxWait = Math.min(0.9, Math.max(0.25, link.rtt / 1000 * 0.75 + 0.12)); match.update(dt, real);
+    match.lag = bat.source === 'phone' ? link.rtt / 2000 + 0.02 : 0; match.maxWait = Math.min(0.9, Math.max(0.25, link.rtt / 1000 * 0.75 + 0.12)); match.update(dt, real);
     if (match.phase !== prevPhase) hud();
   }
-  R.draw(screen === 'lobby' ? null : match, bat, real, dt, { spinColors: match && match.diff.id !== 'pro', spinTop, sinceHit: real - lastHitReal, marker: { landing } });
+  R.draw(screen === 'lobby' ? null : match, bat, real, dt, { lead: bat.source === 'phone' ? link.rtt / 2000 : 0, spinColors: match && match.diff.id !== 'pro', spinTop, sinceHit: real - lastHitReal, marker: { landing } });
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

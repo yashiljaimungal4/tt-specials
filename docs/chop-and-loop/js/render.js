@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { TABLE, HL, HW } from './physics.js';
-import { makeAthlete, makePaddle, poseAthlete, newAnim, std, mesh } from './athlete.js';
+import { makePaddle, newAnim, std, mesh } from './athlete.js';
 
 const TH = TABLE.H, NET_H = TABLE.netH, NET_W = TABLE.netHalf;
 export const G2T = (v, out = new THREE.Vector3()) => out.set(v.x, v.z, -v.y);
@@ -115,14 +115,14 @@ export class Renderer {
     for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.042, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false })); r.rotation.x = -Math.PI / 2; r.position.y = 0.002; S.add(r); M.rings.push(r); }
     M.marker = new THREE.Mesh(new THREE.RingGeometry(0.055, 0.07, 40), new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0.85, depthWrite: false })); M.marker.rotation.x = -Math.PI / 2; M.marker.position.y = 0.003; S.add(M.marker);
   }
-  setPlayers(opp, me) {
+  // first-person: no bodies, just the two rackets
+  setPlayers(opp) {
     const S = this.scene, M = this.M;
-    for (const k of ['me', 'opp']) if (M[k]) { S.remove(M[k].root); S.remove(M[k + 'Pad'].g); }
-    M.me = makeAthlete(S, me, 0.7);
+    for (const k of ['mePad', 'oppPad']) if (M[k]) S.remove(M[k].g);
+    M.me = null; M.opp = null;
     M.mePad = makePaddle(0xc8202a, 0x1d1d22); S.add(M.mePad.g);
-    M.opp = makeAthlete(S, opp, 1);
-    M.oppPad = makePaddle(opp.rubA, opp.rubB); S.add(M.oppPad.g);
-    this.oppId = opp.id;
+    M.oppPad = makePaddle(opp.rubA, opp.rubB); M.oppPad.g.scale.setScalar(1.25); S.add(M.oppPad.g);
+    this.oppId = opp.id; this.oppPos = new THREE.Vector3(0, 0.25, -(opp.depth + 0.1));
   }
   setRubberColors(fhId, bhId) {
     const col = { grip: 0xc8202a, tempo: 0x1d1d22, soft: 0xb3262e, pips: 0x2b2b2b };
@@ -131,7 +131,7 @@ export class Renderer {
   resize() {
     const w = innerWidth, h = innerHeight;
     this.R.setSize(w, h, false); this.cam.aspect = w / h;
-    this.cam.fov = w >= h ? 42 : 62; this.cam.updateProjectionMatrix();
+    this.cam.fov = w >= h ? 60 : 80; this.cam.updateProjectionMatrix();
   }
 
   // ---------------- per frame ----------------
@@ -179,45 +179,77 @@ export class Renderer {
       M.marker.visible = !!opts.marker.landing;
       if (opts.marker.landing) { M.marker.position.set(opts.marker.landing.x, 0.003, -opts.marker.landing.y); M.marker.scale.setScalar(1 + Math.sin(real * 8) * 0.12); }
     }
-    if (!match || !M.me) { this._camera(dt, null); this.R.render(this.scene, this.cam); return; }
-    // ---------- you: body follows auto-positioning, bat copies the phone ----------
+    if (!match || !M.mePad) { this._camera(dt, null); this.R.render(this.scene, this.cam); return; }
+    // ---------- your racket: orientation copies the phone (predicted ahead by the link delay) ----------
     const lat = bat.latest();
     const P = match.player;
     const fh = P.side === 'fh';
-    const home = new THREE.Vector3(P.x + (fh ? 0.38 : -0.12), 0.24, -(P.y + 0.42));
+    const cz = match.plan.p ? clamp(match.plan.p.p.z, 0.05, 0.45) : 0.18;
+    const home = G2T({ x: P.x + (fh ? 0.38 : -0.12), y: -(HL + 0.22), z: cz }, new THREE.Vector3());
     if (lat) {
       const vv = A2T(lat.v);
       this.disp.addScaledVector(vv, dt * 0.55);
       this.disp.multiplyScalar(Math.exp(-dt / 0.22));
-      this.disp.clampLength(0, 0.7);
-      // bat orientation from the phone: local +Y = blade tip, local +Z = forehand rubber
+      this.disp.clampLength(0, 0.6);
       const up = A2T(lat.up).normalize(), face = A2T(lat.face);
       face.addScaledVector(up, -face.dot(up)).normalize();
       const x = new THREE.Vector3().crossVectors(up, face);
       m4.makeBasis(x, up, face); this.liveQ.setFromRotationMatrix(m4);
+      // dead reckoning: rotate on by the measured spin rate for the time the data spent travelling
+      const lead = clamp(real - lat.t, 0, 0.15);   // how old this phone reading is
+      if (lat.w && lead > 0) {
+        const w = A2T(lat.w), wl = w.length();
+        if (wl > 0.5) { const dq = new THREE.Quaternion().setFromAxisAngle(w.divideScalar(wl), Math.min(1.2, wl * lead)); this.liveQ.premultiply(dq); }
+      }
     } else { this.disp.multiplyScalar(0.9); this.liveQ.setFromEuler(new THREE.Euler(-0.2, 0, -0.35)); }
     const center = home.clone().add(this.disp);
-    // at contact, the blade meets the ball
-    if (match.pending || (b && b.hitter === 'p' && opts.sinceHit < 0.12)) { if (b) center.lerp(G2T(b.p, new THREE.Vector3()), match.pending ? 0.9 : 0.5); }
-    const speed = lat ? Math.hypot(...lat.v) : 0;
-    poseAthlete(M.me, { a: this.anim.p, paddle: M.mePad.g, rootX: P.x, rootZ: -P.y + 0.02, facing: -1, crouch: 0.13, dt, time: real,
-      look: bp ? G2T(bp, new THREE.Vector3()) : null,
-      live: { center, quat: this.liveQ, side: P.side, swing: clamp(speed / 10, 0, 1), twist: clamp(-this.disp.x * 1.4, -0.7, 0.7) } });
-    // ---------- opponent: stroke timeline anchored to the contact ----------
-    const A = match.ai, an = this.anim.o;
-    let anchor = null;
-    if (an.contact) anchor = G2T(an.contact, new THREE.Vector3());
-    poseAthlete(M.opp, { a: an, paddle: M.oppPad.g, rootX: A.x, rootZ: -(this.opp().depth + 0.42), facing: 1, crouch: this.opp().crouch, dt, time: real, anchor,
-      look: bp ? G2T(bp, new THREE.Vector3()) : null, live: null });
+    if (match.pending || (b && b.hitter === 'p' && opts.sinceHit < 0.12)) { if (b) center.lerp(G2T(b.p, new THREE.Vector3()), match.pending ? 0.85 : 0.45); }
+    this.meQ = this.meQ || new THREE.Quaternion();
+    this.meQ.slerp(this.liveQ, Math.min(1, dt * 40));
+    M.mePad.g.position.copy(center); M.mePad.g.quaternion.copy(this.meQ);
+    // ---------- opponent's racket ----------
+    this._oppRacket(match, real, dt);
     this._camera(dt, P);
     this.R.render(this.scene, this.cam);
   }
+  _oppRacket(match, real, dt) {
+    const M = this.M, O = this.opp(), A = match.ai, chop = O.id === 'chopper';
+    const b = match.ball;
+    let tgt = G2T({ x: A.x + 0.3, y: O.depth + 0.15, z: 0.25 }, new THREE.Vector3());
+    let open = chop ? 0.5 : -0.2;
+    const since = real - (match.aiHitReal || -9);
+    const kind = match.aiKind || (chop ? 'chop' : 'loop');
+    const loopish = kind === 'loop' || kind === 'drive' || kind === 'smash';
+    if (since < 0.35 && match.aiHitP) {            // follow-through
+      const f = since / 0.35, p = match.aiHitP;
+      tgt = G2T(loopish ? { x: p.x - 0.15 * f, y: p.y - 0.25 * f, z: p.z + 0.35 * f } : { x: p.x, y: p.y - 0.25 * f, z: p.z - 0.18 * f }, new THREE.Vector3());
+      open = kind === 'chop' ? 0.65 : kind === 'serve' ? 0.4 : -0.35;
+    } else if (b && b.hitter === 'p' && match.plan.o) {   // backswing into the contact point
+      const c = match.plan.o.p, tt = match.plan.o.gameT - match.time, s2 = clamp(tt / 0.45, 0, 1);
+      tgt = G2T(chop ? { x: c.x + 0.05, y: c.y + 0.2 * s2, z: c.z + 0.32 * s2 } : { x: c.x + 0.12 * s2, y: c.y + 0.3 * s2, z: c.z - 0.2 * s2 }, new THREE.Vector3());
+      open = chop ? 0.6 : -0.3;
+    }
+    const k = Math.min(1, dt * (since < 0.35 ? 30 : 14));
+    this.oppPos.lerp(tgt, k);
+    // face points at you (+z in three), tilted open (up) for chops, closed for loops
+    const face = new THREE.Vector3(0, open, 1).normalize();
+    const upv = new THREE.Vector3(-0.35, 1, 0); upv.addScaledVector(face, -upv.dot(face)).normalize();
+    const x = new THREE.Vector3().crossVectors(upv, face);
+    const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, upv, face));
+    this.oppQ = this.oppQ || q.clone(); this.oppQ.slerp(q, k);
+    M.oppPad.g.position.copy(this.oppPos);
+    M.oppPad.g.quaternion.copy(this.oppQ);
+  }
   opp() { return this._opp; }
   setOpp(o) { this._opp = o; }
+  // first person: your eyes, ~1.3 m above the floor, just behind your end line
   _camera(dt, P) {
-    const tx = P ? P.x * 0.35 : Math.sin(performance.now() / 5000) * 0.8;
-    this.camX = lerp(this.camX, tx, Math.min(1, dt * 2.5));
-    this.cam.position.set(this.camX, 2.15, 4.25);
-    this.cam.lookAt(this.camX * 0.3, -0.05, -0.9);
+    if (!P) {
+      const t = performance.now() / 5000; this.cam.position.set(Math.sin(t) * 0.8, 2.15, 4.25); this.cam.lookAt(0, -0.05, -0.9); return;
+    }
+    const tx = P.x * 0.55 + (P.side === 'fh' ? 0.12 : 0);
+    this.camX = lerp(this.camX, tx, Math.min(1, dt * 3));
+    this.cam.position.set(this.camX, 0.7, HL + 1.05);
+    this.cam.lookAt(this.camX * 0.35, -0.05, -0.4);
   }
 }

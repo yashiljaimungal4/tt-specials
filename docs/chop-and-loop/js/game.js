@@ -113,9 +113,12 @@ export class Match {
   }
 
   // ---------- serving ----------
-  toss(atReal) {
+  // vz: toss speed (m/s) from the phone's upward flick. ITTF: at least 16 cm, i.e. >= ~1.8 m/s.
+  toss(atReal, vz) {
     if (this.phase !== 'serve' || this.server !== 'p') return;
-    this.ball = Object.assign(P.makeBall(v3(this.serveX, -(HL + 0.12), 0.12), v3(0, 0, 2.5), v3()), { hitter: 'p', bounces: 0, serving: true, serveBounced: false, tossing: true });
+    const up = clamp(vz || 2.5, 1.9, 5.2);
+    this.ball = Object.assign(P.makeBall(v3(this.serveX, -(HL + 0.12), 0.12), v3(0, 0, up), v3()), { hitter: 'p', bounces: 0, serving: true, serveBounced: false, tossing: true });
+    this.tossH = up * up / (2 * 9.81); this.tossCount = (this.tossCount || 0) + 1;
     this.phase = 'toss';
     this.emit('sound', 'toss');
     // the tap happened `late` seconds ago on the phone: start the toss where it would be by now
@@ -133,6 +136,7 @@ export class Match {
     const v = solveServe(p, w, tx, ty2, kind === 'top' ? 5.5 : 3.2) || v3(0, -3.5, -0.5);
     this.ball = Object.assign(P.makeBall(p, v, w), { hitter: 'o', bounces: 0, serving: true, serveBounced: false });
     this.phase = 'rally'; this.rally = 0;
+    this.aiKind = 'serve'; this.aiHitReal = this.real; this.aiHitP = P.copy(p);
     this.emit('aiHit', 'serve', P.spinParts(this.ball));
     this.emit('sound', 'hit');
     this.plan.p = this.predictContact(-1);
@@ -156,7 +160,7 @@ export class Match {
     // smooth out the small jump when a late-arriving hit is applied
     const k = Math.exp(-dtReal / 0.09); this.drawOff.x *= k; this.drawOff.y *= k; this.drawOff.z *= k;
     if (!this.ball) return;
-    const dtG = dtReal * this.diff.ts;
+    const dtG = dtReal * this.diff.ts * this._slow(dtReal);
     this.time += dtG;
     const n = Math.max(1, Math.ceil(dtG / (1 / 360))), h = dtG / n;
     if (this.pending) {
@@ -168,6 +172,23 @@ export class Match {
     for (let i = 0; i < n && this.ball && !this.pending; i++) this._step(h);
   }
 
+  // Time-stretch the last instant before your contact (and while the hit is being confirmed)
+  // so the swing data from the phone arrives "on time". Stronger for slower connections.
+  _slow(dtReal) {
+    const L = clamp(this.lag || 0, 0, 0.35);
+    let target = 1;
+    if (L > 0.02) {
+      const k = clamp(1 - L * 1.9, 0.35, 1);
+      if (this.pending) target = k;
+      else if (this.ball && (this.phase === 'toss' || (this.plan.p && this.ball.hitter !== 'p'))) {
+        const b = this.ball, dz = Math.max(0, b.p.z - 0.17);
+        const tt = this.phase === 'toss' ? (b.v.z + Math.sqrt(b.v.z * b.v.z + 2 * 9.81 * dz)) / 9.81 : this.plan.p.gameT - this.time;
+        if (tt < 0.2) target = k + (1 - k) * clamp(tt / 0.2, 0, 1);
+      }
+    }
+    this.slowK = (this.slowK || 1) + (target - (this.slowK || 1)) * Math.min(1, dtReal * (target < (this.slowK || 1) ? 30 : 8));
+    return this.slowK;
+  }
   _step(h) {
     const b = this.ball;
     const ev = P.step(b, h);
@@ -192,7 +213,7 @@ export class Match {
   _beginPending(serve) {
     // remember the exact contact moment; the ball keeps flying until we know how you swung
     const b = this.ball;
-    this.pending = { real: this.real, time: this.time, serve, p: P.copy(b.p), snap: Object.assign({}, b, P.cloneBall(b)) };
+    this.pending = { real: this.real + (this.displayLag != null ? this.displayLag : 0.05), time: this.time, serve, p: P.copy(b.p), snap: Object.assign({}, b, P.cloneBall(b)) };
   }
   _tryResolve() {
     const pd = this.pending;
@@ -301,6 +322,7 @@ export class Match {
     const err = D.aiErr + 0.25 * Math.max(0, Math.abs(inc.top) - 45) / 100 + (sp > 10 ? 0.06 : 0) + (kind === 'smash' ? 0.06 : 0);
     if (Math.random() < err) { const sg = inc.top < -15 ? -1 : inc.top > 15 ? 1 : (Math.random() < 0.5 ? -1 : 1); v = v3(v.x * rand(0.9, 1.3), v.y, v.z + sg * rand(0.7, 1.3)); }
     b.v = v; b.w = w; b.hitter = 'o'; b.bounces = 0; b.serving = false; b.missed = false;
+    this.aiKind = kind; this.aiHitReal = this.real; this.aiHitP = P.copy(b.p);
     this.rally++;
     this.emit('aiHit', kind, P.spinParts(b));
     this.emit('sound', 'hit');

@@ -61,8 +61,9 @@ function onMotion(e) {
   const b = batState(st.q, st.q0, st.rate, null, vLin);
   const k = st.cfg.boost;
   const v = [b.v[0] * k, b.v[1] * k, b.v[2] * k];
-  if (link) link.send({ t: 's', ts: now, f: b.face.map(r3), u: b.up.map(r3), v: v.map(r3) });
+  if (link) link.send({ t: 's', ts: now, f: b.face.map(r3), u: b.up.map(r3), v: v.map(r3), w: b.w.map(r3) });
   liveMeter(b, v);
+  tossDetect(vLin, now);
 }
 const r3 = x => Math.round(x * 1000) / 1000;
 function liveMeter(b, v) {
@@ -98,13 +99,33 @@ function sendMenu() { if (link) link.send({ t: 'menu', cfg: st.cfg }); }
 $('#startBtn').addEventListener('click', () => { if (link) link.send({ t: 'start', cfg: st.cfg }); show('s-play'); });
 $('#menuBtn').addEventListener('click', () => { if (link) link.send({ t: 'menuReq' }); show('s-menu'); renderMenu(); });
 
+// ---------------- motion toss ----------------
+// When it's your serve, lift the phone sharply upward (like tossing the ball off your palm).
+// The faster the lift, the higher the toss. Then swing to serve.
+function tossDetect(vLin, now) {
+  if (!st.armed) { st.tPeak = 0; return; }
+  const vz = vLin[2], horiz = Math.hypot(vLin[0], vLin[1]);
+  if (vz > 0.55 && vz > horiz * 1.2) { st.tPeak = Math.max(st.tPeak || 0, vz); st.tPeakT = st.tPeakT || now; return; }
+  if (st.tPeak && vz < st.tPeak * 0.6) {           // the flick has peaked: release the ball
+    const ball = 1.9 + (st.tPeak - 0.55) * 2.4;
+    st.armed = false;
+    if (link) link.send({ t: 'toss', ts: st.tPeakT, vz: Math.min(5.2, ball) });
+    (window.__tossLog = window.__tossLog || []).push(Math.min(5.2, ball));
+    if (navigator.vibrate) navigator.vibrate(15);
+    $('#tapMsg').textContent = 'Swing!'; $('#tapMsg').className = 'tapMsg';
+    st.tPeak = 0; st.tPeakT = 0;
+  }
+}
+
 // ---------------- play ----------------
-$('#tapArea').addEventListener('pointerdown', e => { e.preventDefault(); if (link) link.send({ t: 'toss', ts: performance.now() }); });
+// backup: a tap tosses a normal-height ball
+$('#tapArea').addEventListener('pointerdown', e => { e.preventDefault(); if (st.armed && link) { st.armed = false; link.send({ t: 'toss', ts: performance.now(), vz: 2.6 }); } });
 function onMsg(d) {
   if (d.t === 'state') {
     $('#sc0').textContent = d.score[0]; $('#sc1').textContent = d.score[1];
     const tm = $('#tapMsg');
-    if (d.phase === 'serve' && d.server === 'p') { tm.textContent = 'Your serve: tap with your thumb to toss, then swing'; tm.className = 'tapMsg go'; }
+    st.armed = d.phase === 'serve' && d.server === 'p' && d.screen === 'play';
+    if (st.armed) { tm.textContent = 'Your serve: flick the phone UP to toss the ball, then swing to serve'; tm.className = 'tapMsg go'; }
     else if (d.phase === 'over') { tm.textContent = d.won ? 'You won!' : 'Match over'; tm.className = 'tapMsg'; }
     else { tm.textContent = 'Play!'; tm.className = 'tapMsg'; }
     if (d.screen === 'menu') { show('s-menu'); renderMenu(); }
