@@ -1,6 +1,6 @@
 // Phone side: reads motion sensors, turns them into a bat, streams it to the TV.
 import { PhoneLink } from './net.js';
-import { quatFromEuler, batState, worldAccel, LinearVelocity } from './motion.js';
+import { quatFromEuler, batState, worldAccel, LinearVelocity, makeCal } from './motion.js';
 
 const $ = s => document.querySelector(s);
 const show = id => document.querySelectorAll('.scr').forEach(s => s.classList.toggle('hidden', s.id !== id));
@@ -8,7 +8,8 @@ const store = (k, v) => { try { if (v === undefined) return localStorage.getItem
 
 const st = {
   q: null, q0: null, rate: { alpha: 0, beta: 0, gamma: 0 }, lin: new LinearVelocity(), lastT: 0,
-  cfg: { opp: store('cl_opp') || 'looper', diff: store('cl_diff') || 'easy', fh: store('cl_fh') || 'tempo', bh: store('cl_bh') || 'tempo', boost: +(store('cl_boost') || 1) },
+  cfg: Object.assign({ opp: 'looper', diff: 'easy', fh: 'tempo', bh: 'tempo', boost: 1, hand: 'R', assist: 'std', speed: 'std', view: 'fp', quality: 'auto', trail: 'on', vol: 0.8, tvLag: 60 },
+    (() => { try { return JSON.parse(store('bounce_cfg') || '{}'); } catch (e) { return {}; } })()),
   phase: 'idle', youServe: false, sending: false, wake: null
 };
 
@@ -54,7 +55,7 @@ function onMotion(e) {
   const dt = st.lastT ? Math.min(0.05, (now - st.lastT) / 1000) : 1 / 60; st.lastT = now;
   const r = e.rotationRate || {};
   st.rate = { alpha: r.alpha || 0, beta: r.beta || 0, gamma: r.gamma || 0 };
-  if (!st.q0) { liveMeter(null); return; }
+  if (!st.q0) { const b0 = batState(st.q, makeCal(st.q), st.rate, null, null); liveMeter(b0, b0.v); return; }
   const a = e.acceleration ? [e.acceleration.x, e.acceleration.y, e.acceleration.z] : null;
   const ag = e.accelerationIncludingGravity ? [e.accelerationIncludingGravity.x, e.accelerationIncludingGravity.y, e.accelerationIncludingGravity.z] : null;
   const vLin = st.lin.update(worldAccel(st.q, st.q0, a, ag), dt);
@@ -70,11 +71,15 @@ function liveMeter(b, v) {
   if (!b) return;
   const sp = Math.hypot(...v);
   $('#liveFace').textContent = b.face[1] >= 0 ? 'Forehand side' : 'Backhand side';
+  const f = b.face[1] >= 0 ? b.face : b.face.map(c => -c);
+  const open = Math.round(Math.asin(Math.max(-1, Math.min(1, f[2]))) * 180 / Math.PI);
+  const lean = Math.round(Math.atan2(b.up[0], b.up[2]) * 180 / Math.PI);
+  if ($('#liveTilt')) { $('#liveTilt').textContent = 'Lean ' + (lean > 0 ? lean + '° right' : -lean + '° left'); $('#liveAngle').textContent = open > 5 ? 'Face open ' + open + '°' : open < -5 ? 'Face closed ' + -open + '°' : 'Face square'; }
   $('#liveSpeed').textContent = sp.toFixed(1) + ' m/s';
 }
 function calibrate() {
   if (!st.q) { $('#permNote').textContent = 'Waiting for motion sensors…'; return; }
-  st.q0 = st.q.slice(); st.lin = new LinearVelocity();
+  st.q0 = makeCal(st.q); st.lin = new LinearVelocity();
   if (navigator.vibrate) navigator.vibrate(40);
   show('s-menu'); renderMenu(); sendMenu();
 }
@@ -88,13 +93,17 @@ function renderMenu() {
     const key = seg.dataset.key;
     seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === st.cfg[key]));
   });
-  $('#boost').value = st.cfg.boost;
+  document.querySelectorAll('input[type=range][data-key]').forEach(r => { r.value = st.cfg[r.dataset.key]; });
+  $('#tvLagOut').textContent = st.cfg.tvLag + ' ms';
 }
+const saveCfg = () => store('bounce_cfg', JSON.stringify(st.cfg));
 document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  st.cfg[seg.dataset.key] = b.dataset.v; store('cl_' + seg.dataset.key, b.dataset.v); renderMenu(); sendMenu();
+  st.cfg[seg.dataset.key] = b.dataset.v; saveCfg(); renderMenu(); sendMenu();
 }));
-$('#boost').addEventListener('input', e => { st.cfg.boost = +e.target.value; store('cl_boost', st.cfg.boost); sendMenu(); });
+document.querySelectorAll('input[type=range][data-key]').forEach(r => r.addEventListener('input', () => {
+  st.cfg[r.dataset.key] = +r.value; saveCfg(); renderMenu(); sendMenu();
+}));
 function sendMenu() { if (link) link.send({ t: 'menu', cfg: st.cfg }); }
 $('#startBtn').addEventListener('click', () => { if (link) link.send({ t: 'start', cfg: st.cfg }); show('s-play'); });
 $('#menuBtn').addEventListener('click', () => { if (link) link.send({ t: 'menuReq' }); show('s-menu'); renderMenu(); });

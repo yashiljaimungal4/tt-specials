@@ -1,4 +1,4 @@
-// Chop & Loop Motion - table tennis physics.
+// Bounce Table Tennis - table tennis physics.
 // Units: metres, seconds, radians. Axes: x across the table (player's right = +x),
 // y along the table (player's end negative, opponent positive), z up (0 = table top).
 // Ball spin is an angular-velocity vector w (rad/s). Topspin for a ball moving +y is w.x < 0.
@@ -81,7 +81,7 @@ export function impact(b, n, sv, e, mu, et) {
 const UP = v3(0, 0, 1);
 // Advance one step. Returns events {bounce: -1|0|1, net, floor}.
 export function step(b, dt) {
-  const ev = { bounce: 0, net: false, floor: false };
+  const ev = { bounce: 0, net: false, floor: false, cord: false };
   const py = b.p.y;
   // midpoint (RK2)
   const a1 = accel(b.v, b.w);
@@ -91,6 +91,13 @@ export function step(b, dt) {
   b.v = add(b.v, mul(a2, dt));
   const d = 1 - AIR.spinDecay * dt;
   b.w = mul(b.w, d);
+  // net cord: the ball clips the top of the tape, loses pace and pops up (it may still go over)
+  if (!b.netted && !b.corded && (py < 0) !== (b.p.y < 0) && Math.abs(b.p.x) < TABLE.netHalf && b.p.z >= TABLE.netH - BALL.r * 0.3 && b.p.z < TABLE.netH + BALL.r * 0.9) {
+    ev.cord = true; b.corded = true;
+    const k = 0.35 + 0.4 * Math.random();
+    b.v = v3(b.v.x * 0.8, b.v.y * k, Math.abs(b.v.z) * 0.4 + 0.5 + Math.random() * 0.6);
+    b.w = mul(b.w, 0.55);
+  }
   // net
   if (!b.netted && (py < 0) !== (b.p.y < 0) && Math.abs(b.p.x) < TABLE.netHalf && b.p.z < TABLE.netH - BALL.r * 0.3 && b.p.z > -0.02) {
     ev.net = true; b.netted = true;

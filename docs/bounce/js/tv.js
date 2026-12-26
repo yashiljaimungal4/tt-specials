@@ -3,28 +3,39 @@ import { Renderer } from './render.js';
 import { Match, BatInput, OPPS, DIFFS } from './game.js';
 import * as P from './physics.js';
 import { TVLink } from './net.js';
+import { Sfx } from './sfx.js';
 
 const $ = s => document.querySelector(s);
 const ME = { id: 'me', skin: '#a8714a', shirt: '#2f6fe0', shirt2: '#f4f4f4', hair: '#121212' };
 const params = new URLSearchParams(location.search);
 // ?nogl=1 skips 3D drawing (automated tests on machines without a graphics card)
-const R = params.get('nogl') ? { anim: { p: {}, o: {} }, setOpp() {}, setPlayers() {}, setRubberColors() {}, draw() {} } : new Renderer($('#c'), { quality: params.get('q') || 'auto' });
+const R = params.get('nogl') ? { anim: { p: {}, o: {} }, setOpp() {}, setPlayers() {}, setRubberColors() {}, draw() {}, setView() {}, setQuality() {} } : new Renderer($('#c'), { quality: params.get('q') || 'auto' });
 const bat = new BatInput();
-let match = null, cfg = { opp: 'looper', diff: 'easy', fh: 'tempo', bh: 'tempo', boost: 1 }, screen = 'lobby';
+let match = null, cfg = { opp: 'looper', diff: 'easy', fh: 'tempo', bh: 'tempo', boost: 1, hand: 'R', assist: 'std', speed: 'std', view: 'fp', quality: 'auto', trail: 'on', vol: 0.8, tvLag: 60 }, screen = 'lobby';
 let lastHitReal = -9, landing = null, spinTop = 0, mouseMode = false;
-R.setOpp(OPPS.looper); R.setPlayers(OPPS.looper, ME);
+R.setOpp(OPPS.looper); R.setPlayers(OPPS.looper);
 
 // ---------------- sound ----------------
-let AC = null;
-function audio() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } } if (AC && AC.state === 'suspended') AC.resume(); }
-function tone(f, d, v, type = 'sine', delay = 0) {
-  if (!AC) return;
-  const t = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain();
-  o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.7, t + d);
-  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
-  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + 0.02);
+const sfx = new Sfx();
+function audio() { sfx.init(); sfx.setVolume(cfg.vol != null ? cfg.vol : 0.8); }
+// sound for a game event, placed where the ball is and as loud as the impact
+function playSound(k) {
+  if (k === 'win' || k === 'lose') { sfx.applause(k === 'win' ? 0.8 : 0.35); return; }
+  const b = match && match.ball;
+  const pos = b ? b.p : { x: 0, y: -1.4, z: 0.2 }, sp = b ? Math.hypot(b.v.x, b.v.y, b.v.z) : 3;
+  const pan = pos.x * 0.6, dist = Math.hypot(pos.x, pos.y + 2.3, pos.z - 0.6);
+  if (k === 'bounce') sfx.play('table', Math.min(1, sp / 12), pan, dist);
+  else if (k === 'floor') sfx.play('floor', Math.min(1, sp / 8) * 0.6, pan, dist);
+  else if (k === 'net') sfx.play('net', 0.6, pan, dist);
+  else if (k === 'cord') { sfx.play('net', 0.35, pan, dist); sfx.play('table', 0.15, pan, dist); }
+  else if (k === 'toss') sfx.play('catch', 0.2, pan, 0.8);
+  else if (k === 'hit') {
+    const mine = b && b.hitter === 'p', ls = match.lastShot;
+    const rub = mine && ls ? (ls.fh ? cfg.fh : cfg.bh) : 'tempo';
+    const hard = mine && ls ? ls.batSpeed > 7 : sp > 11;
+    sfx.play(rub === 'pips' ? 'pips' : hard ? 'batHard' : 'bat', Math.min(1, sp / 14), pan, dist);
+  }
 }
-const SFX = { bounce: () => tone(1150, 0.045, 0.2, 'triangle'), hit: () => { tone(560, 0.05, 0.28, 'square'); tone(1800, 0.02, 0.08, 'triangle'); }, net: () => tone(170, 0.14, 0.3), toss: () => tone(900, 0.03, 0.08), win: () => { tone(660, 0.12, 0.14); tone(990, 0.18, 0.14, 'sine', 0.1); }, lose: () => { tone(330, 0.14, 0.12); tone(240, 0.2, 0.12, 'sine', 0.12); } };
 addEventListener('pointerdown', audio); addEventListener('keydown', audio);
 
 // ---------------- UI helpers ----------------
@@ -63,13 +74,20 @@ function startMatch() {
   const O = OPPS[cfg.opp], D = DIFFS[cfg.diff];
   R.setOpp(O); R.setPlayers(O); R.setRubberColors(cfg.fh, cfg.bh);
   $('#oppNm').textContent = O.short;
+  // apply the phone's settings
+  const AS = { off: 0, low: 0.5, std: 1, high: 1.45 }[cfg.assist] ?? 1;
+  const D2 = Object.assign({}, D, { assist: D.assist * AS, serveAssist: D.serveAssist * AS, ts: cfg.speed === 'slow' ? D.ts * 0.82 : cfg.speed === 'fast' ? 1 : D.ts });
+  if (R.setView) R.setView(cfg.view, cfg.hand);
+  if (R.setQuality) R.setQuality(cfg.quality);
+  sfx.setVolume(cfg.vol != null ? cfg.vol : 0.8);
   match = new Match({
-    opp: O, diff: D, fh: P.RUBBERS[cfg.fh], bh: P.RUBBERS[cfg.bh], bat,
+    opp: O, diff: D2, hand: cfg.hand, fh: P.RUBBERS[cfg.fh], bh: P.RUBBERS[cfg.bh], bat,
     on: {
       toast, score: hud,
-      sound: k => SFX[k] && SFX[k](),
+      sound: playSound,
       shot: s => {
         lastHitReal = performance.now() / 1000;
+        if (R.flash && match.ball) R.flash(match.ball.p, Math.min(1.4, 0.5 + s.speed / 15));
         $('#shotName').textContent = s.name;
         $('#shotInfo').textContent = `Ball ${(s.speed * 3.6).toFixed(0)} km/h · ${Math.abs(s.spin).toFixed(0)} rps ${s.spin >= 0 ? 'topspin' : 'backspin'} · bat ${s.batSpeed.toFixed(1)} m/s · ${s.timing > 0.03 ? 'early' : s.timing < -0.03 ? 'late' : 'on time'}`;
         link.send({ t: 'shot', name: s.name, speed: s.speed, spin: s.spin, timing: s.timing });
@@ -78,10 +96,11 @@ function startMatch() {
       },
       aiHit: (kind, sp) => {
         const now = performance.now() / 1000, a = R.anim;
+        if (R.flash && match.ball) R.flash(match.ball.p, 0.6);
         a.o.last = now; a.o.next = null; a.o.kind = kind === 'serve' ? 'serve' : kind; a.p.otherHit = now;
         spinTop = sp.top;
         if (D.id !== 'pro') { const tag = $('#spinTag'); const t = Math.abs(sp.top) < 8 ? 'NO SPIN' : sp.top > 0 ? (sp.top > 45 ? 'HEAVY TOPSPIN' : 'TOPSPIN') : (sp.top < -45 ? 'HEAVY BACKSPIN' : 'BACKSPIN'); tag.textContent = `INCOMING: ${t} · ${Math.abs(sp.top).toFixed(0)} rps`; tag.style.color = Math.abs(sp.top) < 8 ? '#eee' : sp.top > 0 ? '#ff9a3c' : '#4fb3ff'; tag.classList.remove('hidden'); }
-        landing = D.id === 'easy' ? P.predictLanding(match.ball, -1) : null;
+        landing = D.id === 'easy' && cfg.trail !== 'off' ? P.predictLanding(match.ball, -1) : null;
         link.send({ t: 'buzz', ms: 8 });
       },
       over: () => {
@@ -94,6 +113,7 @@ function startMatch() {
       }
     }
   });
+  match.displayLag = (cfg.tvLag != null ? cfg.tvLag : 60) / 1000;
   setScreen('play'); hud();
 }
 function planOpp() {
@@ -183,7 +203,7 @@ function frame(now) {
     match.lag = bat.source === 'phone' ? link.rtt / 2000 + 0.02 : 0; match.maxWait = Math.min(0.9, Math.max(0.25, link.rtt / 1000 * 0.75 + 0.12)); match.update(dt, real);
     if (match.phase !== prevPhase) hud();
   }
-  R.draw(screen === 'lobby' ? null : match, bat, real, dt, { lead: bat.source === 'phone' ? link.rtt / 2000 : 0, spinColors: match && match.diff.id !== 'pro', spinTop, sinceHit: real - lastHitReal, marker: { landing } });
+  R.draw(screen === 'lobby' ? null : match, bat, real, dt, { lead: bat.source === 'phone' ? link.rtt / 2000 : 0, trail: cfg.trail !== 'off', spinColors: cfg.trail !== 'off' && match && match.diff.id !== 'pro', spinTop, sinceHit: real - lastHitReal, marker: { landing } });
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

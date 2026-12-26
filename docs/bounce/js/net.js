@@ -4,7 +4,7 @@
 //    browsers), both sides fall back to an internet relay (public MQTT over secure WebSocket).
 //    The relay adds ~50-200 ms; the game's lag compensation absorbs that.
 /* global Peer, mqtt */
-export const PREFIX = 'chopandloop-m1-';
+export const PREFIX = 'bounce-tt-m1-';
 const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const Q = () => new URLSearchParams(location.search);
 
@@ -37,7 +37,7 @@ class Relay {
   constructor(code, me, other, onReady, onFail) {
     this.open = false; this.h = {}; this.buf = []; this.me = me; this.cls = []; this.seq = 0; this.seen = new Map();
     this.id = Math.random().toString(36).slice(2, 8);
-    const root = 'chopandloop/m1/' + code + '/';
+    const root = 'bounce-tt/m1/' + code + '/';
     this.tx = root + other; const list = BROKERS(); let failed = 0;
     for (const url of list) {
       const cl = mqtt.connect(url, { clientId: 'cl' + me + Math.random().toString(16).slice(2, 10), clean: true, connectTimeout: 8000, reconnectPeriod: 3000, keepalive: 30 });
@@ -85,7 +85,11 @@ export class TVLink {
     if (!forceRelay()) {
       this.peer = new Peer(PREFIX + this.code, peerConfig());
       this.peer.on('open', ready);
-      this.peer.on('connection', c => c.on('open', () => this._use(c, 'direct')));
+      this.peer.on('connection', c => c.on('open', () => {
+        // 'fast' = unordered channel just for motion samples: a lost or late packet never holds up newer ones
+        if (c.label === 'fast') { this.fastConn = c; c.on('data', d => this._data(d)); return; }
+        this._use(c, 'direct');
+      }));
       this.peer.on('disconnected', () => { try { this.peer.reconnect(); } catch (e) { /* ignore */ } });
       this.peer.on('error', e => {
         if (e.type === 'unavailable-id') { this.peer.destroy(); if (this.relay) this.relay.close(); this.start(); }
@@ -157,6 +161,8 @@ export class PhoneLink {
       this.onStatus('connecting', 'Found the server. Linking to your TV…');
       const c = this.peer.connect(PREFIX + this.code, { reliable: true, serialization: 'json' });
       handle(c);
+      const f = this.peer.connect(PREFIX + this.code, { reliable: false, serialization: 'json', label: 'fast' });
+      this.fast = f;
       c.on('open', () => this._ok(c, 'direct'));
       c.on('close', () => { if (this.conn === c) this.onStatus('closed'); });
       c.on('error', () => goRelay('Direct link failed.'));
@@ -174,5 +180,8 @@ export class PhoneLink {
     if (via === 'relay' && this.peer) { try { this.peer.destroy(); } catch (e) { /* ignore */ } }
     this.onStatus('connected', via);
   }
-  send(m) { if (this.conn && this.conn.open) this.conn.send(m); }
+  send(m) {
+    if (m.t === 's' && this.via === 'direct' && this.fast && this.fast.open) { this.fast.send(m); return; }
+    if (this.conn && this.conn.open) this.conn.send(m);
+  }
 }

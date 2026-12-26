@@ -1,7 +1,6 @@
 // Turns phone sensor readings into a table tennis bat in the game world.
-// Hold the phone like a bat: bottom edge = handle, top edge = blade tip,
-// screen = forehand rubber. Calibrate standing at the TV in your ready position,
-// screen facing the TV, phone upright.
+// Hold the phone like a bat (shakehand grip): bottom edge = handle, top edge = blade tip,
+// screen = forehand rubber, back of the phone = backhand rubber. Tilt and lean it like a racket.
 
 // ---------- quaternions [x, y, z, w] ----------
 export function qmul(a, b) {
@@ -40,37 +39,45 @@ export function eulerFromQuat(q) {
   return { alpha: ((alpha / DEG) + 360) % 360, beta: beta / DEG, gamma: gamma / DEG };
 }
 
-// Device axes at calibration -> game world (x right, y toward the opponent, z up):
-// screen normal (+z dev) -> forward (+y), phone top (+y dev) -> up (+z), phone right (+x dev) -> left (-x).
-const C = v => [-v[0], v[2], v[1]];
-export const PIVOT = 0.12;   // wrist-to-blade-centre lever (wrist snap adds this on top of arm speed)
+// ---------- calibration ----------
+// Only the direction of the TV is calibrated. "Up" always comes from gravity, so you can hold the
+// phone at any angle, the way you really hold a racket (tilted, leaning, closed or open).
+// Calibrate by pointing the screen (forehand rubber) roughly toward the TV, in any grip.
+// Game world: x right, y toward the opponent, z up.  Earth: x east, y north, z up.
+export function makeCal(q) {
+  let n = qrot(q, [0, 0, 1]);                      // screen normal in earth coords
+  if (Math.hypot(n[0], n[1]) < 0.35) n = qrot(q, [0, 1, 0]);   // screen facing the ceiling: use the phone's top
+  const l = Math.hypot(n[0], n[1]) || 1;
+  return { h: [n[0] / l, n[1] / l] };
+}
+export function earthToGame(cal, e) {
+  const [hx, hy] = cal.h;
+  return [e[0] * hy - e[1] * hx, e[0] * hx + e[1] * hy, e[2]];
+}
+// old-style helper kept for the tests: a calibration made with the phone upright, screen to the TV
+export const PIVOT = 0.16;   // wrist-to-blade-centre lever (wrist snap adds this on top of arm speed)
 
-// q: device->earth quaternion now, q0: at calibration, rate: rotationRate (deg/s),
+// q: device->earth quaternion now, cal: from makeCal, rate: rotationRate (deg/s),
 // linVel: arm velocity in the world (from LinearVelocity). Returns world bat state:
-// face = normal of the screen (forehand) side, up = blade tip direction, w = angular velocity, v = blade velocity.
-export function batState(q, q0, rate, acc, linVel) {
-  const qr = qnorm(qmul(qconj(q0), q));
-  const toW = v => C(qrot(qr, v));
+// face = normal of the screen (forehand) side, up = blade tip direction (top of the phone),
+// w = angular velocity, v = blade velocity.
+export function batState(q, cal, rate, acc, linVel) {
+  const toW = v => earthToGame(cal, qrot(q, v));
   const face = toW([0, 0, 1]), up = toW([0, 1, 0]);
   const wDev = [(rate.beta || 0) * DEG, (rate.gamma || 0) * DEG, (rate.alpha || 0) * DEG];
   const w = toW(wDev);
   const r = [up[0] * PIVOT, up[1] * PIVOT, up[2] * PIVOT];
   const vRot = [w[1] * r[2] - w[2] * r[1], w[2] * r[0] - w[0] * r[2], w[0] * r[1] - w[1] * r[0]];
-  let vLin = [0, 0, 0];
-  if (linVel) vLin = linVel;
-  return { face, up, w, v: [vRot[0] + vLin[0], vRot[1] + vLin[1], vRot[2] + vLin[2]], qr };
+  const vLin = linVel || [0, 0, 0];
+  return { face, up, w, v: [vRot[0] + vLin[0], vRot[1] + vLin[1], vRot[2] + vLin[2]] };
 }
 
 // Linear acceleration of the phone in the game world (gravity removed).
-export function worldAccel(q, q0, acc, accG) {
-  const qr = qnorm(qmul(qconj(q0), q));
-  let a = acc;
-  if (!a || a.some(c => c == null || Number.isNaN(c))) {
-    if (!accG) return [0, 0, 0];
-    const g = qrot(qconj(q), [0, 0, 9.81]);   // gravity reaction in device coords
-    a = [accG[0] - g[0], accG[1] - g[1], accG[2] - g[2]];
-  }
-  return C(qrot(qr, a));
+export function worldAccel(q, cal, acc, accG) {
+  if (acc && !acc.some(c => c == null || Number.isNaN(c))) return earthToGame(cal, qrot(q, acc));
+  if (!accG) return [0, 0, 0];
+  const e = qrot(q, accG);
+  return earthToGame(cal, [e[0], e[1], e[2] - 9.81]);
 }
 // Leaky integration of linear acceleration (world frame) for arm translation.
 export class LinearVelocity {

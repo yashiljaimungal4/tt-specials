@@ -83,3 +83,6 @@ body.tv { overflow: hidden; }
 
 .netInfo{position:fixed;left:12px;bottom:10px;font:600 14px system-ui,sans-serif;color:#9fb3c8;opacity:.75;z-index:50;pointer-events:none}
 .netInfo.bad{color:#ffb347}
+details.more{margin:14px 0 6px;border:1px solid #232a40;border-radius:14px;padding:4px 12px 10px}
+details.more summary{cursor:pointer;font-weight:700;padding:10px 0;color:#ffb070}
+label.row output{min-width:52px;text-align:right;color:#a9b0c7;font-size:13px}

@@ -22,7 +22,12 @@ export const DIFFS = {
 // ---------- bat samples from the phone (or mouse), in TV time (seconds) ----------
 export class BatInput {
   constructor() { this.buf = []; this.connected = false; this.source = 'none'; }
-  push(s) { this.buf.push(s); if (this.buf.length > 240) this.buf.shift(); }
+  push(s) {   // samples can arrive out of order on the fast channel: keep the buffer sorted by time
+    const B = this.buf; let i = B.length;
+    while (i > 0 && B[i - 1].t > s.t) i--;
+    if (i === B.length) B.push(s); else B.splice(i, 0, s);
+    if (B.length > 240) B.shift();
+  }
   latest() { return this.buf[this.buf.length - 1] || null; }
   latestTime() { const l = this.latest(); return l ? l.t : -1e9; }
   // the strongest bat movement within +-win of t (timing assist); falls back to the nearest sample
@@ -69,7 +74,7 @@ export function solveServe(p, w, tx, ty2, hPref) {
 export class Match {
   constructor(cfg) {
     this.opp = cfg.opp; this.diff = cfg.diff; this.fh = cfg.fh; this.bh = cfg.bh;
-    this.bat = cfg.bat; this.on = cfg.on || {};
+    this.bat = cfg.bat; this.on = cfg.on || {}; this.hs = cfg.hand === 'L' ? -1 : 1;   // handedness sign
     this.time = 0; this.real = 0;
     this.player = { x: 0.15, y: -(HL + 0.42), side: 'fh' };
     this.ai = { x: 0, y: this.opp.depth + 0.3 };
@@ -153,7 +158,7 @@ export class Match {
     const latest = this.bat.latest();
     if (latest) this.player.side = latest.face[1] >= 0 ? 'fh' : 'bh';
     const pp = this.plan.p;
-    const px = this.phase === 'serve' || this.phase === 'toss' || (this.pending && this.pending.serve) ? this.serveX - 0.38 : pp ? pp.p.x - (this.player.side === 'fh' ? 0.38 : -0.12) : 0.0;
+    const px = this.phase === 'serve' || this.phase === 'toss' || (this.pending && this.pending.serve) ? this.serveX - 0.38 * this.hs : pp ? pp.p.x - this.hs * (this.player.side === 'fh' ? 0.38 : -0.12) : 0.0;
     this.player.x += clamp(px - this.player.x, -3.5 * dtReal, 3.5 * dtReal);
     const ax = this.plan.o ? this.plan.o.p.x : 0;
     this.ai.x += clamp(ax - this.ai.x, -3.2 * dtReal * this.diff.aiPace, 3.2 * dtReal * this.diff.aiPace);
@@ -192,11 +197,14 @@ export class Match {
   _step(h) {
     const b = this.ball;
     const ev = P.step(b, h);
+    if (ev.floor && Math.abs(b.v.z) > 0.6) this.emit('sound', 'floor');
+    if (this.phase === 'pointover' && ev.bounce) this.emit('sound', 'bounce');
     if (this.phase === 'toss') {
       if (b.v.z < 0 && b.p.z <= 0.17) { this._beginPending(true); return; }
       return;
     }
     if (this.phase !== 'rally') return;
+    if (ev.cord) { this.emit('sound', 'cord'); if (b.serving) b.let = true; }
     if (ev.net) { this.emit('sound', 'net'); return this._point(other(b.hitter), 'net'); }
     if (ev.bounce) { this._onBounce(ev.bounce); if (this.phase !== 'rally') return; }
     if (ev.floor || Math.abs(b.p.y) > 6 || Math.abs(b.p.x) > 4) return this._onFloor();
@@ -244,7 +252,7 @@ export class Match {
     if (face.y < 0.15 && speed < 2) return this._whiff(pd);
     // timing: swinging early meets the ball in front (pulls it across), late pushes it the other way
     const early = clamp(pd.real - s.t, -0.15, 0.15);
-    const yaw = early * 2.6 * (fh ? 1 : -1);
+    const yaw = early * 2.6 * (fh ? 1 : -1) * this.hs;
     const rz = v => v3(v.x * Math.cos(yaw) - v.y * Math.sin(yaw), v.x * Math.sin(yaw) + v.y * Math.cos(yaw), v.z);
     face = rz(face); bv = rz(bv);
     const rubber = fh ? this.fh : this.bh;
@@ -253,7 +261,7 @@ export class Match {
       b.tossing = false; this.phase = 'rally';
       this._serveAssist(b);
     } else this._assist(b);
-    b.hitter = 'p'; b.bounces = 0; b.missed = false; if (!pd.serve) b.serving = false;
+    b.hitter = 'p'; b.bounces = 0; b.missed = false; b.corded = false; if (!pd.serve) b.serving = false;
     const out = P.spinParts(b);
     const name = strokeName(fh, [bv.x, bv.y, bv.z], [face.x, face.y, face.z], pd.p.z, pd.serve);
     this.lastShot = { name, fh, incoming, speed: P.len(b.v), spin: out.top, early, serve: pd.serve, batSpeed: speed };
@@ -314,14 +322,14 @@ export class Match {
       else { kind = 'chop'; top = -rand(40, 70); h = rand(6.5, 8); }
     }
     const ty = -rand(0.75, 1.2);
-    const px = this.player.x + 0.38;
+    const px = this.player.x + 0.38 * this.hs;
     const tx = Math.random() < 0.55 ? clamp(-Math.sign(px || 1) * rand(0.3, 0.62), -0.62, 0.62) : rand(-0.6, 0.6);
     const w = spinVec(tx - b.p.x, ty - b.p.y, top, side);
     let v = P.solveShot(b.p, w, tx, ty, h * D.aiPace) || P.solveShot(b.p, w, tx, ty, h * D.aiPace * 0.7);
     if (!v) v = v3((tx - b.p.x) * 1.5, -6, 1.5);
     const err = D.aiErr + 0.25 * Math.max(0, Math.abs(inc.top) - 45) / 100 + (sp > 10 ? 0.06 : 0) + (kind === 'smash' ? 0.06 : 0);
     if (Math.random() < err) { const sg = inc.top < -15 ? -1 : inc.top > 15 ? 1 : (Math.random() < 0.5 ? -1 : 1); v = v3(v.x * rand(0.9, 1.3), v.y, v.z + sg * rand(0.7, 1.3)); }
-    b.v = v; b.w = w; b.hitter = 'o'; b.bounces = 0; b.serving = false; b.missed = false;
+    b.v = v; b.w = w; b.hitter = 'o'; b.bounces = 0; b.serving = false; b.missed = false; b.corded = false;
     this.aiKind = kind; this.aiHitReal = this.real; this.aiHitP = P.copy(b.p);
     this.rally++;
     this.emit('aiHit', kind, P.spinParts(b));
@@ -338,6 +346,7 @@ export class Match {
     if (b.serving && !b.serveBounced) { if (side === own) { b.serveBounced = true; return; } return this._point(other(b.hitter), 'fault'); }
     if (side === own) return this._point(other(b.hitter), b.serving ? 'fault' : 'net');
     if (b.bounces >= 1) return this._point(b.hitter, 'double');
+    if (b.serving && b.let) return this._let();     // serve touched the net and landed in: replay it
     b.bounces = 1; b.serving = false;
   }
   _onFloor() {
@@ -367,6 +376,10 @@ export class Match {
       return 'Long: close the bat face a little or swing less hard.';
     }
     return '';
+  }
+  _let() {
+    this.phase = 'pointover'; this.timer = 1.6;
+    this.emit('toast', 'Let: the serve clipped the net. Serve again', '#ffd34d', 1.6);
   }
   _point(w, reason) {
     if (this.phase !== 'rally') return;

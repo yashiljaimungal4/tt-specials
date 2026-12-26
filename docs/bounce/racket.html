@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>Bounce Table Tennis – Racket</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="phone">
+<main id="app">
+  <section id="s-connect" class="scr">
+    <div class="brand">BOUNCE <em>TABLE TENNIS</em></div>
+    <p class="big" id="connMsg">Connecting to your TV…</p>
+    <div class="code" id="codeLbl"></div>
+    <form id="codeForm" class="hidden">
+      <p>Type the 4-letter code shown on the TV</p>
+      <input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button class="btn">Connect</button>
+    </form>
+  </section>
+
+  <section id="s-perm" class="scr hidden">
+    <div class="brand small">Your phone is the racket</div>
+    <ol class="steps">
+      <li>Hold it like a racket, shakehand grip: <b>bottom edge = handle</b>, screen = forehand rubber, back = backhand rubber.</li>
+      <li>Tilt and lean it exactly as you would a real racket: closed for topspin, open for pushes and chops.</li>
+      <li>Use the wrist strap or a firm grip. Clear space around you.</li>
+      <li>Allow motion sensors when asked.</li>
+    </ol>
+    <button class="btn" id="permBtn">Enable motion</button>
+    <p class="note" id="permNote"></p>
+  </section>
+
+  <section id="s-calib" class="scr hidden">
+    <div class="brand small">Calibrate</div>
+    <div class="pose"><svg viewBox="0 0 160 150" aria-hidden="true"><g transform="rotate(-35 80 80)"><rect x="60" y="14" width="40" height="76" rx="8" fill="none" stroke="#ff7a1a" stroke-width="5"/><rect x="72" y="90" width="16" height="46" rx="5" fill="#ff7a1a" opacity=".5"/></g><text x="80" y="146" fill="#a9b0c7" font-size="12" text-anchor="middle">any comfortable grip</text></svg></div>
+    <p>Face the TV in your ready position and hold the phone the way you hold your racket. Point the screen roughly at the TV, then tap. Only the direction of the TV is set: height and tilt come from gravity, so you can lean the phone freely.</p>
+    <button class="btn" id="calibBtn">Calibrate</button>
+    <div class="meter"><span id="liveFace">–</span><span id="liveSpeed">0.0 m/s</span></div>
+    <div class="meter"><span id="liveTilt">Tilt –</span><span id="liveAngle">Face –</span></div>
+  </section>
+
+  <section id="s-menu" class="scr hidden">
+    <div class="brand small">Match setup</div>
+    <label>Opponent</label>
+    <div class="seg" data-key="opp"><button data-v="looper">Thabo · Looper</button><button data-v="chopper">Mei · Chopper</button></div>
+    <label>Difficulty</label>
+    <div class="seg" data-key="diff"><button data-v="easy">Easy</button><button data-v="club">Club</button><button data-v="pro">Pro</button></div>
+    <label>Forehand rubber (screen side)</label>
+    <div class="seg wrap" data-key="fh"><button data-v="grip">Grip Max</button><button data-v="tempo">Tempo</button><button data-v="soft">Control</button><button data-v="pips">Long pips</button></div>
+    <label>Backhand rubber (back of phone)</label>
+    <div class="seg wrap" data-key="bh"><button data-v="grip">Grip Max</button><button data-v="tempo">Tempo</button><button data-v="soft">Control</button><button data-v="pips">Long pips</button></div>
+    <details class="more">
+      <summary>More settings</summary>
+      <label>Playing hand</label>
+      <div class="seg" data-key="hand"><button data-v="R">Right-handed</button><button data-v="L">Left-handed</button></div>
+      <label>Aim assist</label>
+      <div class="seg" data-key="assist"><button data-v="off">Off</button><button data-v="low">Low</button><button data-v="std">Normal</button><button data-v="high">High</button></div>
+      <label>Ball speed</label>
+      <div class="seg" data-key="speed"><button data-v="slow">Slower</button><button data-v="std">Normal</button><button data-v="fast">Real speed</button></div>
+      <label>Camera</label>
+      <div class="seg" data-key="view"><button data-v="fp">First person</button><button data-v="high">High first person</button><button data-v="tv">TV broadcast</button></div>
+      <label>Graphics</label>
+      <div class="seg" data-key="quality"><button data-v="auto">Auto</button><button data-v="high">High</button><button data-v="low">Smooth (low)</button></div>
+      <label>Spin trail and landing marker</label>
+      <div class="seg" data-key="trail"><button data-v="on">On</button><button data-v="off">Off</button></div>
+      <label class="row"><span>Swing sensitivity</span><input type="range" data-key="boost" min="0.6" max="1.8" step="0.05"></label>
+      <label class="row"><span>Sound volume</span><input type="range" data-key="vol" min="0" max="1" step="0.05"></label>
+      <label class="row"><span>TV delay (timing)</span><input type="range" data-key="tvLag" min="0" max="200" step="10"><output id="tvLagOut"></output></label>
+      <p class="note">TV delay: if your shots are always "late", raise this. Most TVs add 30–120 ms; turning on the TV's Game Mode lowers it.</p>
+    </details>
+    <button class="btn" id="startBtn">Start match</button>
+    <button class="btn ghost" id="recalBtn1">Recalibrate</button>
+  </section>
+
+  <section id="s-play" class="scr hidden">
+    <div class="score"><span id="sc0">0</span><small>–</small><span id="sc1">0</span></div>
+    <div class="tap" id="tapArea">
+      <div class="tapMsg" id="tapMsg">Waiting…</div>
+    </div>
+    <div class="shot" id="shotBox"><b id="shotName">Swing!</b><span id="shotInfo">Your strokes appear here</span></div>
+    <div class="row2"><button class="btn ghost" id="recalBtn2">Recalibrate</button><button class="btn ghost" id="menuBtn">Menu</button></div>
+  </section>
+</main>
+<script src="vendor/peerjs.min.js"></script>
+<script src="vendor/mqtt.min.js"></script>
+<script type="module" src="js/racket.js"></script>
+</body>
+</html>

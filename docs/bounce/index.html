@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bounce Table Tennis</title>
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .home { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; }
+  .home .brand { font-size: clamp(48px, 9vw, 110px); }
+  .home .cards { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .home a.card { display: block; width: 300px; padding: 22px; border-radius: 20px; background: rgba(10,14,32,.86); border: 1px solid rgba(255,255,255,.13); color: inherit; text-decoration: none; text-align: left; }
+  .home a.card b { font-size: 22px; display: block; margin-bottom: 6px; }
+  .home a.card span { color: #a9b0c7; line-height: 1.45; }
+  .home a.card:focus, .home a.card:hover { border-color: #ff7a1a; outline: none; }
+</style>
+</head>
+<body>
+<div class="home">
+  <div class="brand">BOUNCE <em>TABLE TENNIS</em></div>
+  <p>Table tennis with real spin physics. Your phone is the racket, your TV is the court.</p>
+  <div class="cards">
+    <a class="card" href="tv.html" id="tvLink" autofocus><b>I'm on the TV</b><span>Open the court on this screen. A QR code appears for your phone.</span></a>
+    <a class="card" href="racket.html" id="phoneLink"><b>I'm on my phone</b><span>Use this phone as the racket. Scan the TV's QR code or type its 4-letter code.</span></a>
+  </div>
+</div>
+<script>
+  // keep ?peer=host:port when testing with your own PeerJS server
+  const q = location.search; if (q) { tvLink.href += q; phoneLink.href += q; }
+</script>
+</body>
+</html>
