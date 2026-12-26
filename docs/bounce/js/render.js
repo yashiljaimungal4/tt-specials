@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { TABLE, HL, HW } from './physics.js';
-import { makePaddle, newAnim, std, mesh } from './athlete.js';
+import { newAnim, std, mesh } from './athlete.js';
+import { makePaddle } from './paddle.js';
 
 const TH = TABLE.H, NET_H = TABLE.netH, NET_W = TABLE.netHalf;
 export const G2T = (v, out = new THREE.Vector3()) => out.set(v.x, v.z, -v.y);
@@ -38,65 +39,137 @@ export class Renderer {
     const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = this.R.capabilities.getMaxAnisotropy(); return t;
   }
+  // "lights down, table lit": a dark arena, the show table under a tight bank of lights
   _lights() {
     const S = this.scene;
-    S.add(new THREE.HemisphereLight(0xc8d8ff, 0x2a1410, 0.35));
-    const key = new THREE.SpotLight(0xfff3e2, 140, 22, 0.55, 0.55, 2);
-    key.position.set(0.9, 5.6, 1.2); key.target.position.set(0, 0, -0.2);
+    S.add(new THREE.HemisphereLight(0x9fb4ff, 0x140c10, 0.16));
+    const key = new THREE.SpotLight(0xfff6ea, 220, 24, 0.42, 0.45, 2);
+    key.position.set(0.6, 6.5, 0.8); key.target.position.set(0, 0, 0);
     key.castShadow = true; const ms = this.low ? 1024 : 2048; key.shadow.mapSize.set(ms, ms);
     key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02; key.shadow.camera.near = 2; key.shadow.camera.far = 14; key.shadow.radius = 3;
     S.add(key, key.target);
-    const fill = new THREE.SpotLight(0xdde7ff, 70, 22, 0.7, 0.8, 2);
-    fill.position.set(-1.4, 5.4, -2.6); fill.target.position.set(0, -0.3, -1.2); S.add(fill, fill.target);
-    const back = new THREE.SpotLight(0xffe6c8, 60, 22, 0.6, 0.8, 2);
-    back.position.set(0.2, 5.4, 4.2); back.target.position.set(0, 0, 1.8); S.add(back, back.target);
-    const rim = new THREE.DirectionalLight(0x8fb0ff, 0.5); rim.position.set(0, 3, -9); S.add(rim);
+    for (const [x, z] of [[-2.2, -3.2], [2.2, -3.2], [-2.2, 3.2], [2.2, 3.2]]) {
+      const f = new THREE.SpotLight(0xeef2ff, 70, 22, 0.5, 0.7, 2); f.position.set(x, 6.2, z); f.target.position.set(x * 0.15, 0, z * 0.25); S.add(f, f.target);
+    }
+    const rim = new THREE.DirectionalLight(0x6f8cff, 0.35); rim.position.set(0, 3, -9); S.add(rim);
   }
+  // Octagonal one-table show court with LED boards round the octagon, raked stands on four sides,
+  // an overhead light ring and a dark bowl beyond.
   _arena() {
-    const S = this.scene;
-    const outer = mesh(new THREE.PlaneGeometry(70, 70), std(0x14151c, 0.92), false, true); outer.rotation.x = -Math.PI / 2; outer.position.y = -TH; S.add(outer);
-    const ft = this.tex(512, 1024, (g, w, h) => { g.fillStyle = '#7a2a1f'; g.fillRect(0, 0, w, h); for (let i = 0; i < 32000; i++) { g.fillStyle = ['#000', '#b65340', '#4a160f'][i % 3]; g.globalAlpha = Math.random() * 0.2; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } g.globalAlpha = 1; });
-    const court = mesh(new THREE.PlaneGeometry(8.4, 14), std(0xffffff, 0.68, 0, { map: ft }), false, true); court.rotation.x = -Math.PI / 2; court.position.set(0, -TH + 0.002, -0.6); S.add(court);
-    const labels = ['BOUNCE', 'TABLE TENNIS', 'ILEMBE OPEN', 'SPIN LAB', 'BOUNCE', 'MOTION PLAY'];
-    const texs = labels.map((l, i) => this.tex(512, 160, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, i % 2 ? '#1c2c66' : '#13204a'); gr.addColorStop(1, '#0a1230'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = i % 3 === 0 ? '#ff7a1a' : '#ffffff'; g.font = '800 60px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(l, w / 2, h / 2 + 4); }));
-    const bGeo = new THREE.BoxGeometry(2.05, 0.72, 0.05), edge = std(0x0a0f22, 0.6); let k = 0;
-    const place = (x, z, ry) => { const t = texs[k++ % texs.length]; const face = new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.6, roughness: 0.45 }); const b = mesh(bGeo, [edge, edge, edge, edge, face, edge]); b.position.set(x, -TH + 0.36, z); b.rotation.y = ry; S.add(b); };
-    for (let x = -3.1; x <= 3.2; x += 2.07) place(x, -7.55, 0);
-    for (let z = -6.45; z <= 5.5; z += 2.07) { place(-4.15, z, Math.PI / 2); place(4.15, z, -Math.PI / 2); }
-    const standMat = std(0x1b1e2c, 0.9), bodies = [], heads = [];
-    const seat = (x, y, z, ry) => { if (Math.random() < 0.13) return; bodies.push([x, y + 0.3, z, ry]); heads.push([x, y + 0.67, z]); };
-    for (let r = 0; r < 7; r++) { const z = -9.2 - r * 0.9, top = -TH + 0.45 * (r + 1); const st = mesh(new THREE.BoxGeometry(22, top + TH, 0.9), standMat, false, true); st.position.set(0, (top - TH) / 2, z); S.add(st); for (let i = 0; i < 48; i++) seat(-10.3 + i * 0.44 + rand(-0.06, 0.06), top, z + 0.05, 0); }
-    for (const s of [-1, 1]) for (let r = 0; r < 5; r++) { const x = s * (6.2 + r * 0.9), top = -TH + 0.45 * (r + 1); const st = mesh(new THREE.BoxGeometry(0.9, top + TH, 16), standMat, false, true); st.position.set(x, (top - TH) / 2, -0.5); S.add(st); for (let i = 0; i < 34; i++) seat(x, top, -8 + i * 0.44 + rand(-0.06, 0.06), -s * Math.PI / 2); }
+    const S = this.scene, FL = -TH;
+    S.background = new THREE.Color(0x020309); S.fog = new THREE.Fog(0x020309, 14, 34);
+    const outer = mesh(new THREE.PlaneGeometry(80, 80), std(0x07080d, 0.95), false, true); outer.rotation.x = -Math.PI / 2; outer.position.y = FL; S.add(outer);
+    // court: regular octagon, glossy deep navy, with a fine white boundary line
+    const R8 = 6.2, oct = new THREE.Shape();
+    for (let i = 0; i <= 8; i++) { const t = Math.PI / 8 + i * Math.PI / 4, x = Math.cos(t) * R8, y = Math.sin(t) * R8; i ? oct.lineTo(x, y) : oct.moveTo(x, y); }
+    const ft = this.tex(1024, 1024, (g, w, h) => {
+      const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, '#16224a'); gr.addColorStop(1, '#0a1026'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 9000; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,255,.03)' : 'rgba(0,0,0,.08)'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+      g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 3; g.beginPath(); g.arc(w / 2, h / 2, w * 0.36, 0, 7); g.stroke();
+    });
+    const cg = new THREE.ShapeGeometry(oct); cg.rotateX(-Math.PI / 2);
+    const uv = cg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / (2 * R8) + 0.5, uv.getY(i) / (2 * R8) + 0.5);
+    const court = mesh(cg, new THREE.MeshPhysicalMaterial({ map: ft, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.25 }), false, true); court.position.y = FL + 0.003; S.add(court);
+    const linePts = []; for (let i = 0; i <= 8; i++) { const t = Math.PI / 8 + i * Math.PI / 4; linePts.push(new THREE.Vector3(Math.cos(t) * (R8 - 0.15), FL + 0.006, Math.sin(t) * (R8 - 0.15))); }
+    S.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(linePts), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 })));
+    // LED boards on all eight sides (animated in draw)
+    this.leds = [];
+    const labels = ['BOUNCE', 'TABLE TENNIS', 'SPIN · SPEED · CONTROL', 'BOUNCE', 'ILEMBE OPEN', 'MOTION PLAY', 'BOUNCE', 'TABLE TENNIS'];
+    for (let i = 0; i < 8; i++) {
+      const t0 = Math.PI / 8 + i * Math.PI / 4, t1 = t0 + Math.PI / 4, ax = Math.cos(t0) * R8, az = Math.sin(t0) * R8, bx = Math.cos(t1) * R8, bz = Math.sin(t1) * R8;
+      const len = Math.hypot(bx - ax, bz - az) - 0.25;
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 96;
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      const face = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 1.25, roughness: 0.4 });
+      const body = std(0x05060a, 0.5);
+      const bd = mesh(new THREE.BoxGeometry(len, 0.52, 0.12), [body, body, body, body, face, body], false, false);
+      bd.position.set((ax + bx) / 2, FL + 0.26, (az + bz) / 2);
+      bd.lookAt(0, FL + 0.26, 0); S.add(bd);
+      this.leds.push({ c, tex, label: labels[i], k: i });
+    }
+    this._drawLeds(0);
+    // stands: raked rows on four sides beyond the octagon, crowd in the half-light
+    const standMat = std(0x0d0f18, 0.9), bodies = [], heads = [];
+    const seat = (x, y, z, ry) => { if (Math.random() < 0.08) return; bodies.push([x, y + 0.3, z, ry]); heads.push([x, y + 0.67, z]); };
+    for (const side of [0, 1, 2, 3]) {
+      const ry = side * Math.PI / 2;
+      for (let r = 0; r < 9; r++) {
+        const d = 7.2 + r * 0.85, top = FL + 0.42 * (r + 1), wdt = 9 + r * 1.2;
+        const st = mesh(new THREE.BoxGeometry(wdt, top - FL, 0.85), standMat, false, true);
+        st.position.set(Math.sin(ry) * d, (top + FL) / 2, Math.cos(ry) * d); st.rotation.y = ry; S.add(st);
+        for (let i = 0; i < wdt / 0.46; i++) { const u = -wdt / 2 + 0.23 + i * 0.46 + rand(-0.05, 0.05); seat(Math.sin(ry) * d + Math.cos(ry) * u, top, Math.cos(ry) * d - Math.sin(ry) * u, ry + Math.PI); }
+      }
+    }
     const shirts = [0x3b4a7a, 0x8a2f4a, 0x2f6a6a, 0x9a6a2f, 0x5a3b8b, 0x2d4f7c, 0x7c2d2d, 0xd8d8d8, 0x2a2a2a, 0xe07b22], skins = [0xe2b48c, 0x8a5a3c, 0x5c3a24, 0xc9966a, 0xf0c8a0];
-    const bI = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.2, 0.6, 8), std(0xffffff, 0.9), bodies.length);
-    const hI = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 10, 8), std(0xffffff, 0.8), heads.length);
+    const bI = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.2, 0.6, 7), std(0xffffff, 0.95), bodies.length);
+    const hI = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 8, 6), std(0xffffff, 0.9), heads.length);
     const m4 = new THREE.Matrix4(), c = new THREE.Color();
-    bodies.forEach((p, i) => { m4.makeRotationY(p[3]); m4.setPosition(p[0], p[1], p[2]); bI.setMatrixAt(i, m4); bI.setColorAt(i, c.setHex(shirts[i % shirts.length])); });
-    heads.forEach((p, i) => { m4.makeTranslation(p[0], p[1], p[2]); hI.setMatrixAt(i, m4); hI.setColorAt(i, c.setHex(skins[(i * 7) % skins.length])); });
+    bodies.forEach((p, i) => { m4.makeRotationY(p[3]); m4.setPosition(p[0], p[1], p[2]); bI.setMatrixAt(i, m4); bI.setColorAt(i, c.setHex(shirts[i % shirts.length]).multiplyScalar(0.55)); });
+    heads.forEach((p, i) => { m4.makeTranslation(p[0], p[1], p[2]); hI.setMatrixAt(i, m4); hI.setColorAt(i, c.setHex(skins[(i * 7) % skins.length]).multiplyScalar(0.6)); });
     S.add(bI, hI);
-    const wt = this.tex(1024, 256, (g, w, h) => { g.fillStyle = '#0b1026'; g.fillRect(0, 0, w, h); g.fillStyle = '#ff7a1a'; g.font = '800 92px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BOUNCE TABLE TENNIS', w / 2, h / 2); });
-    const wall = new THREE.Mesh(new THREE.PlaneGeometry(14, 3.5), new THREE.MeshStandardMaterial({ map: wt, emissiveMap: wt, emissive: 0xffffff, emissiveIntensity: 0.35, roughness: 0.8 })); wall.position.set(0, 4.6, -16.5); S.add(wall);
-    const glow = this.tex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,248,230,1)'); gr.addColorStop(0.25, 'rgba(255,240,210,.45)'); gr.addColorStop(1, 'rgba(255,240,210,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
-    const lamp = new THREE.MeshBasicMaterial({ color: 0xfff6e0 });
-    for (const [x, z] of [[-1.6, -3.5], [1.6, -3.5], [-1.6, 0.5], [1.6, 0.5], [-1.6, -7], [1.6, -7], [-1.6, 4], [1.6, 4]]) {
-      const l = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.06, 0.35), lamp); l.position.set(x, 6.2, z); S.add(l);
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.7 })); sp.scale.set(3, 1.6, 1); sp.position.set(x, 6.1, z); S.add(sp);
+    // overhead octagonal light ring + glow
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0xfff4e0 });
+    for (let i = 0; i < 8; i++) {
+      const t = Math.PI / 8 + i * Math.PI / 4, r = 3.3, l = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.05, 0.12), ringMat);
+      l.position.set(Math.cos(t + Math.PI / 8) * r * 0.93, 6.6, Math.sin(t + Math.PI / 8) * r * 0.93); l.rotation.y = -(t + Math.PI / 8) + Math.PI / 2; S.add(l);
+    }
+    const truss = new THREE.Mesh(new THREE.TorusGeometry(3.3, 0.06, 6, 8), std(0x15171f, 0.4, 0.7)); truss.rotation.x = Math.PI / 2; truss.rotation.z = Math.PI / 8; truss.position.y = 6.7; S.add(truss);
+    // soft light cone over the table (fake volumetric)
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(2.6, 6.5, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0xbfd0ff, transparent: true, opacity: 0.035, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+    cone.position.y = 3.25 - 0.4; S.add(cone);
+    // big screen above the far stand
+    const wt = this.tex(1024, 256, (g, w, h) => { g.fillStyle = '#05070f'; g.fillRect(0, 0, w, h); const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#ff7a1a'); gr.addColorStop(1, '#ffb347'); g.fillStyle = gr; g.font = '800 96px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BOUNCE TABLE TENNIS', w / 2, h / 2); });
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(9, 2.25), new THREE.MeshBasicMaterial({ map: wt })); wall.position.set(0, 5.6, -15.2); S.add(wall);
+  }
+  // LED board animation: scrolling text, orange/blue sweep
+  _drawLeds(t) {
+    if (!this.leds) return;
+    for (const L of this.leds) {
+      const g = L.c.getContext('2d'), w = L.c.width, h = L.c.height;
+      const gr = g.createLinearGradient(0, 0, w, 0), ph = (t * 0.15 + L.k * 0.13) % 1;
+      gr.addColorStop(0, '#0a1440'); gr.addColorStop(Math.max(0, ph - 0.15), '#0a1440'); gr.addColorStop(ph, '#ff6a10'); gr.addColorStop(Math.min(1, ph + 0.15), '#0a1440'); gr.addColorStop(1, '#0a1440');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#ffffff'; g.font = '800 58px Arial, sans-serif'; g.textBaseline = 'middle';
+      const txt = (L.label + '   •   ').repeat(4), tw = g.measureText(L.label + '   •   ').width, off = -((t * 120 + L.k * 90) % tw);
+      g.fillText(txt, off, h / 2 + 3);
+      L.tex.needsUpdate = true;
     }
   }
+  // Black competition table, thick top with white lines, steel undercarriage, black net with white tape
   _table() {
     const S = this.scene, g = new THREE.Group(); S.add(g);
-    const topTex = this.tex(512, 1024, (c, w, h) => { c.fillStyle = '#17437f'; c.fillRect(0, 0, w, h); for (let i = 0; i < 12000; i++) { c.fillStyle = i % 2 ? '#000' : '#4a7ccc'; c.globalAlpha = Math.random() * 0.08; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); } c.globalAlpha = 1; c.fillStyle = '#f6f6f2'; const b = Math.round(0.02 / (2 * HW) * w), bl = Math.round(0.02 / (2 * HL) * h); c.fillRect(0, 0, w, bl); c.fillRect(0, h - bl, w, bl); c.fillRect(0, 0, b, h); c.fillRect(w - b, 0, b, h); c.fillRect(w / 2 - 1, 0, 2, h); });
-    const topMat = new THREE.MeshPhysicalMaterial({ map: topTex, roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.35 });
-    const side = std(0x123667, 0.5);
-    const top = mesh(new THREE.BoxGeometry(2 * HW, 0.025, 2 * HL), [side, side, topMat, side, side, side]); top.position.y = -0.0125; g.add(top);
-    const metal = std(0x22252f, 0.35, 0.75), rub = std(0x111111, 0.8);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const leg = mesh(new THREE.BoxGeometry(0.045, TH - 0.08, 0.045), metal); leg.position.set(sx * 0.62, -TH / 2 - 0.04, sz * 1.05); g.add(leg); const wh = mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.03, 16), rub); wh.rotation.z = Math.PI / 2; wh.position.set(sx * 0.62, -TH + 0.035, sz * 1.05); g.add(wh); }
-    for (const sx of [-1, 1]) { const r = mesh(new THREE.BoxGeometry(0.035, 0.05, 2.3), metal); r.position.set(sx * 0.62, -0.08, 0); g.add(r); }
-    const netTex = this.tex(512, 48, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(16,20,30,.95)'; c.lineWidth = 2; for (let x = 0; x <= w; x += 8) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } for (let y = 0; y <= h; y += 8) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } });
+    const TT = 0.045;   // visible top thickness
+    const topTex = this.tex(512, 1024, (c, w, h) => {
+      c.fillStyle = '#121316'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 16000; i++) { c.fillStyle = i % 2 ? 'rgba(255,255,255,.025)' : 'rgba(0,0,0,.25)'; c.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5); }
+      c.fillStyle = '#f4f4f0'; const b = Math.round(0.02 / (2 * HW) * w), bl = Math.round(0.02 / (2 * HL) * h);
+      c.fillRect(0, 0, w, bl); c.fillRect(0, h - bl, w, bl); c.fillRect(0, 0, b, h); c.fillRect(w - b, 0, b, h); c.fillRect(w / 2 - 1, 0, 3, h);
+    });
+    const topMat = new THREE.MeshPhysicalMaterial({ map: topTex, roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.3 });
+    const edge = new THREE.MeshPhysicalMaterial({ color: 0x0c0d10, roughness: 0.35, clearcoat: 0.5 });
+    const top = mesh(new THREE.BoxGeometry(2 * HW, TT, 2 * HL), [edge, edge, topMat, edge, edge, edge]); top.position.y = -TT / 2; g.add(top);
+    // thin bright trim line along the edges of the thick top
+    const trim = std(0x2a2d36, 0.3, 0.8);
+    for (const sx of [-1, 1]) { const t = mesh(new THREE.BoxGeometry(0.004, 0.006, 2 * HL), trim); t.position.set(sx * (HW + 0.001), -TT + 0.006, 0); g.add(t); }
+    // undercarriage: two angled steel frames per half + a cross beam
+    const steel = std(0x1b1d24, 0.3, 0.85);
+    for (const sz of [-1, 1]) {
+      for (const sx of [-1, 1]) {
+        const leg = mesh(new THREE.BoxGeometry(0.07, TH - TT - 0.02, 0.07), steel); leg.position.set(sx * 0.58, -TT - (TH - TT) / 2, sz * 0.95); leg.rotation.z = sx * 0.12; g.add(leg);
+        const foot = mesh(new THREE.BoxGeometry(0.26, 0.03, 0.12), steel); foot.position.set(sx * 0.66, -TH + 0.015, sz * 0.95); g.add(foot);
+      }
+      const beam = mesh(new THREE.BoxGeometry(1.2, 0.06, 0.05), steel); beam.position.set(0, -TT - 0.07, sz * 0.95); g.add(beam);
+      const apron = mesh(new THREE.BoxGeometry(1.3, 0.12, 0.03), steel); apron.position.set(0, -TT - 0.08, sz * 0.25); g.add(apron);
+    }
+    const spine = mesh(new THREE.BoxGeometry(0.06, 0.06, 2.1), steel); spine.position.set(0, -TT - 0.09, 0); g.add(spine);
+    const netTex = this.tex(512, 48, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(8,8,12,.95)'; c.lineWidth = 2; for (let x = 0; x <= w; x += 7) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } for (let y = 0; y <= h; y += 7) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } });
     const nh = NET_H - 0.016;
     const net = new THREE.Mesh(new THREE.PlaneGeometry(2 * NET_W, nh), new THREE.MeshStandardMaterial({ map: netTex, transparent: true, side: THREE.DoubleSide, roughness: 0.9, depthWrite: false })); net.position.set(0, nh / 2, 0); g.add(net);
-    const tape = mesh(new THREE.BoxGeometry(2 * NET_W, 0.016, 0.006), std(0xf4f4f4, 0.6)); tape.position.set(0, NET_H - 0.008, 0); g.add(tape);
-    for (const sx of [-1, 1]) { const post = mesh(new THREE.BoxGeometry(0.02, NET_H + 0.035, 0.03), std(0x1a1c24, 0.4, 0.6)); post.position.set(sx * NET_W, (NET_H - 0.035) / 2, 0); g.add(post); }
+    const tape = mesh(new THREE.BoxGeometry(2 * NET_W, 0.016, 0.006), std(0xf6f6f6, 0.5)); tape.position.set(0, NET_H - 0.008, 0); g.add(tape);
+    for (const sx of [-1, 1]) {
+      const post = mesh(new THREE.BoxGeometry(0.018, NET_H + 0.04, 0.03), std(0x111216, 0.35, 0.6)); post.position.set(sx * NET_W, (NET_H - 0.04) / 2, 0); g.add(post);
+      const clamp = mesh(new THREE.BoxGeometry(0.05, 0.05, 0.06), std(0x111216, 0.35, 0.6)); clamp.position.set(sx * (HW - 0.005), -0.035, 0); g.add(clamp);
+    }
   }
   _ball() {
     const S = this.scene;
@@ -220,6 +293,7 @@ export class Renderer {
       M.marker.visible = !!opts.marker.landing;
       if (opts.marker.landing) { M.marker.position.set(opts.marker.landing.x, 0.003, -opts.marker.landing.y); M.marker.scale.setScalar(1 + Math.sin(real * 8) * 0.12); }
     }
+    if (!this._ledT || real - this._ledT > 0.05) { this._ledT = real; this._drawLeds(real); }
     if (!match || !M.mePad) { this._camera(dt, null); this.R.render(this.scene, this.cam); return; }
     // ---------- your racket: orientation copies the phone (predicted ahead by the link delay) ----------
     const lat = bat.latest();
