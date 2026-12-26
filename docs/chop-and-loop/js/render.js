@@ -135,12 +135,20 @@ export class Renderer {
   }
 
   // ---------------- per frame ----------------
+  // called when the TV is struggling: render fewer pixels, then drop soft shadows
+  degrade() {
+    this.level = (this.level || 0) + 1;
+    const pr = this.R.getPixelRatio();
+    if (pr > 0.55) { this.R.setPixelRatio(Math.max(0.5, pr * 0.75)); this.resize(); return true; }
+    if (this.R.shadowMap.enabled) { this.R.shadowMap.enabled = false; this.scene.traverse(o => { if (o.material) o.material.needsUpdate = true; }); return true; }
+    return false;
+  }
   draw(match, bat, real, dt, opts = {}) {
     const M = this.M;
     const b = match ? match.ball : null;
     // ball
     let bp = null;
-    if (b) bp = b.p;
+    if (b) { const o = match.drawOff || { x: 0, y: 0, z: 0 }; bp = { x: b.p.x + o.x, y: b.p.y + o.y, z: b.p.z + o.z }; }
     else if (match && match.phase === 'serve') bp = match.server === 'p' ? { x: match.serveX, y: -(HL + 0.12), z: 0.12 + Math.abs(Math.sin(real * 3)) * 0.06 } : { x: match.serveX, y: HL + 0.12, z: 0.18 + Math.abs(Math.sin(real * 3)) * 0.06 };
     M.ball.visible = M.ballSh.visible = !!bp;
     if (bp) {
@@ -152,7 +160,7 @@ export class Renderer {
       const k = clamp(1 + hgt * 1.2, 1, 3); M.ballSh.scale.set(k, k, 1); M.ballSh.material.opacity = clamp(0.9 - hgt * 0.5, 0.15, 0.9);
     }
     // trail coloured by spin (topspin orange, backspin blue)
-    if (b && !match.pending) { this.trail.push({ x: b.p.x, y: b.p.y, z: b.p.z }); if (this.trail.length > 14) this.trail.shift(); } else if (!b) this.trail.length = 0;
+    if (b) { this.trail.push({ x: b.p.x, y: b.p.y, z: b.p.z }); if (this.trail.length > 14) this.trail.shift(); } else if (!b) this.trail.length = 0;
     const col = new THREE.Color(1, 1, 1);
     if (b && opts.spinColors) { const sp = opts.spinTop || 0; if (sp > 8) col.setRGB(1, 0.5, 0.15); else if (sp < -8) col.setRGB(0.3, 0.7, 1); }
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s3 = new THREE.Vector3(), v = new THREE.Vector3();

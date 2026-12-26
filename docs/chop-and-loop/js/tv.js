@@ -122,7 +122,7 @@ const link = new TVLink({
     const lag = +params.get('lag') || 0;              // test hook: simulate a slow network
     if (lag && !d.__late) { setTimeout(() => link.onMsg(Object.assign(d, { __late: 1 })), lag); return; }
     if (d.t === 's') bat.push({ t: link.toTV(d.ts), face: d.f, up: d.u, v: d.v });
-    else if (d.t === 'toss') { audio(); if (match && screen === 'play') match.toss(); }
+    else if (d.t === 'toss') { audio(); if (match && screen === 'play') match.toss(d.ts != null ? link.toTV(d.ts) : undefined); }
     else if (d.t === 'menu') { cfg = Object.assign(cfg, d.cfg); cfgLine(); $('#status').textContent = 'Ready. Press Start on your phone.'; }
     else if (d.t === 'start') { cfg = Object.assign(cfg, d.cfg); audio(); startMatch(); }
     else if (d.t === 'menuReq') { match = null; setScreen('lobby'); }
@@ -156,14 +156,31 @@ addEventListener('keydown', e => {
   if (e.code === 'Escape') { match = null; setScreen('lobby'); }
 });
 
+// ---------------- performance + link info ----------------
+let fAcc = 0, fN = 0, fT = 0, slow = 0, lastInfo = 0;
+function perf(dt, now) {
+  fAcc += dt; fN++;
+  if (now - fT < 1000) return;
+  const fps = fN / fAcc; fAcc = 0; fN = 0; fT = now;
+  if (screen === 'play' && fps < 45) { if (++slow >= 2) { slow = 0; R.degrade && R.degrade(); } } else slow = 0;
+  if (now - lastInfo > 1000) {
+    lastInfo = now;
+    const el = $('#netInfo'); if (!el) return;
+    const ms = Math.round(link.rtt / 2);
+    el.textContent = (bat.connected ? (link.via === 'relay' ? 'Relay' : 'Direct') + ' link · ' + ms + ' ms · ' : '') + Math.round(fps) + ' fps';
+    el.className = 'netInfo' + (bat.connected && ms > 80 ? ' bad' : '');
+  }
+}
+
 // ---------------- loop ----------------
 let last = performance.now();
 function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  perf(dt, now);
   const real = now / 1000;
   if (match && screen !== 'lobby') {
     const prevPhase = match.phase;
-    match.maxWait = link.via === 'relay' ? 0.55 : 0.28; match.update(dt, real);
+    match.maxWait = Math.min(0.9, Math.max(0.25, link.rtt / 1000 * 0.75 + 0.12)); match.update(dt, real);
     if (match.phase !== prevPhase) hud();
   }
   R.draw(screen === 'lobby' ? null : match, bat, real, dt, { spinColors: match && match.diff.id !== 'pro', spinTop, sinceHit: real - lastHitReal, marker: { landing } });

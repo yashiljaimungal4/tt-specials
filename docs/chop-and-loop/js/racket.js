@@ -99,7 +99,7 @@ $('#startBtn').addEventListener('click', () => { if (link) link.send({ t: 'start
 $('#menuBtn').addEventListener('click', () => { if (link) link.send({ t: 'menuReq' }); show('s-menu'); renderMenu(); });
 
 // ---------------- play ----------------
-$('#tapArea').addEventListener('pointerdown', e => { e.preventDefault(); if (link) link.send({ t: 'toss' }); });
+$('#tapArea').addEventListener('pointerdown', e => { e.preventDefault(); if (link) link.send({ t: 'toss', ts: performance.now() }); });
 function onMsg(d) {
   if (d.t === 'state') {
     $('#sc0').textContent = d.score[0]; $('#sc1').textContent = d.score[1];

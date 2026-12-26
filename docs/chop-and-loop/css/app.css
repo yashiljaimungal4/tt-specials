@@ -80,3 +80,6 @@ body.tv { overflow: hidden; }
 .endbox .stat b { font-family: Impact, sans-serif; font-size: 2.8vw; display: block; }
 .endbox .stat span { color: var(--dim); font-size: 1vw; }
 .endbox .tip { max-width: 55vw; font-size: 1.4vw; color: #cfe8ff; text-align: center; }
+
+.netInfo{position:fixed;left:12px;bottom:10px;font:600 14px system-ui,sans-serif;color:#9fb3c8;opacity:.75;z-index:50;pointer-events:none}
+.netInfo.bad{color:#ffb347}

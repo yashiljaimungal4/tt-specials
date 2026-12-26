@@ -30,46 +30,48 @@ const BROKERS = () => (Q().get('relay') ? [Q().get('relay')] : [
 export const forceRelay = () => Q().get('mode') === 'relay';
 export function newCode() { let s = ''; for (let i = 0; i < 4; i++) s += ALPHA[Math.floor(Math.random() * ALPHA.length)]; return s; }
 
-// Relay transport with the same shape as a PeerJS DataConnection (send / open / events)
+// Relay transport with the same shape as a PeerJS DataConnection (send / open / events).
+// Uses every public broker it can reach at once and keeps whichever copy of a message arrives
+// first, so the delay is that of the fastest route.
 class Relay {
   constructor(code, me, other, onReady, onFail) {
-    this.open = false; this.h = {}; this.buf = []; this.me = me;
+    this.open = false; this.h = {}; this.buf = []; this.me = me; this.cls = []; this.seq = 0; this.seen = new Map();
+    this.id = Math.random().toString(36).slice(2, 8);
     const root = 'chopandloop/m1/' + code + '/';
-    this.tx = root + other; const list = BROKERS(); let i = 0;
-    const tryNext = () => {
-      if (i >= list.length) { onFail && onFail(); return; }
-      const url = list[i++];
-      let done = false;
-      const cl = mqtt.connect(url, { clientId: 'cl' + me + Math.random().toString(16).slice(2, 10), clean: true, connectTimeout: 6000, reconnectPeriod: 2000, keepalive: 30 });
-      const t = setTimeout(() => { if (!done) { done = true; cl.end(true); tryNext(); } }, 7000);
-      cl.on('connect', () => {
-        cl.subscribe(root + me, { qos: 0 }, () => {
-          if (done && this.cl !== cl) return;
-          done = true; clearTimeout(t); this.cl = cl; this.open = true; this.url = url;
-          if (!this._flush) this._flush = setInterval(() => this._out(), 33);
-          onReady && onReady(this); onReady = null;
-        });
-      });
+    this.tx = root + other; const list = BROKERS(); let failed = 0;
+    for (const url of list) {
+      const cl = mqtt.connect(url, { clientId: 'cl' + me + Math.random().toString(16).slice(2, 10), clean: true, connectTimeout: 8000, reconnectPeriod: 3000, keepalive: 30 });
+      cl.on('connect', () => cl.subscribe(root + me, { qos: 0 }, () => {
+        if (!this.cls.includes(cl)) this.cls.push(cl);
+        if (!this.open) { this.open = true; this._flush = setInterval(() => this._out(), 16); onReady && onReady(this); onReady = null; }
+      }));
       cl.on('message', (_, m) => { let d; try { d = JSON.parse(m.toString()); } catch (e) { return; } this._in(d); });
-      cl.on('error', () => { if (!done) { done = true; clearTimeout(t); cl.end(true); tryNext(); } });
-    };
-    tryNext();
+      cl.on('close', () => { this.cls = this.cls.filter(c => c !== cl); });
+      cl.on('error', () => { if (++failed >= list.length && !this.open) { onFail && onFail(); onFail = null; } });
+    }
+    setTimeout(() => { if (!this.open && onFail) { onFail(); onFail = null; } }, 15000);
   }
   on(ev, f) { this.h[ev] = f; return this; }
   _in(d) {
+    if (d.q != null) {                                  // drop duplicates from the slower brokers
+      const k = d.i + ':' + d.q;
+      if (this.seen.has(k)) return;
+      this.seen.set(k, 1); if (this.seen.size > 400) this.seen.delete(this.seen.keys().next().value);
+    }
     if (d.t === 'B') { for (const x of d.a) this.h.data && this.h.data(x); return; }
     this.h.data && this.h.data(d);
   }
+  _pub(m) { m.i = this.id; m.q = this.seq++; const s = JSON.stringify(m); for (const c of this.cls) c.publish(this.tx, s, { qos: 0 }); }
   send(m) {
     if (!this.open) return;
-    if (m.t === 's') { this.buf.push(m); return; }       // motion samples: batched ~30 Hz
-    this._out(); this.cl.publish(this.tx, JSON.stringify(m), { qos: 0 });
+    if (m.t === 's') { this.buf.push(m); return; }       // motion samples: batched every 16 ms
+    this._out(); this._pub(Object.assign({}, m));
   }
   _out() {
     if (!this.buf.length || !this.open) return;
-    this.cl.publish(this.tx, JSON.stringify({ t: 'B', a: this.buf }), { qos: 0 }); this.buf = [];
+    this._pub({ t: 'B', a: this.buf }); this.buf = [];
   }
-  close() { this.open = false; clearInterval(this._flush); try { this.cl.end(true); } catch (e) { /* ignore */ } }
+  close() { this.open = false; clearInterval(this._flush); for (const c of this.cls) { try { c.end(true); } catch (e) { /* ignore */ } } }
 }
 
 export class TVLink {

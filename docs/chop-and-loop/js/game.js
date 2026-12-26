@@ -73,7 +73,7 @@ export class Match {
     this.time = 0; this.real = 0;
     this.player = { x: 0.15, y: -(HL + 0.42), side: 'fh' };
     this.ai = { x: 0, y: this.opp.depth + 0.3 };
-    this.fx = [];
+    this.fx = []; this.drawOff = v3(0, 0, 0);
     this.newMatch();
   }
   emit(n, ...a) { if (this.on[n]) this.on[n](...a); }
@@ -113,11 +113,14 @@ export class Match {
   }
 
   // ---------- serving ----------
-  toss() {
+  toss(atReal) {
     if (this.phase !== 'serve' || this.server !== 'p') return;
     this.ball = Object.assign(P.makeBall(v3(this.serveX, -(HL + 0.12), 0.12), v3(0, 0, 2.5), v3()), { hitter: 'p', bounces: 0, serving: true, serveBounced: false, tossing: true });
     this.phase = 'toss';
     this.emit('sound', 'toss');
+    // the tap happened `late` seconds ago on the phone: start the toss where it would be by now
+    const late = atReal != null ? clamp(this.real - atReal, 0, 0.4) : 0;
+    if (late > 0) { const n = Math.ceil(late * this.diff.ts * 360), h = late * this.diff.ts / n; for (let i = 0; i < n && !this.pending; i++) this._step(h); }
   }
   _aiServe() {
     const r = Math.random();
@@ -150,11 +153,18 @@ export class Match {
     this.player.x += clamp(px - this.player.x, -3.5 * dtReal, 3.5 * dtReal);
     const ax = this.plan.o ? this.plan.o.p.x : 0;
     this.ai.x += clamp(ax - this.ai.x, -3.2 * dtReal * this.diff.aiPace, 3.2 * dtReal * this.diff.aiPace);
-    if (this.pending) { this._tryResolve(); return; }
+    // smooth out the small jump when a late-arriving hit is applied
+    const k = Math.exp(-dtReal / 0.09); this.drawOff.x *= k; this.drawOff.y *= k; this.drawOff.z *= k;
     if (!this.ball) return;
     const dtG = dtReal * this.diff.ts;
     this.time += dtG;
     const n = Math.max(1, Math.ceil(dtG / (1 / 360))), h = dtG / n;
+    if (this.pending) {
+      // keep the ball moving (no freeze) while the swing data is on its way from the phone
+      if (!this.freeze) for (let i = 0; i < n; i++) { P.step(this.ball, h); if (this.ball.p.z < -0.75) this.ball.p.z = -0.75; }
+      this._tryResolve();
+      return;
+    }
     for (let i = 0; i < n && this.ball && !this.pending; i++) this._step(h);
   }
 
@@ -180,14 +190,24 @@ export class Match {
   }
 
   _beginPending(serve) {
-    this.pending = { real: this.real, serve, p: P.copy(this.ball.p) };
+    // remember the exact contact moment; the ball keeps flying until we know how you swung
+    const b = this.ball;
+    this.pending = { real: this.real, time: this.time, serve, p: P.copy(b.p), snap: Object.assign({}, b, P.cloneBall(b)) };
   }
   _tryResolve() {
     const pd = this.pending;
-    const haveData = this.bat.latestTime() >= pd.real + 0.03;
-    if (!haveData && this.real - pd.real < (this.maxWait || 0.28)) return;   // wait for the phone (lag compensation)
+    const haveData = this.bat.latestTime() >= pd.real + Math.min(0.06, this.diff.window);
+    if (!haveData && this.real - pd.real < (this.maxWait || 0.3)) return;   // wait for the phone (lag compensation)
     this.pending = null;
+    // rewind to the contact moment, apply the swing there, then fast-forward to now
+    const shown = P.copy(this.ball.p), elapsed = this.time - pd.time;
+    this.ball = Object.assign({}, pd.snap, P.cloneBall(pd.snap));
     this._playerHit(pd);
+    if (!this.ball) return;
+    const n = Math.ceil(Math.max(0, elapsed) * 360), h = n ? elapsed / n : 0;
+    for (let i = 0; i < n && this.ball && !this.pending && (this.phase === 'rally' || this.phase === 'toss'); i++) this._step(h);
+    if (this.ball) this.drawOff = v3(shown.x - this.ball.p.x, shown.y - this.ball.p.y, shown.z - this.ball.p.z);
+    if (this.lastShot && !this.lastShot.whiff) this.lastShot.lag = this.real - pd.real;
   }
 
   _playerHit(pd) {
