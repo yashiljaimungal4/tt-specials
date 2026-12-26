@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>Chop &amp; Loop – Racket</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="phone">
+<main id="app">
+  <section id="s-connect" class="scr">
+    <div class="brand">CHOP <em>&amp;</em> LOOP</div>
+    <p class="big" id="connMsg">Connecting to your TV…</p>
+    <div class="code" id="codeLbl"></div>
+    <form id="codeForm" class="hidden">
+      <p>Type the 4-letter code shown on the TV</p>
+      <input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button class="btn">Connect</button>
+    </form>
+  </section>
+
+  <section id="s-perm" class="scr hidden">
+    <div class="brand small">Your phone is the racket</div>
+    <ol class="steps">
+      <li>Hold it like a bat: <b>bottom edge = handle</b>, screen = your forehand rubber.</li>
+      <li>Use the wrist strap or a firm grip. Clear space around you.</li>
+      <li>Allow motion sensors when asked.</li>
+    </ol>
+    <button class="btn" id="permBtn">Enable motion</button>
+    <p class="note" id="permNote"></p>
+  </section>
+
+  <section id="s-calib" class="scr hidden">
+    <div class="brand small">Calibrate</div>
+    <div class="pose"><svg viewBox="0 0 120 160" aria-hidden="true"><rect x="40" y="10" width="40" height="80" rx="8" fill="none" stroke="#ff7a1a" stroke-width="5"/><rect x="52" y="90" width="16" height="50" rx="5" fill="#ff7a1a" opacity=".5"/><path d="M60 0 L60 -2" stroke="#fff"/><text x="60" y="155" fill="#a9b0c7" font-size="12" text-anchor="middle">screen faces the TV</text></svg></div>
+    <p>Stand facing the TV in your ready position. Hold the phone upright, screen facing the TV, then tap.</p>
+    <button class="btn" id="calibBtn">Calibrate</button>
+    <div class="meter"><span id="liveFace">–</span><span id="liveSpeed">0.0 m/s</span></div>
+  </section>
+
+  <section id="s-menu" class="scr hidden">
+    <div class="brand small">Match setup</div>
+    <label>Opponent</label>
+    <div class="seg" data-key="opp"><button data-v="looper">Thabo · Looper</button><button data-v="chopper">Mei · Chopper</button></div>
+    <label>Difficulty</label>
+    <div class="seg" data-key="diff"><button data-v="easy">Easy</button><button data-v="club">Club</button><button data-v="pro">Pro</button></div>
+    <label>Forehand rubber (screen side)</label>
+    <div class="seg wrap" data-key="fh"><button data-v="grip">Grip Max</button><button data-v="tempo">Tempo</button><button data-v="soft">Control</button><button data-v="pips">Long pips</button></div>
+    <label>Backhand rubber (back of phone)</label>
+    <div class="seg wrap" data-key="bh"><button data-v="grip">Grip Max</button><button data-v="tempo">Tempo</button><button data-v="soft">Control</button><button data-v="pips">Long pips</button></div>
+    <label class="row"><span>Swing power boost</span><input type="range" id="boost" min="0.7" max="1.6" step="0.05" value="1"></label>
+    <button class="btn" id="startBtn">Start match</button>
+    <button class="btn ghost" id="recalBtn1">Recalibrate</button>
+  </section>
+
+  <section id="s-play" class="scr hidden">
+    <div class="score"><span id="sc0">0</span><small>–</small><span id="sc1">0</span></div>
+    <div class="tap" id="tapArea">
+      <div class="tapMsg" id="tapMsg">Waiting…</div>
+    </div>
+    <div class="shot" id="shotBox"><b id="shotName">Swing!</b><span id="shotInfo">Your strokes appear here</span></div>
+    <div class="row2"><button class="btn ghost" id="recalBtn2">Recalibrate</button><button class="btn ghost" id="menuBtn">Menu</button></div>
+  </section>
+</main>
+<script src="vendor/peerjs.min.js"></script>
+<script type="module" src="js/racket.js"></script>
+</body>
+</html>
