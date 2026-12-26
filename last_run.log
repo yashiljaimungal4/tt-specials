@@ -1,20 +1,20 @@
-Run at 2026-12-26 13:36 SAST
+Run at 2026-12-26 18:14 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 84 products, 84 on special
   Table Tennis 11 /clearance: 92 products, 92 on special
 Checking Racketlon...
   Racketlon: 125 products checked, 116 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
-  Megaspin robot-sale: 22 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
+  Megaspin butterfly-sale: 189 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=blade-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
   Megaspin rubber-sale: blocked today - using 136 products saved 2026-12-25T00:39
   Megaspin blade-sale: blocked today - using 100 products saved 2026-12-24T19:10
   Megaspin racket-sale: blocked today - using 82 products saved 2026-12-24T21:54
   Megaspin table-sale: blocked today - using 53 products saved 2026-12-25T19:55
-  Megaspin butterfly-sale: blocked today - using 189 products saved 2026-12-24T14:19
+  Megaspin robot-sale: blocked today - using 22 products saved 2026-12-26T13:36
   Megaspin butterfly-racket-sale: blocked today - using 15 products saved 2026-12-24T19:55
   Megaspin butterfly-apparel-sale: blocked today - using 114 products saved 2026-12-25T19:11
   Megaspin butterfly-clearance-sale: blocked today - using 102 products saved 2026-12-25T14:04
@@ -34,9 +34,9 @@ Checking STIGA...
   STIGA /en/category/sale/table-tennis-bats-sale: 0 products
   STIGA /en/category/sale/outlet: 0 products
 No phone connected yet - deals are shown in the app but not marked as alerted.
+  (no phones subscribed - alert not sent: Butterfly Dignics is on special)
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
   (no phones subscribed - alert not sent: Donic Bluestar A1 is on special)
-  (no phones subscribed - alert not sent: Butterfly Dignics is on special)
   (no phones subscribed - alert not sent: Donic Bluestar A1 is on special)
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
   (no phones subscribed - alert not sent: 359 new clothing special)
@@ -89,8 +89,8 @@ Done: 1467 specials live, 432 new alerts, 0 last-day reminders.
   Table Tennis 11  racket       8
   Table Tennis 11  rubber       33
   Table Tennis 11  shoes        11
+  * Megaspin | Butterfly Dignics | Butterfly Dignics Towel: $20.99 (~R372) (was $24.99 (~R443), -16%) — on sale
   * Megaspin | Andro Nuzn 55 | Andro NUZN 55: $66.95 (~R1,187) (was $79.95 (~R1,418), -16%) — on sale
   * Megaspin | Donic Bluestar A1 | Donic BlueStar A1: $59.95 (~R1,063) (was $72.95 (~R1,294), -18%) — on sale
-  * Megaspin | Butterfly Dignics | Butterfly Dignics Towel: $20.99 (~R372) (was $24.99 (~R443), -16%) — on sale
   * Dandoy Sports | Donic Bluestar A1 | Donic BlueStar A1: €43.31 (~R823) — weekly special
   * Dandoy Sports | Andro Nuzn 55 | Andro Nuzn 55: €49.55 (~R941) — weekly special
