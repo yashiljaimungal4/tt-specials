@@ -98,6 +98,45 @@ export function makePaddle(rubberA, rubberB) {
   handle.position.y = -0.082; handle.castShadow = true; g.add(handle);
   // thin accent ring in the forehand colour
   const band = new THREE.Mesh(new THREE.TorusGeometry(0.0121, 0.0008, 6, 40), new THREE.MeshStandardMaterial({ color: rubberA, roughness: 0.4 }));
-  band.rotation.x = Math.PI / 2; band.scale.set(1, 0.92, 1); band.position.y = -0.082 - 0.06; g.add(band);
-  return { g, woodM, ma, mb };
+  band.rotation.x = Math.PI / 2; band.scale.set(1.12, 1.03, 1); band.position.y = -0.082 - 0.099; g.add(band);
+  // ---------- Bounce Table Tennis branding ----------
+  const decal = (w, h, draw) => { const t = canvasTex(w, h, (c, W, H) => { c.clearRect(0, 0, W, H); draw(c, W, H); }); return t; };
+  const font = (c, wt, px) => { c.font = `${wt} ${px}px "Arial Black", Arial, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; };
+  // tone-on-tone stamp at the bottom of each rubber, like a real topsheet logo band
+  const stamp = ink => decal(512, 128, (c, W, H) => {
+    c.fillStyle = ink; c.strokeStyle = ink; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(10, 8); c.lineTo(W - 10, 8); c.stroke();
+    c.strokeRect(24, 30, 150, 72); font(c, 800, 34); c.fillText('BTT-26', 99, 67);
+    font(c, 900, 58); c.fillText('BOUNCE', 340, 58); font(c, 700, 22); c.fillText('TABLE TENNIS', 340, 100);
+  });
+  const addStamp = (side, ink, op) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.025), new THREE.MeshBasicMaterial({ map: stamp(ink), transparent: true, opacity: op, depthWrite: false }));
+    m.position.set(0, -0.058, side > 0 ? T / 2 + 0.0032 : -T / 2 - 0.0032);
+    if (side < 0) m.rotation.y = Math.PI;
+    g.add(m); return m;
+  };
+  const sA = addStamp(1, '#000000', 0.22), sB = addStamp(-1, '#ffffff', 0.16);
+  // the Bounce mark on the throat, both faces: an orange ball with a bounce arc
+  const mark = decal(256, 256, (c, W, H) => {
+    c.fillStyle = '#ff7a1a'; c.beginPath(); c.arc(W / 2, H / 2, 108, 0, 7); c.fill();
+    c.strokeStyle = '#ffffff'; c.lineWidth = 16; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(54, 150); c.quadraticCurveTo(92, 40, 128, 150); c.quadraticCurveTo(160, 80, 200, 150); c.stroke();
+    c.fillStyle = '#ffffff'; c.beginPath(); c.arc(200, 118, 15, 0, 7); c.fill();
+  });
+  for (const side of [1, -1]) {
+    const m = new THREE.Mesh(new THREE.CircleGeometry(0.0085, 32), new THREE.MeshStandardMaterial({ map: mark, transparent: true, roughness: 0.4 }));
+    m.position.set(0, -0.084, side * (T / 2 + 0.0002)); if (side < 0) m.rotation.y = Math.PI; g.add(m);
+  }
+  // handle: "BOUNCE" running down the front in white, with an orange chevron
+  const hl = decal(128, 512, (c, W, H) => {
+    c.save(); c.translate(W / 2, H * 0.62); c.rotate(-Math.PI / 2); font(c, 900, 62); c.fillStyle = '#ffffff'; c.fillText('BOUNCE', 0, 4); c.restore();
+    c.fillStyle = '#ff7a1a'; c.beginPath(); c.moveTo(14, 64); c.lineTo(W / 2, 112); c.lineTo(W - 14, 64); c.lineTo(W - 14, 92); c.lineTo(W / 2, 140); c.lineTo(14, 92); c.closePath(); c.fill();
+  });
+  for (const side of [1, -1]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.011, 0.062), new THREE.MeshBasicMaterial({ map: hl, transparent: true, depthWrite: false }));
+    m.position.set(0, -0.082 - 0.056, side * 0.0118); if (side < 0) m.rotation.y = Math.PI; g.add(m);
+  }
+  band.material.color.setHex(0xff7a1a);
+  const stamps = { sA, sB };
+  return { g, woodM, ma, mb, stamps };
 }

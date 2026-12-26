@@ -244,6 +244,8 @@ export class Renderer {
     this.M.mePad.ma.color.setHex(fhRed ? red : black); this.M.mePad.mb.color.setHex(fhRed ? black : red);
     this.M.mePad.ma.sheenColor && this.M.mePad.ma.sheenColor.setHex(fhRed ? 0xff6a5a : 0x55555c);
     this.M.mePad.mb.sheenColor && this.M.mePad.mb.sheenColor.setHex(fhRed ? 0x55555c : 0xff6a5a);
+    const st = this.M.mePad.stamps;   // stamp ink: dark on red, light on black
+    if (st) { const ink = (m, red) => { m.material.color.setHex(red ? 0x000000 : 0xffffff); m.material.opacity = red ? 0.22 : 0.16; }; ink(st.sA, fhRed); ink(st.sB, !fhRed); }
   }
   resize() {
     const w = innerWidth, h = innerHeight;
