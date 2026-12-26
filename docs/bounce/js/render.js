@@ -233,14 +233,17 @@ export class Renderer {
     const S = this.scene, M = this.M;
     for (const k of ['mePad', 'oppPad']) if (M[k]) S.remove(M[k].g);
     M.me = null; M.opp = null;
-    M.mePad = makePaddle(0xc8202a, 0x1d1d22); S.add(M.mePad.g);
+    M.mePad = makePaddle(0xc41a17, 0x18181b); S.add(M.mePad.g);
     M.oppPad = makePaddle(opp.rubA, opp.rubB); M.oppPad.g.scale.setScalar(1.25); S.add(M.oppPad.g);
     this.oppId = opp.id; this.oppPos = new THREE.Vector3(0, 0.25, -(opp.depth + 0.1));
     if (!this.ribMe) { this.ribMe = this._ribbon(0xffa24a); this.ribOpp = this._ribbon(0x7fc8ff); }
   }
-  setRubberColors(fhId, bhId) {
-    const col = { grip: 0xc8202a, tempo: 0x1d1d22, soft: 0xb3262e, pips: 0x2b2b2b };
-    this.M.mePad.ma.color.setHex(col[fhId] || 0xc8202a); this.M.mePad.mb.color.setHex(col[bhId] || 0x1d1d22);
+  // rules: one side red, the other black. fhColor picks which colour is on the forehand.
+  setRubberColors(fhColor) {
+    const red = 0xc41a17, black = 0x18181b, fhRed = fhColor !== 'black';
+    this.M.mePad.ma.color.setHex(fhRed ? red : black); this.M.mePad.mb.color.setHex(fhRed ? black : red);
+    this.M.mePad.ma.sheenColor && this.M.mePad.ma.sheenColor.setHex(fhRed ? 0xff6a5a : 0x55555c);
+    this.M.mePad.mb.sheenColor && this.M.mePad.mb.sheenColor.setHex(fhRed ? 0x55555c : 0xff6a5a);
   }
   resize() {
     const w = innerWidth, h = innerHeight;

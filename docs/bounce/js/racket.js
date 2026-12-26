@@ -8,7 +8,7 @@ const store = (k, v) => { try { if (v === undefined) return localStorage.getItem
 
 const st = {
   q: null, q0: null, rate: { alpha: 0, beta: 0, gamma: 0 }, lin: new LinearVelocity(), lastT: 0,
-  cfg: Object.assign({ opp: 'looper', diff: 'easy', fh: 'tempo', bh: 'tempo', boost: 1, hand: 'R', assist: 'std', speed: 'std', view: 'fp', quality: 'auto', trail: 'on', vol: 0.8, tvLag: 60 },
+  cfg: Object.assign({ opp: 'looper', diff: 'easy', fh: 'tempo', bh: 'tempo', boost: 1, hand: 'R', assist: 'std', speed: 'std', view: 'fp', quality: 'auto', trail: 'on', vol: 0.8, tvLag: 60, fhColor: 'red' },
     (() => { try { return JSON.parse(store('bounce_cfg') || '{}'); } catch (e) { return {}; } })()),
   phase: 'idle', youServe: false, sending: false, wake: null
 };

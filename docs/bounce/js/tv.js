@@ -11,7 +11,7 @@ const params = new URLSearchParams(location.search);
 // ?nogl=1 skips 3D drawing (automated tests on machines without a graphics card)
 const R = params.get('nogl') ? { anim: { p: {}, o: {} }, setOpp() {}, setPlayers() {}, setRubberColors() {}, draw() {}, setView() {}, setQuality() {} } : new Renderer($('#c'), { quality: params.get('q') || 'auto' });
 const bat = new BatInput();
-let match = null, cfg = { opp: 'looper', diff: 'easy', fh: 'tempo', bh: 'tempo', boost: 1, hand: 'R', assist: 'std', speed: 'std', view: 'fp', quality: 'auto', trail: 'on', vol: 0.8, tvLag: 60 }, screen = 'lobby';
+let match = null, cfg = { opp: 'looper', diff: 'easy', fh: 'tempo', bh: 'tempo', boost: 1, hand: 'R', assist: 'std', speed: 'std', view: 'fp', quality: 'auto', trail: 'on', vol: 0.8, tvLag: 60, fhColor: 'red' }, screen = 'lobby';
 let lastHitReal = -9, landing = null, spinTop = 0, mouseMode = false;
 R.setOpp(OPPS.looper); R.setPlayers(OPPS.looper);
 
@@ -72,7 +72,7 @@ function cfgLine() {
 // ---------------- match ----------------
 function startMatch() {
   const O = OPPS[cfg.opp], D = DIFFS[cfg.diff];
-  R.setOpp(O); R.setPlayers(O); R.setRubberColors(cfg.fh, cfg.bh);
+  R.setOpp(O); R.setPlayers(O); R.setRubberColors(cfg.fhColor);
   $('#oppNm').textContent = O.short;
   // apply the phone's settings
   const AS = { off: 0, low: 0.5, std: 1, high: 1.45 }[cfg.assist] ?? 1;

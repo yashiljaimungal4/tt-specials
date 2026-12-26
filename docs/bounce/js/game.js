@@ -9,9 +9,9 @@ const TAU = Math.PI * 2;
 
 export const OPPS = {
   looper: { id: 'looper', name: 'Thabo Dlamini', short: 'Thabo', nick: 'The Looper', style: 'Attacks with heavy topspin and punishes anything high.',
-    tip: 'Block his loops with a slightly closed bat, or push short and low.', skin: '#7a4a2c', shirt: '#f07b22', shirt2: '#ffffff', hair: '#141414', rubA: 0xc8202a, rubB: 0x1d1d22, depth: 1.95, crouch: 0.13 },
+    tip: 'Block his loops with a slightly closed bat, or push short and low.', skin: '#7a4a2c', shirt: '#f07b22', shirt2: '#ffffff', hair: '#141414', rubA: 0xc41a17, rubB: 0x18181b, depth: 1.95, crouch: 0.13 },
   chopper: { id: 'chopper', name: 'Mei Chen', short: 'Mei', nick: 'The Wall', style: 'Defends far back with heavy chops and sneaky no-spin floats.',
-    tip: 'Loop her chops by brushing upward. A flat hit goes into the net.', skin: '#e2b48c', shirt: '#1fa37a', shirt2: '#ffffff', hair: '#2a1a12', longHair: true, rubA: 0x1d1d22, rubB: 0xc8202a, depth: 2.55, crouch: 0.17 }
+    tip: 'Loop her chops by brushing upward. A flat hit goes into the net.', skin: '#e2b48c', shirt: '#1fa37a', shirt2: '#ffffff', hair: '#2a1a12', longHair: true, rubA: 0x18181b, rubB: 0xc41a17, depth: 2.55, crouch: 0.17 }
 };
 export const DIFFS = {
   easy: { id: 'easy', name: 'Easy', ts: 0.55, assist: 0.88, serveAssist: 3, window: 0.14, aiErr: 0.2, aiPace: 0.82, power: 1.7, note: 'Slow ball, strong aim assist, wide timing window.' },

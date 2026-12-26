@@ -20,67 +20,84 @@ function wood() {
   });
   return woodTex;
 }
-// rubber topsheet: fine dimpled grain as a bump map
+// rubber topsheet: a fine honeycomb of dimples (bump map), as on a real inverted rubber
 function grain() {
   if (grainTex) return grainTex;
   grainTex = canvasTex(256, 256, (g, w, h) => {
-    const d = g.createImageData(w, h);
-    for (let i = 0; i < w * h; i++) { const v = 128 + (Math.random() - 0.5) * 70; d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v; d.data[i * 4 + 3] = 255; }
-    g.putImageData(d, 0, 0);
+    g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+    const r = 5.2, dx = r * 2, dy = r * Math.sqrt(3);
+    for (let row = -1; row * dy < h + dy; row++) for (let col = -1; col * dx < w + dx; col++) {
+      const x = col * dx + (row % 2 ? r : 0), y = row * dy;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r * 0.95); gr.addColorStop(0, '#5a5a5a'); gr.addColorStop(0.7, '#7c7c7c'); gr.addColorStop(1, '#8e8e8e');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 0.95, 0, 7); g.fill();
+    }
   }, false);
-  grainTex.repeat.set(6, 6);
+  grainTex.repeat.set(9, 9);
   return grainTex;
 }
-// blade outline: ITTF-typical shape, 150 x 157 mm, slightly fuller at the top
-function bladeShape(sx = 0.075, sy = 0.0785, inset = 0) {
-  const s = new THREE.Shape(), N = 64;
+// Head outline (rubber size): 150 mm wide, 158 mm tall. Round top, near-straight sides that taper
+// a little, rounded bottom corners and a straight bottom edge where the rubber is cut at the throat.
+function headShape(grow = 0) {
+  // one smooth curve: a near-ellipse on top, a squarer superellipse below (straighter bottom,
+  // rounded corners), narrowing gently towards the throat
+  const s = new THREE.Shape(), A = 0.075 + grow, BT = 0.083 + grow, BB = 0.075 + grow * 0.3, N = 120;
   for (let i = 0; i <= N; i++) {
-    const t = i / N * Math.PI * 2, c = Math.cos(t), si = Math.sin(t);
-    const k = 2.3;   // superellipse: squarer shoulders
-    let x = Math.sign(c) * Math.pow(Math.abs(c), 2 / k) * (sx - inset), y = Math.sign(si) * Math.pow(Math.abs(si), 2 / k) * (sy - inset);
-    if (y < 0) x *= 1 - 0.14 * Math.pow(-y / sy, 2);   // narrows into the throat
-    if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
+    const t = i / N * Math.PI * 2, c = Math.cos(t), si = Math.sin(t), up = si >= 0;
+    const n = up ? 2.15 : 3.4;
+    let x = Math.sign(c) * Math.pow(Math.abs(c), 2 / n) * A;
+    const y = Math.sign(si) * Math.pow(Math.abs(si), 2 / n) * (up ? BT : BB);
+    if (!up) x *= 1 - 0.17 * Math.pow(-y / BB, 1.6);
+    i ? s.lineTo(x, y) : s.moveTo(x, y);
   }
+  s.closePath();
   return s;
 }
-const ext = (shape, depth, bevel = 0) => new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 48 });
+// the bare wood "shoulders" below the rubber, curving in to the handle
+function throatShape() {
+  const s = new THREE.Shape();
+  s.moveTo(-0.04, -0.074); s.lineTo(0.04, -0.074);
+  s.bezierCurveTo(0.034, -0.086, 0.016, -0.09, 0.0118, -0.104);
+  s.lineTo(-0.0118, -0.104);
+  s.bezierCurveTo(-0.016, -0.09, -0.034, -0.086, -0.04, -0.074);
+  return s;
+}
+const ext = (shape, depth, bevel = 0, bs = bevel) => new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bs, bevelSegments: 4, curveSegments: 48 });
 
 export function makePaddle(rubberA, rubberB) {
   const g = new THREE.Group();
   const wt = wood();
-  const plyCols = [0xdcb682, 0x8a5a32, 0xe8c999, 0x8a5a32, 0xdcb682];   // outer/inner veneers + core
-  const woodM = new THREE.MeshStandardMaterial({ color: 0xffffff, map: wt, roughness: 0.6 });
-  const T = 0.0058, n = plyCols.length, shape = bladeShape();
+  // carbon-type blade: dark outer veneers, lighter core visible only as thin lines at the edge
+  const plyCols = [0x1d1c1f, 0x6b4527, 0xcaa271, 0x6b4527, 0x1d1c1f];
+  const woodM = new THREE.MeshStandardMaterial({ color: 0x1d1c1f, map: wt, roughness: 0.5 });
+  const T = 0.0058, n = plyCols.length, head = headShape(0.0004), throat = throatShape();
   for (let i = 0; i < n; i++) {
-    const m = new THREE.Mesh(ext(shape, T / n), new THREE.MeshStandardMaterial({ color: plyCols[i], map: wt, roughness: 0.65 }));
-    m.position.z = -T / 2 + i * T / n; m.castShadow = true; g.add(m);
+    const mat = new THREE.MeshStandardMaterial({ color: plyCols[i], map: wt, roughness: 0.55 });
+    for (const sh of [head, throat]) { const m = new THREE.Mesh(ext(sh, T / n), mat); m.position.z = -T / 2 + i * T / n; m.castShadow = true; g.add(m); }
   }
-  // rubbers: 2 mm sponge + 0.4 mm topsheet each side
-  const spongeCol = 0xf0d260;
+  // rubbers: 2 mm sponge + topsheet, cut exactly to the head
   const mk = (col, side) => {
-    const sp = new THREE.Mesh(ext(bladeShape(0.075, 0.0785, 0.0006), 0.0019), new THREE.MeshStandardMaterial({ color: spongeCol, roughness: 0.9 }));
-    const top = new THREE.MeshPhysicalMaterial({ color: col, roughness: 0.38, clearcoat: 0.35, clearcoatRoughness: 0.5, bumpMap: grain(), bumpScale: 0.6, sheen: 0.3 });
-    const ts = new THREE.Mesh(ext(bladeShape(0.075, 0.0785, 0.0006), 0.0005), top);
-    if (side > 0) { sp.position.z = T / 2; ts.position.z = T / 2 + 0.0019; }
-    else { sp.position.z = -T / 2 - 0.0019; ts.position.z = -T / 2 - 0.0024; }
+    const rs = headShape(0);
+    const sp = new THREE.Mesh(ext(rs, 0.0018), new THREE.MeshStandardMaterial({ color: 0xe9c75a, roughness: 0.92 }));
+    const top = new THREE.MeshPhysicalMaterial({ color: col, roughness: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.6, bumpMap: grain(), bumpScale: 0.35, sheen: 0.15, sheenColor: new THREE.Color(col).lerp(new THREE.Color(0xffffff), 0.3) });
+    const ts = new THREE.Mesh(ext(rs, 0.0004, 0.00025), top);
+    if (side > 0) { sp.position.z = T / 2; ts.position.z = T / 2 + 0.0018; }
+    else { sp.position.z = -T / 2 - 0.0018; ts.position.z = -T / 2 - 0.0022; }
     sp.castShadow = ts.castShadow = true; g.add(sp, ts);
     return top;
   };
   const ma = mk(rubberA, 1), mb = mk(rubberB, -1);
-  // edge tape around the rim
-  const pts = bladeShape(0.0755, 0.079).getSpacedPoints(96).map(p => new THREE.Vector3(p.x, p.y, 0));
-  const tape = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 160, 0.0042, 6, true), new THREE.MeshStandardMaterial({ color: 0x1a1a1f, roughness: 0.5, metalness: 0.2 }));
-  tape.scale.z = 1.05; g.add(tape);
-  // flared handle (FL): 100 mm long, 25 mm at the throat to 34 mm at the butt, 24 mm thick
-  const hs = new THREE.Shape();
-  hs.moveTo(-0.0125, 0); hs.bezierCurveTo(-0.013, -0.04, -0.0145, -0.075, -0.017, -0.098);
-  hs.quadraticCurveTo(-0.0175, -0.104, -0.01, -0.105); hs.lineTo(0.01, -0.105); hs.quadraticCurveTo(0.0175, -0.104, 0.017, -0.098);
-  hs.bezierCurveTo(0.0145, -0.075, 0.013, -0.04, 0.0125, 0); hs.lineTo(-0.0125, 0);
-  const hg = ext(hs, 0.016, 0.004); hg.translate(0, 0, -0.008);
-  const handle = new THREE.Mesh(hg, new THREE.MeshStandardMaterial({ color: 0xc89a62, map: wt, roughness: 0.45 }));
-  handle.position.y = -0.068; handle.castShadow = true; g.add(handle);
-  // dark inlay stripe down the handle
-  const inlay = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.07, 0.0242), new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.5 }));
-  inlay.position.y = -0.112; g.add(inlay);
+  // flared handle: lathe profile (y from the throat down), squashed to an oval section:
+  // thin where it grows out of the blade, 23 mm wide by the first finger, flaring to 26 mm, rounded butt
+  const prof = [];
+  const R = y => { if (y < 0.012) return 0.003 + 0.0085 * Math.sin(y / 0.012 * Math.PI / 2); return 0.0112 + 0.0026 * Math.pow((y - 0.012) / 0.093, 1.6); };
+  for (let i = 0; i <= 30; i++) { const y = i / 30 * 0.105; prof.push(new THREE.Vector2(R(y), -y)); }
+  for (let i = 1; i <= 6; i++) { const t = i / 6 * Math.PI / 2; prof.push(new THREE.Vector2(0.0138 * Math.cos(t), -0.105 - 0.006 * Math.sin(t))); }
+  const hg = new THREE.LatheGeometry(prof, 40); hg.scale(1, 1, 0.92);
+  const hm = new THREE.MeshPhysicalMaterial({ color: 0x2b2a2e, map: wt, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.35 });
+  const handle = new THREE.Mesh(hg, hm);
+  handle.position.y = -0.082; handle.castShadow = true; g.add(handle);
+  // thin accent ring in the forehand colour
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.0121, 0.0008, 6, 40), new THREE.MeshStandardMaterial({ color: rubberA, roughness: 0.4 }));
+  band.rotation.x = Math.PI / 2; band.scale.set(1, 0.92, 1); band.position.y = -0.082 - 0.06; g.add(band);
   return { g, woodM, ma, mb };
 }
