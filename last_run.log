@@ -1,15 +1,26 @@
-Run at 2026-12-27 18:54 SAST
+Run at 2026-12-27 19:29 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 84 products, 84 on special
   Table Tennis 11 /clearance: 92 products, 92 on special
 Checking Racketlon...
-  Racketlon: 125 products checked, 116 on special
+  error fetching https://racketlon.co.za/wp-json/wc/store/v1/products: HTTPSConnectionPool(host='racketlon.co.za', port=443): Read timed out. (read timeout=30)
+  error fetching https://racketlon.co.za/wp-json/wc/store/v1/products: HTTPSConnectionPool(host='racketlon.co.za', port=443): Read timed out. (read timeout=30)
+  error fetching https://racketlon.co.za/wp-json/wc/store/v1/products: HTTPSConnectionPool(host='racketlon.co.za', port=443): Read timed out. (read timeout=30)
+  error fetching https://racketlon.co.za/wp-json/wc/store/v1/products: HTTPSConnectionPool(host='racketlon.co.za', port=443): Read timed out. (read timeout=30)
+  error fetching https://racketlon.co.za/wp-json/wc/store/v1/products: HTTPSConnectionPool(host='racketlon.co.za', port=443): Read timed out. (read timeout=30)
+  HTTP 503 for https://racketlon.co.za/wp-json/wc/store/v1/products
+  HTTP 503 for https://racketlon.co.za/wp-json/wc/store/v1/products
+  HTTP 503 for https://racketlon.co.za/wp-json/wc/store/v1/products
+  error fetching https://racketlon.co.za/wp-json/wc/store/v1/products: HTTPSConnectionPool(host='racketlon.co.za', port=443): Read timed out. (read timeout=30)
+  error fetching https://racketlon.co.za/wp-json/wc/store/v1/products: HTTPSConnectionPool(host='racketlon.co.za', port=443): Read timed out. (read timeout=30)
+  error fetching https://racketlon.co.za/wp-json/wc/store/v1/products: HTTPSConnectionPool(host='racketlon.co.za', port=443): Read timed out. (read timeout=30)
+  Racketlon: 9 products checked, 0 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-clearance-sale
-  Megaspin butterfly-clearance-sale: 103 products
-  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-apparel-sale
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-apparel-sale
+  Megaspin butterfly-apparel-sale: 114 products
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=table-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=robot-sale
+  browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-sale
   Megaspin rubber-sale: blocked today - using 135 products saved 2026-12-26T23:37
   Megaspin blade-sale: blocked today - using 100 products saved 2026-12-26T20:46
   Megaspin racket-sale: blocked today - using 83 products saved 2026-12-27T13:42
@@ -17,7 +28,7 @@ Checking Megaspin...
   Megaspin robot-sale: blocked today - using 22 products saved 2026-12-26T13:36
   Megaspin butterfly-sale: blocked today - using 189 products saved 2026-12-26T18:14
   Megaspin butterfly-racket-sale: blocked today - using 15 products saved 2026-12-26T18:57
-  Megaspin butterfly-apparel-sale: blocked today - using 114 products saved 2026-12-25T19:11
+  Megaspin butterfly-clearance-sale: blocked today - using 103 products saved 2026-12-27T18:54
 Checking Dandoy Sports...
   Dandoy Sports /promotion: 200 products, 200 on special
   Dandoy Sports /liquidation: 284 products, 284 on special
