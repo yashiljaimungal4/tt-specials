@@ -1,9 +1,9 @@
-Run at 2026-12-28 23:40 SAST
+Run at 2026-12-29 01:45 SAST
 Checking Table Tennis 11...
-  Table Tennis 11 /special-offers: 84 products, 84 on special
+  Table Tennis 11 /special-offers: 93 products, 93 on special
   Table Tennis 11 /clearance: 92 products, 92 on special
 Checking Racketlon...
-  Racketlon: 123 products checked, 114 on special
+  Racketlon: 0 products checked, 0 on special
 Checking Megaspin...
   HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
@@ -39,9 +39,9 @@ No phone connected yet - deals are shown in the app but not marked as alerted.
   (no phones subscribed - alert not sent: Butterfly Dignics is on special)
   (no phones subscribed - alert not sent: Donic Bluestar A1 is on special)
   (no phones subscribed - alert not sent: Andro Nuzn 55 is on special)
-  (no phones subscribed - alert not sent: 360 new clothing special)
+  (no phones subscribed - alert not sent: 361 new clothing special)
   (no phones subscribed - alert not sent: 68 new shoe specials)
-Done: 1468 specials live, 433 new alerts, 0 last-day reminders.
+Done: 1477 specials live, 434 new alerts, 0 last-day reminders.
   Butterfly US     accessories  13
   Butterfly US     bags         3
   Butterfly US     balls        1
@@ -81,13 +81,13 @@ Done: 1468 specials live, 433 new alerts, 0 last-day reminders.
   Megaspin         rubber       142
   Megaspin         shoes        28
   Megaspin         tables       54
-  Table Tennis 11  accessories  28
+  Table Tennis 11  accessories  31
   Table Tennis 11  bags         11
-  Table Tennis 11  balls        4
+  Table Tennis 11  balls        5
   Table Tennis 11  blade        17
-  Table Tennis 11  clothing     66
+  Table Tennis 11  clothing     67
   Table Tennis 11  racket       8
-  Table Tennis 11  rubber       33
+  Table Tennis 11  rubber       37
   Table Tennis 11  shoes        11
   * Megaspin | Andro Nuzn 55 | Andro NUZN 55: $66.95 (~R1,188) (was $79.95 (~R1,419), -16%) — on sale
   * Megaspin | Donic Bluestar A1 | Donic BlueStar A1: $59.95 (~R1,064) (was $72.95 (~R1,294), -18%) — on sale
