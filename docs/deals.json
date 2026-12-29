@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-29T03:40:49.389569+02:00",
+ "updated": "2026-12-29T15:27:27.455594+02:00",
  "stores": {
   "Table Tennis 11": true,
-  "Racketlon": true,
+  "Racketlon": false,
   "Megaspin": true,
   "Dandoy Sports": true,
   "Butterfly US": true,
@@ -12343,13 +12343,13 @@
    "first_seen": "2026-12-27T13:42:42.554190+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-b-wakaba-2000",
+   "id": "megaspin-store-default-asp-pid-b-r40p-12",
    "store": "Megaspin",
-   "kind": "racket",
+   "kind": "balls",
    "watch": null,
-   "name": "Butterfly Wakaba 2000",
-   "url": "https://www.megaspin.net/store/default.asp?pid=b-wakaba-2000",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-wakaba-2000.jpg",
+   "name": "Butterfly 3-Star Ball R40+ - Pack of 12",
+   "url": "https://www.megaspin.net/store/default.asp?pid=b-r40p-12",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-r40p-12.jpg",
    "price_zar": 546,
    "was_zar": 606,
    "price_orig": "$30.59",
@@ -12361,13 +12361,13 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-b-r40p-12",
+   "id": "megaspin-store-default-asp-pid-b-wakaba-2000",
    "store": "Megaspin",
-   "kind": "balls",
+   "kind": "racket",
    "watch": null,
-   "name": "Butterfly 3-Star Ball R40+ - Pack of 12",
-   "url": "https://www.megaspin.net/store/default.asp?pid=b-r40p-12",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-r40p-12.jpg",
+   "name": "Butterfly Wakaba 2000",
+   "url": "https://www.megaspin.net/store/default.asp?pid=b-wakaba-2000",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-wakaba-2000.jpg",
    "price_zar": 546,
    "was_zar": 606,
    "price_orig": "$30.59",

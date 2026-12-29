@@ -1,12 +1,11 @@
-Run at 2026-12-29 03:40 SAST
+Run at 2026-12-29 15:27 SAST
 Checking Table Tennis 11...
   Table Tennis 11 /special-offers: 93 products, 93 on special
   Table Tennis 11 /clearance: 92 products, 92 on special
 Checking Racketlon...
-  Racketlon: 123 products checked, 114 on special
+  Racketlon: 0 products checked, 0 on special
 Checking Megaspin...
-  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=butterfly-racket-sale
-  Megaspin butterfly-racket-sale: 15 products
+  HTTP 403 for https://www.megaspin.net/store/collection.asp?id=blade-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=blade-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=rubber-sale
   browser got HTTP 403 for https://www.megaspin.net/store/collection.asp?id=racket-sale
@@ -16,6 +15,7 @@ Checking Megaspin...
   Megaspin table-sale: blocked today - using 53 products saved 2026-12-27T20:48
   Megaspin robot-sale: blocked today - using 22 products saved 2026-12-28T00:01
   Megaspin butterfly-sale: blocked today - using 189 products saved 2026-12-28T22:43
+  Megaspin butterfly-racket-sale: blocked today - using 15 products saved 2026-12-29T03:40
   Megaspin butterfly-apparel-sale: blocked today - using 114 products saved 2026-12-27T19:29
   Megaspin butterfly-clearance-sale: blocked today - using 103 products saved 2026-12-27T18:54
 Checking Dandoy Sports...
@@ -28,7 +28,7 @@ Checking JOOLA US...
 Checking JOOLA Europe...
   JOOLA Europe: 181 table tennis products, 55 on special
 Checking Donic...
-  Donic: 49 products checked, 0 on special
+  Donic: 79 products checked, 0 on special
 Checking STIGA...
   STIGA /en/category/sale: 0 products
   STIGA /en/category/sale/table-tennis-bats-sale: 0 products
