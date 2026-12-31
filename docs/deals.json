@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T22:52:30.005563+02:00",
+ "updated": "2027-01-01T01:21:42.215008+02:00",
  "stores": {
   "Table Tennis 11": true,
   "Racketlon": true,
@@ -4531,24 +4531,6 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "table-tennis-11-en-double-fish-shoes-df-938",
-   "store": "Table Tennis 11",
-   "kind": "shoes",
-   "watch": null,
-   "name": "Double Fish Shoes DF-938",
-   "url": "https://tabletennis11.com/en/double-fish-shoes-df-938",
-   "image": "https://static.tabletennis11.com/media/catalog/product/cache/de4e0b33a56defa545b6a9081f9acf0e/3/0/30519_30519_64edc06c4be611_76514950_SAM03572_jpg_1.jpg",
-   "price_zar": 705,
-   "was_zar": 935,
-   "price_orig": "€37.02",
-   "pct": 25,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "product",
-   "first_seen": "2026-10-31T16:43:23.528849+02:00"
-  },
-  {
    "id": "megaspin-store-default-asp-pid-b-kosay-pants-black",
    "store": "Megaspin",
    "kind": "clothing",
@@ -5969,24 +5951,6 @@
    "in_stock": true,
    "where": "sale",
    "first_seen": "2026-11-25T08:00:50.309101+02:00"
-  },
-  {
-   "id": "table-tennis-11-en-neottec-shoes-kaito",
-   "store": "Table Tennis 11",
-   "kind": "shoes",
-   "watch": null,
-   "name": "Neottec Shoes Kaito Pro",
-   "url": "https://tabletennis11.com/en/neottec-shoes-kaito",
-   "image": "https://static.tabletennis11.com/media/catalog/product/cache/de4e0b33a56defa545b6a9081f9acf0e/3/4/34427_34427_67a36c8f331c36_71787615_Kaito-Pro_jpg_2.jpg",
-   "price_zar": 920,
-   "was_zar": 1169,
-   "price_orig": "€48.31",
-   "pct": 21,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "product",
-   "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
    "id": "megaspin-store-default-asp-pid-gewo-pavade-carb-basic",
@@ -10381,24 +10345,6 @@
    "first_seen": "2026-11-21T07:57:16.580262+02:00"
   },
   {
-   "id": "table-tennis-11-en-tibhar-shoes-blizzard-speed-ii-white-royal",
-   "store": "Table Tennis 11",
-   "kind": "shoes",
-   "watch": null,
-   "name": "Tibhar Shoes Blizzard Speed II white/royal",
-   "url": "https://tabletennis11.com/en/tibhar-shoes-blizzard-speed-ii-white-royal",
-   "image": "https://static.tabletennis11.com/media/catalog/product/cache/de4e0b33a56defa545b6a9081f9acf0e/2/9/29077_29077_6408913d634d17_60389359_SAM08347_jpg_1.jpg",
-   "price_zar": 1064,
-   "was_zar": 1247,
-   "price_orig": "€55.90",
-   "pct": 15,
-   "end": null,
-   "end_text": "on sale",
-   "in_stock": true,
-   "where": "product",
-   "first_seen": "2026-10-31T16:43:23.528849+02:00"
-  },
-  {
    "id": "megaspin-store-default-asp-pid-gewo-icon-hyb-hxt-pro-48",
    "store": "Megaspin",
    "kind": "rubber",
@@ -12325,13 +12271,13 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-b-wakaba-2000",
+   "id": "megaspin-store-default-asp-pid-b-r40p-12",
    "store": "Megaspin",
-   "kind": "racket",
+   "kind": "balls",
    "watch": null,
-   "name": "Butterfly Wakaba 2000",
-   "url": "https://www.megaspin.net/store/default.asp?pid=b-wakaba-2000",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-wakaba-2000.jpg",
+   "name": "Butterfly 3-Star Ball R40+ - Pack of 12",
+   "url": "https://www.megaspin.net/store/default.asp?pid=b-r40p-12",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-r40p-12.jpg",
    "price_zar": 549,
    "was_zar": 610,
    "price_orig": "$30.59",
@@ -12343,13 +12289,13 @@
    "first_seen": "2026-10-31T16:43:23.528849+02:00"
   },
   {
-   "id": "megaspin-store-default-asp-pid-b-r40p-12",
+   "id": "megaspin-store-default-asp-pid-b-wakaba-2000",
    "store": "Megaspin",
-   "kind": "balls",
+   "kind": "racket",
    "watch": null,
-   "name": "Butterfly 3-Star Ball R40+ - Pack of 12",
-   "url": "https://www.megaspin.net/store/default.asp?pid=b-r40p-12",
-   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-r40p-12.jpg",
+   "name": "Butterfly Wakaba 2000",
+   "url": "https://www.megaspin.net/store/default.asp?pid=b-wakaba-2000",
+   "image": "https://cdn.megaspin.net/store/images/products/zoom_b-wakaba-2000.jpg",
    "price_zar": 549,
    "was_zar": 610,
    "price_orig": "$30.59",
@@ -23519,6 +23465,24 @@
    "in_stock": true,
    "where": "promo",
    "first_seen": "2026-12-10T02:46:57.180260+02:00"
+  },
+  {
+   "id": "butterfly-us-bo-polo-shirt-7152",
+   "store": "Butterfly US",
+   "kind": "clothing",
+   "watch": null,
+   "name": "BO Polo Shirt",
+   "url": "https://shop.butterflyonline.com/bo-polo-shirt-7152",
+   "image": "https://shop.butterflyonline.com/Item%20Images/7152.main.jpg",
+   "price_zar": 898,
+   "was_zar": null,
+   "price_orig": "$49.99",
+   "pct": 0,
+   "end": null,
+   "end_text": "monthly sale",
+   "in_stock": true,
+   "where": "monthly",
+   "first_seen": "2027-01-01T01:21:42.215008+02:00"
   },
   {
    "id": "butterfly-us-towel-and-ball-box-used",
